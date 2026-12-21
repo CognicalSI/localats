@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "localats"
+version = "1.1.3"
+description = "Offline LocalATS v1 SDK and UTF-8 text audit CLI"
+readme = "README.md"
+authors = [{ name = "Cognical Labs" }]
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["localats", "resume", "job-description", "onnx", "offline"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Typing :: Typed",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://localats.com"
+Repository = "https://github.com/CognicalSI/localats"
+
+[project.scripts]
+localats-py = "localats.cli:main"
+
+[project.optional-dependencies]
+onnx = ["onnxruntime>=1.22,<2"]
+torch = ["torch>=2.5", "transformers>=4.57,<6", "safetensors>=0.5"]
+
+[tool.setuptools.packages.find]
+include = ["localats*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+localats = ["tech-skills.json", "router-data.json", "py.typed"]

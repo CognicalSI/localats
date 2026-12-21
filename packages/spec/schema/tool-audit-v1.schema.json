@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:localats:spec:tool-audit-v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "localats.tool.audit.v1"
+        },
+        "routing": {
+          "$ref": "#/$defs/routing"
+        },
+        "engine": {
+          "$ref": "#/$defs/engine"
+        },
+        "privacyApplied": {
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "summary"
+        },
+        "evaluationDate": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "format": "date"
+        },
+        "score": {
+          "$ref": "#/$defs/coverage"
+        },
+        "auditHandle": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{16,128}$"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "routing",
+        "engine",
+        "privacyApplied",
+        "kind",
+        "evaluationDate",
+        "score"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "properties": {
+            "privacyApplied": {
+              "const": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "localats.tool.audit.v1"
+        },
+        "routing": {
+          "$ref": "#/$defs/routing"
+        },
+        "engine": {
+          "$ref": "#/$defs/engine"
+        },
+        "privacyApplied": {
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "full"
+        },
+        "report": {
+          "$ref": "urn:localats:spec:audit-report-v1"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "routing",
+        "engine",
+        "privacyApplied",
+        "kind",
+        "report"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "languageAssessment": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z]{2}$"
+            },
+            {
+              "const": "unknown"
+            }
+          ]
+        },
+        "detected": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "mixed": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "primary",
+        "detected",
+        "mixed",
+        "confidence"
+      ],
+      "additionalProperties": false
+    },
+    "routing": {
+      "type": "object",
+      "properties": {
+        "routerVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "jobLanguage": {
+          "$ref": "#/$defs/languageAssessment"
+        },
+        "resumeLanguage": {
+          "$ref": "#/$defs/languageAssessment"
+        },
+        "jobSegment": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "primary",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        "effectiveJobLanguage": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "effectiveResumeLanguage": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "targetSegment": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "fallbackUsed": {
+          "type": "boolean"
+        },
+        "warning": {
+          "const": "This model is unbenchmarked outside its specialty."
+        }
+      },
+      "required": [
+        "routerVersion",
+        "jobLanguage",
+        "jobSegment",
+        "effectiveJobLanguage",
+        "targetSegment",
+        "fallbackUsed"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "resumeLanguage": [
+          "effectiveResumeLanguage"
+        ],
+        "effectiveResumeLanguage": [
+          "resumeLanguage"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fallbackUsed": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "warning"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "warning"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "engine": {
+      "type": "object",
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "modelVersion": {
+          "type": "string",
+          "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "runtime": {
+          "enum": [
+            "browser-wasm",
+            "node-cpu",
+            "python-onnx",
+            "python-torch"
+          ]
+        },
+        "executionProfileId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "modelId",
+        "modelVersion",
+        "runtime",
+        "executionProfileId"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "matchScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "verdict": {
+          "enum": [
+            "Strong Match",
+            "Not Strong Match"
+          ]
+        },
+        "requiredSupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requiredTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preferredSupported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preferredTotal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mandatoryGaps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverageComplete": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "matchScore",
+        "verdict",
+        "requiredSupported",
+        "requiredTotal",
+        "preferredSupported",
+        "preferredTotal",
+        "mandatoryGaps",
+        "coverageComplete"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "resume_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200000
+        },
+        "resume_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "job_description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "job_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z]{2}$"
+            },
+            {
+              "const": "auto"
+            }
+          ]
+        },
+        "segment": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "allow_fallback": {
+          "type": "boolean",
+          "default": false
+        },
+        "evaluation_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "format": "date"
+        },
+        "policy": {
+          "enum": [
+            "strict",
+            "balanced"
+          ]
+        },
+        "include_quotes": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "resume_text"
+              ]
+            },
+            {
+              "required": [
+                "resume_path"
+              ]
+            }
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "required": [
+                "job_description"
+              ]
+            },
+            {
+              "required": [
+                "job_path"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

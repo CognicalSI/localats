@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:localats:spec:tool-extract-v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "localats.tool.extract.v1"
+    },
+    "format": {
+      "enum": [
+        "txt",
+        "md",
+        "docx",
+        "pdf"
+      ]
+    },
+    "wordCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "estimatedTokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "diagnostics": {
+      "$ref": "#/$defs/diagnostics"
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "format",
+    "wordCount",
+    "estimatedTokens",
+    "diagnostics"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "diagnostics": {
+      "type": "object",
+      "properties": {
+        "ocrRequired": {
+          "type": "boolean"
+        },
+        "hiddenTextSuspected": {
+          "type": "boolean"
+        },
+        "uncertainLayout": {
+          "type": "boolean"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        }
+      },
+      "required": [
+        "ocrRequired",
+        "hiddenTextSuspected",
+        "uncertainLayout",
+        "warnings"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "file_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "diagnostics_only": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "file_path"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

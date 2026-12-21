@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:localats:spec:tool-model-status-v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "localats.tool.model-status.v1"
+    },
+    "activeSession": {
+      "anyOf": [
+        {
+          "const": null
+        },
+        {
+          "$ref": "#/$defs/session"
+        }
+      ]
+    },
+    "installedModels": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/installed"
+      }
+    },
+    "availableModels": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:localats:spec:model-catalog-v1#/$defs/availablePack"
+      }
+    },
+    "plannedModels": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:localats:spec:model-catalog-v1#/$defs/plannedPack"
+      }
+    },
+    "supportedLanguages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}$"
+      },
+      "uniqueItems": true
+    },
+    "supportedSegments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "offlineReady": {
+      "type": "boolean"
+    },
+    "cacheLocationKind": {
+      "enum": [
+        "default",
+        "custom"
+      ]
+    },
+    "loaded": {
+      "type": "boolean"
+    },
+    "loading": {
+      "type": "boolean"
+    },
+    "verifiedCached": {
+      "type": "boolean"
+    },
+    "durable": {
+      "type": "boolean"
+    },
+    "neuralReady": {
+      "type": "boolean"
+    },
+    "lastAuditEngine": {
+      "enum": [
+        "neural",
+        "preview",
+        null
+      ]
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "activeSession",
+    "installedModels",
+    "availableModels",
+    "plannedModels",
+    "supportedLanguages",
+    "supportedSegments",
+    "offlineReady",
+    "cacheLocationKind"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "session": {
+      "type": "object",
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "modelVersion": {
+          "type": "string",
+          "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "modelSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tokenizerSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "executionProfileId": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "runtime": {
+          "enum": [
+            "wasm",
+            "webgpu",
+            "browser-wasm",
+            "node-cpu",
+            "python-onnx",
+            "python-torch"
+          ]
+        }
+      },
+      "required": [
+        "modelId",
+        "modelVersion",
+        "modelSha256",
+        "tokenizerSha256",
+        "executionProfileId",
+        "runtime"
+      ],
+      "additionalProperties": false
+    },
+    "installed": {
+      "type": "object",
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "modelVersion": {
+          "type": "string",
+          "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "modelSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tokenizerSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "missing",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "modelId",
+        "modelVersion",
+        "modelSha256",
+        "tokenizerSha256",
+        "integrity"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  }
+}

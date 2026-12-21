@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:localats:spec:tool-error-v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "localats.tool.error.v1"
+    },
+    "code": {
+      "enum": [
+        "MODEL_NOT_READY",
+        "MODEL_NOT_INSTALLED",
+        "MODEL_INTEGRITY_FAILED",
+        "UNSUPPORTED_LANGUAGE",
+        "UNSUPPORTED_LANGUAGE_PAIR",
+        "LANGUAGE_UNCERTAIN",
+        "UNSUPPORTED_SEGMENT",
+        "SEGMENT_UNCERTAIN",
+        "UNSUPPORTED_MODEL",
+        "UNSUPPORTED_PIPELINE",
+        "ACCESS_DENIED",
+        "DISCLOSURE_DENIED",
+        "FILE_LIMIT_EXCEEDED",
+        "BATCH_LIMIT_EXCEEDED",
+        "PARSE_FAILED",
+        "CONFLICT_HUMAN_WORK",
+        "TIMEOUT",
+        "CANCELLED",
+        "QUEUE_SATURATED"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "retryable": {
+      "type": "boolean"
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "downloadBytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "supportedLanguages": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{2}$"
+      },
+      "uniqueItems": true
+    },
+    "supportedSegments": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "availableModels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "code",
+    "message",
+    "retryable"
+  ],
+  "additionalProperties": false
+}

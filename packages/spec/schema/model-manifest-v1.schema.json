@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:localats:spec:model-manifest-v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "filename",
+    "bytes",
+    "sha256",
+    "maxTokens",
+    "calibration"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "localats.model.v1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "filename": {
+      "type": "string",
+      "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*\\.(onnx|safetensors)$"
+    },
+    "bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "tokenizerSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "maxTokens": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 7999
+    },
+    "windowMaxTokens": {
+      "type": "integer",
+      "minimum": 8,
+      "maximum": 7999
+    },
+    "windowOverlapTokens": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7999
+    },
+    "reduce_range": {
+      "type": "boolean",
+      "description": "Dynamic INT8 quantization uses overflow-safe reduced activation range."
+    },
+    "calibration": {
+      "type": "object",
+      "required": [
+        "temperature",
+        "classBias"
+      ],
+      "properties": {
+        "temperature": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "classBias": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

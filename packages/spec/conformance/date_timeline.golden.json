@@ -1,0 +1,1539 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "cases": [
+    {
+      "id": "comma_month",
+      "op": "dates",
+      "text": "June, 2015 - Dec 2018",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "June, 2015 - Dec 2018",
+            "charStart": 0,
+            "charEnd": 21,
+            "startMonth": 24185,
+            "endMonth": 24228
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "numeric_dot",
+      "op": "dates",
+      "text": "06.2015 – 03.2019",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "06.2015 – 03.2019",
+            "charStart": 0,
+            "charEnd": 17,
+            "startMonth": 24185,
+            "endMonth": 24231
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "year_slash",
+      "op": "dates",
+      "text": "2015/06 - 2018/12",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2015/06 - 2018/12",
+            "charStart": 0,
+            "charEnd": 17,
+            "startMonth": 24185,
+            "endMonth": 24228
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "short_year",
+      "op": "dates",
+      "text": "Jan '15 - Present",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan '15 - Present",
+            "charStart": 0,
+            "charEnd": 17,
+            "startMonth": 24180,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "unicode_minus",
+      "op": "dates",
+      "text": "Jan 2015 − Mar 2019",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2015 − Mar 2019",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24180,
+            "endMonth": 24231
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "since",
+      "op": "dates",
+      "text": "Since Jan 2019",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Since Jan 2019",
+            "charStart": 0,
+            "charEnd": 14,
+            "startMonth": 24228,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "till_date",
+      "op": "dates",
+      "text": "2020 - till date",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2020 - till date",
+            "charStart": 0,
+            "charEnd": 16,
+            "startMonth": 24240,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "newline_after_dash",
+      "op": "dates",
+      "text": "Jan 2016 -\nMar 2019",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2016 -\nMar 2019",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24192,
+            "endMonth": 24231
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "newline_before_dash",
+      "op": "dates",
+      "text": "Jan 2016\n- Mar 2019",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2016\n- Mar 2019",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24192,
+            "endMonth": 24231
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "numeric_dash",
+      "op": "dates",
+      "text": "06-2015 to 12-2018",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "06-2015 to 12-2018",
+            "charStart": 0,
+            "charEnd": 18,
+            "startMonth": 24185,
+            "endMonth": 24228
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "iso_months",
+      "op": "dates",
+      "text": "2015-06 — 2018-12",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2015-06 — 2018-12",
+            "charStart": 0,
+            "charEnd": 17,
+            "startMonth": 24185,
+            "endMonth": 24228
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "year_only",
+      "op": "dates",
+      "text": "2011 – 2015",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2011 – 2015",
+            "charStart": 0,
+            "charEnd": 11,
+            "startMonth": 24132,
+            "endMonth": 24192
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "through",
+      "op": "dates",
+      "text": "Sep. 2018 through May 2023",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Sep. 2018 through May 2023",
+            "charStart": 0,
+            "charEnd": 26,
+            "startMonth": 24224,
+            "endMonth": 24281
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "current",
+      "op": "dates",
+      "text": "2018 - Current",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2018 - Current",
+            "charStart": 0,
+            "charEnd": 14,
+            "startMonth": 24216,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "ongoing",
+      "op": "dates",
+      "text": "2021 - ongoing",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2021 - ongoing",
+            "charStart": 0,
+            "charEnd": 14,
+            "startMonth": 24252,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "thru",
+      "op": "dates",
+      "text": "Sept 2018 thru 10/2023",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Sept 2018 thru 10/2023",
+            "charStart": 0,
+            "charEnd": 22,
+            "startMonth": 24224,
+            "endMonth": 24286
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "tilde",
+      "op": "dates",
+      "text": "2018 ~ 2021",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2018 ~ 2021",
+            "charStart": 0,
+            "charEnd": 11,
+            "startMonth": 24216,
+            "endMonth": 24264
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "apostrophe_century",
+      "op": "dates",
+      "text": "Jan ’98 until Mar ’04",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan ’98 until Mar ’04",
+            "charStart": 0,
+            "charEnd": 21,
+            "startMonth": 23976,
+            "endMonth": 24051
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "german",
+      "op": "dates",
+      "text": "März 2018 bis heute",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "März 2018 bis heute",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24218,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "french",
+      "op": "dates",
+      "text": "Févr. 2021 à présent",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Févr. 2021 à présent",
+            "charStart": 0,
+            "charEnd": 20,
+            "startMonth": 24253,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "two_digit_month",
+      "op": "dates",
+      "text": "6/2015 to 3/2019",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "6/2015 to 3/2019",
+            "charStart": 0,
+            "charEnd": 16,
+            "startMonth": 24185,
+            "endMonth": 24231
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "future_end",
+      "op": "dates",
+      "text": "Jan 2018 - Jan 2040",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2040",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24216,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "future_start",
+      "op": "dates",
+      "text": "2031 - present",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "reversed",
+      "op": "dates",
+      "text": "May 2020 - Jan 2019",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "invalid_month",
+      "op": "dates",
+      "text": "15/2015 - 06/2018",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "ancient",
+      "op": "dates",
+      "text": "1950 - 1960",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "too_long",
+      "op": "dates",
+      "text": "1970 - 2024",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "second_newline_breaks",
+      "op": "dates",
+      "text": "Jan 2016 -\n\nMar 2019",
+      "expected": {
+        "intervals": [],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "right_boundary",
+      "op": "dates",
+      "text": "2019 - 2020foo",
+      "expected": {
+        "intervals": [],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "compact",
+      "op": "dates",
+      "text": "2018-2021",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2018-2021",
+            "charStart": 0,
+            "charEnd": 9,
+            "startMonth": 24216,
+            "endMonth": 24264
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "emoji_offsets",
+      "op": "dates",
+      "text": "🧑 January 2018 - September 2020",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "January 2018 - September 2020",
+            "charStart": 3,
+            "charEnd": 32,
+            "startMonth": 24216,
+            "endMonth": 24249
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "title_0",
+      "op": "timeline",
+      "text": "Graduate Engineer Trainee | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 35,
+            "charEnd": 54,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_1",
+      "op": "timeline",
+      "text": "Associate Consultant | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 30,
+            "charEnd": 49,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_2",
+      "op": "timeline",
+      "text": "Team Lead | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 19,
+            "charEnd": 38,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_3",
+      "op": "timeline",
+      "text": "Member of Technical Staff | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 35,
+            "charEnd": 54,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_4",
+      "op": "timeline",
+      "text": "CTO | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 13,
+            "charEnd": 32,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_5",
+      "op": "timeline",
+      "text": "Co-Founder | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 20,
+            "charEnd": 39,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_6",
+      "op": "timeline",
+      "text": "QA Tester | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 19,
+            "charEnd": 38,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_7",
+      "op": "timeline",
+      "text": "UI/UX Designer | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 24,
+            "charEnd": 43,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_8",
+      "op": "timeline",
+      "text": "Technical Specialist | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 30,
+            "charEnd": 49,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_9",
+      "op": "timeline",
+      "text": "Principal | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 19,
+            "charEnd": 38,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "title_10",
+      "op": "timeline",
+      "text": "Queue Reliability Champion | Acme | Jan 2018 - Jan 2023",
+      "expected": {
+        "careerYears": 5.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Jan 2023",
+            "charStart": 36,
+            "charEnd": 55,
+            "startMonth": 24216,
+            "endMonth": 24277,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "skills_interleaved",
+      "op": "timeline",
+      "text": "Work Experience\nTeam Lead | 2020 - 2024\nSkills\nPython and SQL\nQA Tester | 2016 - 2020",
+      "expected": {
+        "careerYears": 9,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2020 - 2024",
+            "charStart": 28,
+            "charEnd": 39,
+            "startMonth": 24240,
+            "endMonth": 24300,
+            "kind": "work"
+          },
+          {
+            "quote": "2016 - 2020",
+            "charStart": 74,
+            "charEnd": 85,
+            "startMonth": 24192,
+            "endMonth": 24252,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "education_interleaved",
+      "op": "timeline",
+      "text": "Work Experience\nAcme | 2019 - 2023\nEducation\nB.Tech Computer Science | MIT | 2011 - 2015\nGlobex | 2016 - 2019",
+      "expected": {
+        "careerYears": 5,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2019 - 2023",
+            "charStart": 23,
+            "charEnd": 34,
+            "startMonth": 24228,
+            "endMonth": 24288,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [
+          {
+            "quote": "2011 - 2015",
+            "charStart": 77,
+            "charEnd": 88,
+            "startMonth": 24132,
+            "endMonth": 24192,
+            "reason": "education"
+          },
+          {
+            "quote": "2016 - 2019",
+            "charStart": 98,
+            "charEnd": 109,
+            "startMonth": 24192,
+            "endMonth": 24240,
+            "reason": "education"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "university_role",
+      "op": "timeline",
+      "text": "Research Engineer | University of York | 2018 - 2023",
+      "expected": {
+        "careerYears": 6,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2018 - 2023",
+            "charStart": 41,
+            "charEnd": 52,
+            "startMonth": 24216,
+            "endMonth": 24288,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "exclude_degree",
+      "op": "timeline",
+      "text": "B.Tech Computer Science | MIT | 2011 - 2015",
+      "expected": {
+        "careerYears": 0,
+        "internshipYears": 0,
+        "confidence": "partial",
+        "intervals": [],
+        "excludedIntervals": [
+          {
+            "quote": "2011 - 2015",
+            "charStart": 32,
+            "charEnd": 43,
+            "startMonth": 24132,
+            "endMonth": 24192,
+            "reason": "education"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "exclude_certification",
+      "op": "timeline",
+      "text": "AWS Certified Solutions Architect | 2020 - 2023",
+      "expected": {
+        "careerYears": 0,
+        "internshipYears": 0,
+        "confidence": "partial",
+        "intervals": [],
+        "excludedIntervals": [
+          {
+            "quote": "2020 - 2023",
+            "charStart": 36,
+            "charEnd": 47,
+            "startMonth": 24240,
+            "endMonth": 24288,
+            "reason": "certification"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "exclude_volunteer",
+      "op": "timeline",
+      "text": "Volunteer | 2019 - 2020",
+      "expected": {
+        "careerYears": 0,
+        "internshipYears": 0,
+        "confidence": "partial",
+        "intervals": [],
+        "excludedIntervals": [
+          {
+            "quote": "2019 - 2020",
+            "charStart": 12,
+            "charEnd": 23,
+            "startMonth": 24228,
+            "endMonth": 24252,
+            "reason": "non_work"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "separate_internship",
+      "op": "timeline",
+      "text": "Intern | 2016 - 2017\nInternship | 2017 - 2018\nTrainee | 2018 - 2021",
+      "expected": {
+        "careerYears": 4,
+        "internshipYears": 3,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2016 - 2017",
+            "charStart": 9,
+            "charEnd": 20,
+            "startMonth": 24192,
+            "endMonth": 24216,
+            "kind": "internship"
+          },
+          {
+            "quote": "2017 - 2018",
+            "charStart": 34,
+            "charEnd": 45,
+            "startMonth": 24204,
+            "endMonth": 24228,
+            "kind": "internship"
+          },
+          {
+            "quote": "2018 - 2021",
+            "charStart": 56,
+            "charEnd": 67,
+            "startMonth": 24216,
+            "endMonth": 24264,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "union_overlap",
+      "op": "timeline",
+      "text": "Engineer | 2016 - 2019\nUI/UX Designer | 2017 - 2022",
+      "expected": {
+        "careerYears": 7,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2016 - 2019",
+            "charStart": 11,
+            "charEnd": 22,
+            "startMonth": 24192,
+            "endMonth": 24240,
+            "kind": "work"
+          },
+          {
+            "quote": "2017 - 2022",
+            "charStart": 40,
+            "charEnd": 51,
+            "startMonth": 24204,
+            "endMonth": 24276,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "undated_role",
+      "op": "timeline",
+      "text": "Work Experience\nAssociate Consultant | 2017 - 2022\nTeam Lead | Acme\n- Led five teams.",
+      "expected": {
+        "careerYears": 6,
+        "internshipYears": 0,
+        "confidence": "ambiguous",
+        "intervals": [
+          {
+            "quote": "2017 - 2022",
+            "charStart": 39,
+            "charEnd": 50,
+            "startMonth": 24204,
+            "endMonth": 24276,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": [
+          "undated_role"
+        ]
+      }
+    },
+    {
+      "id": "wrapped_context",
+      "op": "timeline",
+      "text": "Research Engineer\nUniversity of York | Jan 2016 -\nMar 2019",
+      "expected": {
+        "careerYears": 3.25,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2016 -\nMar 2019",
+            "charStart": 39,
+            "charEnd": 58,
+            "startMonth": 24192,
+            "endMonth": 24231,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "scanned_context",
+      "op": "timeline",
+      "text": "Engineer | 2016 - 2022",
+      "uncertain": true,
+      "expected": {
+        "careerYears": 7,
+        "internshipYears": 0,
+        "confidence": "ambiguous",
+        "intervals": [
+          {
+            "quote": "2016 - 2022",
+            "charStart": 11,
+            "charEnd": 22,
+            "startMonth": 24192,
+            "endMonth": 24276,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": [
+          "uncertain_document_layout"
+        ]
+      }
+    },
+    {
+      "id": "career_break",
+      "op": "timeline",
+      "text": "Career Break | 2018 - 2019\nConsultant | 2019 - 2023",
+      "expected": {
+        "careerYears": 5,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2019 - 2023",
+            "charStart": 40,
+            "charEnd": 51,
+            "startMonth": 24228,
+            "endMonth": 24288,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [
+          {
+            "quote": "2018 - 2019",
+            "charStart": 15,
+            "charEnd": 26,
+            "startMonth": 24216,
+            "endMonth": 24240,
+            "reason": "non_work"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "same_year_full_year",
+      "op": "timeline",
+      "text": "Software Engineer | Acme | 2018 - 2018",
+      "expected": {
+        "careerYears": 1,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2018 - 2018",
+            "charStart": 27,
+            "charEnd": 38,
+            "startMonth": 24216,
+            "endMonth": 24228,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "same_year_clamped",
+      "op": "timeline",
+      "text": "Software Engineer | Acme | 2026 - 2026",
+      "expected": {
+        "careerYears": 1,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2026 - 2026",
+            "charStart": 27,
+            "charEnd": 38,
+            "startMonth": 24312,
+            "endMonth": 24324,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "degree_on_adjacent_pdf_line",
+      "op": "timeline",
+      "text": "Work Experience\nGraduate Engineer Trainee | June, 2015 - Dec 2018\nSenior Engineer | Jan 2019 - Jan 2024\nSkills\nPython\nEducation\nB.Tech Computer Science\nMIT | 2011 - 2015",
+      "expected": {
+        "careerYears": 8.666666666667,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "June, 2015 - Dec 2018",
+            "charStart": 44,
+            "charEnd": 65,
+            "startMonth": 24185,
+            "endMonth": 24228,
+            "kind": "work"
+          },
+          {
+            "quote": "Jan 2019 - Jan 2024",
+            "charStart": 84,
+            "charEnd": 103,
+            "startMonth": 24228,
+            "endMonth": 24289,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [
+          {
+            "quote": "2011 - 2015",
+            "charStart": 158,
+            "charEnd": 169,
+            "startMonth": 24132,
+            "endMonth": 24192,
+            "reason": "education"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "same_month_is_one",
+      "op": "dates",
+      "text": "Mar 2018 - Mar 2018",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Mar 2018 - Mar 2018",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24218,
+            "endMonth": 24219
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "closed_current_month",
+      "op": "dates",
+      "text": "Jan 2026 - Dec 2026",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2026 - Dec 2026",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24312,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "closed_future_clamped",
+      "op": "dates",
+      "text": "Jan 2026 - Dec 2028",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2026 - Dec 2028",
+            "charStart": 0,
+            "charEnd": 19,
+            "startMonth": 24312,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "present_does_not_count_current",
+      "op": "dates",
+      "text": "Jan 2026 - Present",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2026 - Present",
+            "charStart": 0,
+            "charEnd": 18,
+            "startMonth": 24312,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "future_role_rejected",
+      "op": "dates",
+      "text": "Jan 2027 - Jan 2028",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "backwards_adjacent_rejected",
+      "op": "dates",
+      "text": "Mar 2022 - Feb 2022",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "mixed_precision_zero_length",
+      "op": "dates",
+      "text": "Jan 2015 - 2015",
+      "expected": {
+        "intervals": [],
+        "rejected": 1
+      }
+    },
+    {
+      "id": "mm_yy_range",
+      "op": "dates",
+      "text": "03/21 - 08/24",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "03/21 - 08/24",
+            "charStart": 0,
+            "charEnd": 13,
+            "startMonth": 24254,
+            "endMonth": 24296
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "short_year_range_spaced",
+      "op": "dates",
+      "text": "2020 - 22",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "2020 - 22",
+            "charStart": 0,
+            "charEnd": 9,
+            "startMonth": 24240,
+            "endMonth": 24276
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "quarter_range",
+      "op": "dates",
+      "text": "Q1 2021 - Q4 2021",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Q1 2021 - Q4 2021",
+            "charStart": 0,
+            "charEnd": 17,
+            "startMonth": 24252,
+            "endMonth": 24262
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "season_range",
+      "op": "dates",
+      "text": "Summer 2022 - Fall 2023",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Summer 2022 - Fall 2023",
+            "charStart": 0,
+            "charEnd": 23,
+            "startMonth": 24269,
+            "endMonth": 24285
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "date_word_not_present",
+      "op": "dates",
+      "text": "2020 - date",
+      "expected": {
+        "intervals": [],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "to_date_present",
+      "op": "dates",
+      "text": "Jan 2020 - to date",
+      "expected": {
+        "intervals": [
+          {
+            "quote": "Jan 2020 - to date",
+            "charStart": 0,
+            "charEnd": 18,
+            "startMonth": 24240,
+            "endMonth": 24324
+          }
+        ],
+        "rejected": 0
+      }
+    },
+    {
+      "id": "employed_by_university",
+      "op": "timeline",
+      "text": "Employed by State University | May 2020 - May 2023",
+      "expected": {
+        "careerYears": 3.083333333333,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "May 2020 - May 2023",
+            "charStart": 31,
+            "charEnd": 50,
+            "startMonth": 24244,
+            "endMonth": 24281,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "markdown_headings_scope",
+      "op": "timeline",
+      "text": "## Work Experience\n**Engineer | Jan 2020 - Dec 2024**\n### Education\n_B.Tech Computer Science | MIT | 2011 - 2015_",
+      "expected": {
+        "careerYears": 5,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2020 - Dec 2024",
+            "charStart": 32,
+            "charEnd": 51,
+            "startMonth": 24240,
+            "endMonth": 24300,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "phd_researcher_excluded",
+      "op": "timeline",
+      "text": "Ph.D. Researcher, MIT | 2018 - 2023",
+      "expected": {
+        "careerYears": 0,
+        "internshipYears": 0,
+        "confidence": "partial",
+        "intervals": [],
+        "excludedIntervals": [
+          {
+            "quote": "2018 - 2023",
+            "charStart": 24,
+            "charEnd": 35,
+            "startMonth": 24216,
+            "endMonth": 24288,
+            "reason": "education"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "education_scope_dates_not_work",
+      "op": "timeline",
+      "text": "Work Experience\nAcme | 2019 - 2023\nEducation\nB.S. Computer Science | MIT | 2011 - 2015\nStanford, Sep 2015 - Aug 2019",
+      "expected": {
+        "careerYears": 5,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2019 - 2023",
+            "charStart": 23,
+            "charEnd": 34,
+            "startMonth": 24228,
+            "endMonth": 24288,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [
+          {
+            "quote": "2011 - 2015",
+            "charStart": 75,
+            "charEnd": 86,
+            "startMonth": 24132,
+            "endMonth": 24192,
+            "reason": "education"
+          },
+          {
+            "quote": "Sep 2015 - Aug 2019",
+            "charStart": 97,
+            "charEnd": 116,
+            "startMonth": 24188,
+            "endMonth": 24236,
+            "reason": "education"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "certification_scope_dates_not_work",
+      "op": "timeline",
+      "text": "Work Experience\nEngineer | Jan 2020 - Dec 2024\nCertifications\nAWS Solutions Architect Associate | 2020 - 2023",
+      "expected": {
+        "careerYears": 5,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2020 - Dec 2024",
+            "charStart": 27,
+            "charEnd": 46,
+            "startMonth": 24240,
+            "endMonth": 24300,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [
+          {
+            "quote": "2020 - 2023",
+            "charStart": 98,
+            "charEnd": 109,
+            "startMonth": 24240,
+            "endMonth": 24288,
+            "reason": "certification"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "sabbatical_valid_dates",
+      "op": "timeline",
+      "text": "Sabbatical | 2018 - 2019\nConsultant | 2019 - 2024",
+      "expected": {
+        "careerYears": 6,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "2019 - 2024",
+            "charStart": 38,
+            "charEnd": 49,
+            "startMonth": 24228,
+            "endMonth": 24300,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [
+          {
+            "quote": "2018 - 2019",
+            "charStart": 13,
+            "charEnd": 24,
+            "startMonth": 24216,
+            "endMonth": 24240,
+            "reason": "non_work"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "flattened_local_clause_classification",
+      "op": "timeline",
+      "text": "Engineer | Acme | Jan 2018 - Dec 2020 Education: B.Tech | MIT | 2015 - 2017",
+      "expected": {
+        "careerYears": 3,
+        "internshipYears": 0,
+        "confidence": "complete",
+        "intervals": [
+          {
+            "quote": "Jan 2018 - Dec 2020",
+            "charStart": 18,
+            "charEnd": 37,
+            "startMonth": 24216,
+            "endMonth": 24252,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [
+          {
+            "quote": "2015 - 2017",
+            "charStart": 64,
+            "charEnd": 75,
+            "startMonth": 24180,
+            "endMonth": 24216,
+            "reason": "education"
+          }
+        ],
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "career_break_prose_unparsed",
+      "op": "timeline",
+      "text": "Career break in 2019 to care for family\nEngineer | 2020 - 2024",
+      "expected": {
+        "careerYears": 5,
+        "internshipYears": 0,
+        "confidence": "ambiguous",
+        "intervals": [
+          {
+            "quote": "2020 - 2024",
+            "charStart": 51,
+            "charEnd": 62,
+            "startMonth": 24240,
+            "endMonth": 24300,
+            "kind": "work"
+          }
+        ],
+        "excludedIntervals": [],
+        "diagnostics": [
+          "career_break"
+        ]
+      }
+    }
+  ]
+}

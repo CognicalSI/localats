@@ -1,0 +1,2197 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "tokenizer": {
+    "model": {
+      "type": "BPE",
+      "vocab": {
+        "!": 33,
+        "\"": 34,
+        "#": 35,
+        "$": 36,
+        "%": 37,
+        "&": 38,
+        "'": 39,
+        "(": 40,
+        ")": 41,
+        "*": 42,
+        "+": 43,
+        ",": 44,
+        "-": 45,
+        ".": 46,
+        "/": 47,
+        "0": 48,
+        "1": 49,
+        "2": 50,
+        "3": 51,
+        "4": 52,
+        "5": 53,
+        "6": 54,
+        "7": 55,
+        "8": 56,
+        "9": 57,
+        ":": 58,
+        ";": 59,
+        "<": 60,
+        "=": 61,
+        ">": 62,
+        "?": 63,
+        "@": 64,
+        "A": 65,
+        "B": 66,
+        "C": 67,
+        "D": 68,
+        "E": 69,
+        "F": 70,
+        "G": 71,
+        "H": 72,
+        "I": 73,
+        "J": 74,
+        "K": 75,
+        "L": 76,
+        "M": 77,
+        "N": 78,
+        "O": 79,
+        "P": 80,
+        "Q": 81,
+        "R": 82,
+        "S": 83,
+        "T": 84,
+        "U": 85,
+        "V": 86,
+        "W": 87,
+        "X": 88,
+        "Y": 89,
+        "Z": 90,
+        "[": 91,
+        "\\": 92,
+        "]": 93,
+        "^": 94,
+        "_": 95,
+        "`": 96,
+        "a": 97,
+        "b": 98,
+        "c": 99,
+        "d": 100,
+        "e": 101,
+        "f": 102,
+        "g": 103,
+        "h": 104,
+        "i": 105,
+        "j": 106,
+        "k": 107,
+        "l": 108,
+        "m": 109,
+        "n": 110,
+        "o": 111,
+        "p": 112,
+        "q": 113,
+        "r": 114,
+        "s": 115,
+        "t": 116,
+        "u": 117,
+        "v": 118,
+        "w": 119,
+        "x": 120,
+        "y": 121,
+        "z": 122,
+        "{": 123,
+        "|": 124,
+        "}": 125,
+        "~": 126,
+        "¡": 161,
+        "¢": 162,
+        "£": 163,
+        "¤": 164,
+        "¥": 165,
+        "¦": 166,
+        "§": 167,
+        "¨": 168,
+        "©": 169,
+        "ª": 170,
+        "«": 171,
+        "¬": 172,
+        "®": 174,
+        "¯": 175,
+        "°": 176,
+        "±": 177,
+        "²": 178,
+        "³": 179,
+        "´": 180,
+        "µ": 181,
+        "¶": 182,
+        "·": 183,
+        "¸": 184,
+        "¹": 185,
+        "º": 186,
+        "»": 187,
+        "¼": 188,
+        "½": 189,
+        "¾": 190,
+        "¿": 191,
+        "À": 192,
+        "Á": 193,
+        "Â": 194,
+        "Ã": 195,
+        "Ä": 196,
+        "Å": 197,
+        "Æ": 198,
+        "Ç": 199,
+        "È": 200,
+        "É": 201,
+        "Ê": 202,
+        "Ë": 203,
+        "Ì": 204,
+        "Í": 205,
+        "Î": 206,
+        "Ï": 207,
+        "Ð": 208,
+        "Ñ": 209,
+        "Ò": 210,
+        "Ó": 211,
+        "Ô": 212,
+        "Õ": 213,
+        "Ö": 214,
+        "×": 215,
+        "Ø": 216,
+        "Ù": 217,
+        "Ú": 218,
+        "Û": 219,
+        "Ü": 220,
+        "Ý": 221,
+        "Þ": 222,
+        "ß": 223,
+        "à": 224,
+        "á": 225,
+        "â": 226,
+        "ã": 227,
+        "ä": 228,
+        "å": 229,
+        "æ": 230,
+        "ç": 231,
+        "è": 232,
+        "é": 233,
+        "ê": 234,
+        "ë": 235,
+        "ì": 236,
+        "í": 237,
+        "î": 238,
+        "ï": 239,
+        "ð": 240,
+        "ñ": 241,
+        "ò": 242,
+        "ó": 243,
+        "ô": 244,
+        "õ": 245,
+        "ö": 246,
+        "÷": 247,
+        "ø": 248,
+        "ù": 249,
+        "ú": 250,
+        "û": 251,
+        "ü": 252,
+        "ý": 253,
+        "þ": 254,
+        "ÿ": 255,
+        "Ā": 0,
+        "ā": 1,
+        "Ă": 2,
+        "ă": 3,
+        "Ą": 4,
+        "ą": 5,
+        "Ć": 6,
+        "ć": 7,
+        "Ĉ": 8,
+        "ĉ": 9,
+        "Ċ": 10,
+        "ċ": 11,
+        "Č": 12,
+        "č": 13,
+        "Ď": 14,
+        "ď": 15,
+        "Đ": 16,
+        "đ": 17,
+        "Ē": 18,
+        "ē": 19,
+        "Ĕ": 20,
+        "ĕ": 21,
+        "Ė": 22,
+        "ė": 23,
+        "Ę": 24,
+        "ę": 25,
+        "Ě": 26,
+        "ě": 27,
+        "Ĝ": 28,
+        "ĝ": 29,
+        "Ğ": 30,
+        "ğ": 31,
+        "Ġ": 32,
+        "ġ": 127,
+        "Ģ": 128,
+        "ģ": 129,
+        "Ĥ": 130,
+        "ĥ": 131,
+        "Ħ": 132,
+        "ħ": 133,
+        "Ĩ": 134,
+        "ĩ": 135,
+        "Ī": 136,
+        "ī": 137,
+        "Ĭ": 138,
+        "ĭ": 139,
+        "Į": 140,
+        "į": 141,
+        "İ": 142,
+        "ı": 143,
+        "Ĳ": 144,
+        "ĳ": 145,
+        "Ĵ": 146,
+        "ĵ": 147,
+        "Ķ": 148,
+        "ķ": 149,
+        "ĸ": 150,
+        "Ĺ": 151,
+        "ĺ": 152,
+        "Ļ": 153,
+        "ļ": 154,
+        "Ľ": 155,
+        "ľ": 156,
+        "Ŀ": 157,
+        "ŀ": 158,
+        "Ł": 159,
+        "ł": 160,
+        "Ń": 173,
+        "Ã©": 256,
+        "Ġa": 257,
+        "ab": 258,
+        "Ġab": 259,
+        "ĠÃ©": 260
+      },
+      "merges": [
+        [
+          "Ã",
+          "©"
+        ],
+        "Ġ a",
+        "a b",
+        "Ġa b",
+        [
+          "Ġ",
+          "Ã©"
+        ]
+      ]
+    },
+    "normalizer": {
+      "type": "NFC"
+    },
+    "pre_tokenizer": {
+      "type": "ByteLevel",
+      "add_prefix_space": false,
+      "use_regex": true
+    },
+    "added_tokens": [
+      {
+        "id": 300,
+        "content": "[CLS]",
+        "normalized": false
+      },
+      {
+        "id": 301,
+        "content": "[SEP]",
+        "normalized": false
+      },
+      {
+        "id": 302,
+        "content": "<KEEP>",
+        "normalized": false,
+        "lstrip": true,
+        "rstrip": true
+      },
+      {
+        "id": 303,
+        "content": "café",
+        "normalized": true,
+        "single_word": true
+      },
+      {
+        "id": 304,
+        "content": "é",
+        "normalized": false,
+        "single_word": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "complete_shortfall",
+      "op": "tenure",
+      "label": "supported",
+      "text": "8+ years of experience",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 5.0,
+          "required": 8.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "never_upgrade",
+      "op": "tenure",
+      "label": "not_evidenced",
+      "text": "2+ years of experience",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "not_evidenced",
+        "duration": {
+          "years": 5,
+          "required": 2,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "never_override_contradicted",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "8+ years of experience",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "contradicted",
+        "duration": {
+          "years": 5,
+          "required": 8,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "ambiguous",
+      "op": "tenure",
+      "label": "supported",
+      "text": "8+ years of experience",
+      "resume": "Engineer | 2018 - 2022\nCTO | Acme",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 5,
+          "required": 8,
+          "timelineConfidence": "ambiguous"
+        }
+      }
+    },
+    {
+      "id": "partial",
+      "op": "tenure",
+      "label": "supported",
+      "text": "8+ years of experience",
+      "resume": "Intern | 2018 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 0,
+          "required": 8,
+          "timelineConfidence": "partial"
+        }
+      }
+    },
+    {
+      "id": "alternative",
+      "op": "tenure",
+      "label": "supported",
+      "text": "Degree or 8 years of experience",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 5,
+          "required": 8,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "range_minimum",
+      "op": "tenure",
+      "label": "supported",
+      "text": "3–6 years of experience",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 5,
+          "required": 3,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "explicit_denial",
+      "op": "skills",
+      "text": "Experience with Rust",
+      "resume": "No experience with Rust.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:rust",
+            "label": "Rust",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "No experience with Rust.",
+            "charStart": 0,
+            "charEnd": 24,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "zero_years",
+      "op": "skills",
+      "text": "Java",
+      "resume": "0 years of Java.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:java",
+            "label": "Java",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "0 years of Java.",
+            "charStart": 0,
+            "charEnd": 16,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "positive_context_prevents_override",
+      "op": "skills",
+      "text": "Java",
+      "resume": "No experience with Java.\nBuilt Java services on a different team.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:java",
+            "label": "Java",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "unknown_denial",
+      "op": "skills",
+      "text": "Experience with CloudQuarkXYZ",
+      "resume": "Never used CloudQuarkXYZ.",
+      "expected": {
+        "subSkills": [],
+        "denials": [
+          {
+            "quote": "Never used CloudQuarkXYZ.",
+            "charStart": 0,
+            "charEnd": 25,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "unknown_skill_passthrough",
+      "op": "skills",
+      "text": "Experience with CloudQuarkXYZ",
+      "resume": "Built a prototype over the summer.",
+      "expected": {
+        "subSkills": [],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "three_subskills",
+      "op": "skills",
+      "text": "Proficiency with PostgreSQL, MongoDB, and Redis",
+      "resume": "Skills: MongoDB\nWork Experience\nBuilt PostgreSQL and Redis services",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "db:postgresql",
+            "label": "PostgreSQL",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          },
+          {
+            "id": "db:mongodb",
+            "label": "MongoDB",
+            "presentInWork": false,
+            "presentInSkillsOnly": true
+          },
+          {
+            "id": "db:redis",
+            "label": "Redis",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "major_version_mismatch",
+      "op": "skills",
+      "text": "Experience with Java 21",
+      "resume": "Maintained Java 17 services.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:java",
+            "label": "Java",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "major_version_mismatch:lang:java"
+        ]
+      }
+    },
+    {
+      "id": "other_major_matches",
+      "op": "skills",
+      "text": "Experience with Java 21",
+      "resume": "Ran Java 17 and Java 21 on production.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:java",
+            "label": "Java",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "explicit_denial_pipeline",
+      "op": "audit",
+      "resume": "No experience with Rust.\nEngineer | 2018 - 2024",
+      "job": "Requirements\n- Experience with Rust\n- Experience with CloudQuarkXYZ",
+      "expected": {
+        "schemaVersion": "localats.audit.v1",
+        "model": {
+          "id": "localats-v1-fixture",
+          "version": "1.0.0",
+          "backend": "mock",
+          "runtime": "test",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evaluationDate": "2026-12-18",
+        "documentDiagnostics": {
+          "resumeWords": 7,
+          "resumeTokens": 47,
+          "jdTokens": 67,
+          "windowCount": 1,
+          "warnings": [],
+          "scoredRequirements": 2,
+          "omittedRequirements": 0,
+          "omittedMandatoryCount": 0,
+          "coverageComplete": true
+        },
+        "timeline": {
+          "careerYears": 7,
+          "internshipYears": 0,
+          "confidence": "complete",
+          "intervals": [
+            {
+              "quote": "2018 - 2024",
+              "charStart": 36,
+              "charEnd": 47,
+              "startMonth": 24216,
+              "endMonth": 24300,
+              "kind": "work"
+            }
+          ],
+          "excludedIntervals": [],
+          "diagnostics": []
+        },
+        "copyAudit": {
+          "copiedRatio": 0,
+          "copiedSpans": [],
+          "flaggedRequirementIds": []
+        },
+        "score": {
+          "matchScore": 50,
+          "verdict": "Not Strong Match",
+          "earnedPoints": 2,
+          "maxPoints": 4,
+          "requiredSupported": 1,
+          "requiredTotal": 2,
+          "preferredSupported": 0,
+          "preferredTotal": 0,
+          "mandatoryGaps": [
+            {
+              "reqId": "r1",
+              "label": "contradicted",
+              "reason": "required_gap"
+            }
+          ]
+        },
+        "findings": [
+          {
+            "label": "contradicted",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "entropy": 0.006527394724,
+            "confidence": "high",
+            "evidenceSpans": [
+              {
+                "quote": "No experience with Rust.",
+                "charStart": 0,
+                "charEnd": 24,
+                "lineNumber": 1,
+                "attentionMass": 0,
+                "source": "explicit_denial"
+              }
+            ],
+            "reqId": "r1",
+            "text": "Experience with Rust",
+            "necessity": "required",
+            "subSkills": [
+              {
+                "id": "lang:rust",
+                "label": "Rust",
+                "presentInWork": false,
+                "presentInSkillsOnly": false
+              }
+            ],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [
+                "explicit_skill_denial"
+              ],
+              "finalLabel": "contradicted"
+            }
+          },
+          {
+            "label": "supported",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "entropy": 0.006527394724,
+            "confidence": "high",
+            "evidenceSpans": [
+              {
+                "quote": "No experience with Rust.",
+                "charStart": 0,
+                "charEnd": 24,
+                "lineNumber": 1,
+                "attentionMass": 0.510638297872,
+                "source": "neural"
+              },
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 25,
+                "charEnd": 47,
+                "lineNumber": 2,
+                "attentionMass": 0.468085106383,
+                "source": "neural"
+              }
+            ],
+            "reqId": "r2",
+            "text": "Experience with CloudQuarkXYZ",
+            "necessity": "required",
+            "subSkills": [],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [],
+              "finalLabel": "supported"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "three_or_more_words",
+      "op": "tenure",
+      "label": "supported",
+      "text": "Three or more years of platform work",
+      "resume": "Platform Engineer | 2020 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 3,
+          "required": 3,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "numeric_or_more",
+      "op": "tenure",
+      "label": "supported",
+      "text": "3 or more years in platform work",
+      "resume": "Platform Engineer | 2020 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 3,
+          "required": 3,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "five_plus",
+      "op": "tenure",
+      "label": "supported",
+      "text": "5+ years of engineering",
+      "resume": "Platform Engineer | 2020 - 2022",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 3.0,
+          "required": 5.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "at_least_five_words",
+      "op": "tenure",
+      "label": "supported",
+      "text": "at least five years",
+      "resume": "Platform Engineer | 2020 - 2022",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 3.0,
+          "required": 5,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "twenty_word_years",
+      "op": "tenure",
+      "label": "supported",
+      "text": "Twenty years",
+      "resume": "Platform Engineer | 2020 - 2022",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 3.0,
+          "required": 20,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "degree_and_or_more",
+      "op": "tenure",
+      "label": "supported",
+      "text": "Bachelor's degree and three or more years",
+      "resume": "Platform Engineer | 2020 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 3,
+          "required": 3,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "degree_or_or_more",
+      "op": "tenure",
+      "label": "supported",
+      "text": "Bachelor's degree or three or more years",
+      "resume": "Platform Engineer | 2020 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 3,
+          "required": 3,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "five_closed_years",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2020 - Dec 2024\nBuilt Python services.",
+      "text": "5+ years",
+      "label": "supported",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 5,
+          "required": 5,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "three_consecutive_closed_years",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2019 - Dec 2019\nBuilt Python services.\nEngineer | Jan 2020 - Dec 2020\nBuilt Python services.\nEngineer | Jan 2021 - Dec 2021\nBuilt Python services.",
+      "text": "3+ years",
+      "label": "supported",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 3,
+          "required": 3,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "eight_closed_years",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2024\nBuilt Python services.",
+      "text": "8+ years",
+      "label": "supported",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 8,
+          "required": 8,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "two_closed_years_shortfall",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "8+ years",
+      "label": "supported",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 2.0,
+          "required": 8.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "spelled_range",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "two to three years",
+      "label": "supported",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 2,
+          "required": 2,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "compound_spelled_spaces",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "twenty one years",
+      "label": "supported",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 2.0,
+          "required": 21,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "compound_spelled_hyphen",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "twenty-one years",
+      "label": "supported",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 2.0,
+          "required": 21,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "compound_spelled_five",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "twenty five years",
+      "label": "supported",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 2.0,
+          "required": 25,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "parenthetical_number",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "(7) years",
+      "label": "supported",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 2.0,
+          "required": 7.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "parenthetical_digit_duplicate",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "seven (7) years",
+      "label": "supported",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 2.0,
+          "required": 7,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "parenthetical_word_duplicate",
+      "op": "tenure",
+      "resume": "Experience\nEngineer | Jan 2017 - Dec 2018\nBuilt Python services.",
+      "text": "7 (seven) years",
+      "label": "supported",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 2.0,
+          "required": 7.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "cms_no_standalone_management_skill",
+      "op": "skills",
+      "text": "Content management systems",
+      "resume": "Wrote documentation for content management systems.",
+      "expected": {
+        "subSkills": [],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "ratio_085_to_099_partial",
+      "op": "tenure",
+      "label": "supported",
+      "text": "8+ years of experience",
+      "resume": "Experience\nEngineer | Jan 2018 - Dec 2024",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 7,
+          "required": 8,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "rule_j_contradiction_closed_months",
+      "op": "tenure",
+      "label": "supported",
+      "text": "8+ years of experience",
+      "resume": "Experience\nEngineer | Jan 2018 - Jan 2022",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 4.083333333333,
+          "required": 8.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "rule_j_internship_counts_toward_total",
+      "op": "tenure",
+      "label": "supported",
+      "text": "5+ years of experience",
+      "resume": "Intern | 2020 - 2021\nEngineer | 2021 - 2024",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 4,
+          "required": 5,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_shortfall"
+      }
+    },
+    {
+      "id": "rule_s_rescue_python",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "8+ years of professional engineering experience with Python.",
+      "resume": "Engineer\n\nExperience:\n- Jan 2014 - Dec 2023  Engineer building Python systems.",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 10.0,
+          "required": 8.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_verified_work_rescue"
+      }
+    },
+    {
+      "id": "rule_s_blocked_by_denial",
+      "op": "tenure",
+      "label": "contradicted",
+      "denied": true,
+      "text": "8+ years of professional engineering experience with Python.",
+      "resume": "Engineer\n\nExperience:\n- Jan 2014 - Dec 2023  Engineer building Python systems.",
+      "expected": {
+        "label": "contradicted",
+        "duration": {
+          "years": 10,
+          "required": 8,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "rule_s_blocked_wrong_skill",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "8+ years Python",
+      "resume": "Engineer\n- Jan 2014 - Dec 2023 Java systems.\n- Jan 2010 - Jan 2011 Python systems.",
+      "expected": {
+        "label": "contradicted",
+        "duration": {
+          "years": 11.083333333333,
+          "required": 8,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "rule_s_non_skill_role",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "8+ years of engineering experience",
+      "resume": "Engineer\n- Jan 2014 - Dec 2023  Engineered reliable systems.",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 10,
+          "required": 8,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_verified_work_rescue"
+      }
+    },
+    {
+      "id": "rule_s_multiple_minimums_blocked",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "3+ years Python and 5+ years Go",
+      "resume": "Engineer\n- Jan 2014 - Dec 2023  Engineer building Python systems.",
+      "expected": {
+        "label": "contradicted",
+        "duration": {
+          "years": 10,
+          "required": 3,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "minyears_up_to",
+      "op": "tenure",
+      "label": "supported",
+      "text": "up to 5 years",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "minyears_within_last",
+      "op": "tenure",
+      "label": "supported",
+      "text": "within the last 10 years",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "minyears_within_hire",
+      "op": "tenure",
+      "label": "supported",
+      "text": "within 1 year of hire",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "minyears_age",
+      "op": "tenure",
+      "label": "supported",
+      "text": "18 years old",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "minyears_of_age",
+      "op": "tenure",
+      "label": "supported",
+      "text": "18+ years of age",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "minyears_degree",
+      "op": "tenure",
+      "label": "supported",
+      "text": "4 years Bachelor's degree",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "minyears_celebrating",
+      "op": "tenure",
+      "label": "supported",
+      "text": "company celebrating 20 years",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "minyears_months",
+      "op": "tenure",
+      "label": "supported",
+      "text": "18+ months",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 5,
+          "required": 1.5,
+          "timelineConfidence": "complete"
+        }
+      }
+    },
+    {
+      "id": "denial_no_x_experience",
+      "op": "skills",
+      "text": "Experience with Rust",
+      "resume": "No Rust experience.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:rust",
+            "label": "Rust",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "No Rust experience.",
+            "charStart": 0,
+            "charEnd": 19,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "denial_not_used_at_all",
+      "op": "skills",
+      "text": "Experience with Rust",
+      "resume": "I have not used Rust at all.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:rust",
+            "label": "Rust",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "I have not used Rust at all.",
+            "charStart": 0,
+            "charEnd": 28,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "denial_coordinated",
+      "op": "skills",
+      "text": "Experience with Python and SQL",
+      "resume": "No experience with Python or SQL.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:python",
+            "label": "Python",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          },
+          {
+            "id": "lang:sql",
+            "label": "SQL",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "No experience with Python or SQL.",
+            "charStart": 0,
+            "charEnd": 33,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "denial_not_experienced_with",
+      "op": "skills",
+      "text": "Experience with Rust",
+      "resume": "Not experienced with Rust.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:rust",
+            "label": "Rust",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "Not experienced with Rust.",
+            "charStart": 0,
+            "charEnd": 26,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "denial_no_production",
+      "op": "skills",
+      "text": "Experience with Rust",
+      "resume": "No production Rust.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:rust",
+            "label": "Rust",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "No production Rust.",
+            "charStart": 0,
+            "charEnd": 19,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "denial_without_x_experience",
+      "op": "skills",
+      "text": "Experience with Rust",
+      "resume": "Without Rust experience.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:rust",
+            "label": "Rust",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [
+          {
+            "quote": "Without Rust experience.",
+            "charStart": 0,
+            "charEnd": 24,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "skills_inventory_never_cancels_denial",
+      "op": "skills",
+      "text": "Experience with Python",
+      "resume": "No experience with Python.\nSkills: Python",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:python",
+            "label": "Python",
+            "presentInWork": false,
+            "presentInSkillsOnly": true
+          }
+        ],
+        "denials": [
+          {
+            "quote": "No experience with Python.",
+            "charStart": 0,
+            "charEnd": 26,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "implied_inventory_never_cancels_denial",
+      "op": "skills",
+      "text": "Experience with Python",
+      "resume": "No experience with Python.\nSkills: Django",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:python",
+            "label": "Python",
+            "presentInWork": false,
+            "presentInSkillsOnly": true
+          }
+        ],
+        "denials": [
+          {
+            "quote": "No experience with Python.",
+            "charStart": 0,
+            "charEnd": 26,
+            "lineNumber": 1,
+            "attentionMass": 0,
+            "source": "explicit_denial"
+          }
+        ],
+        "rules": []
+      }
+    },
+    {
+      "id": "non_production_scope_cap_sandbox",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "Bootcamp graduate. Deployed a Kubernetes practice cluster.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "non_production_scope_cap_inventory",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "Skills: Kubernetes",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": false,
+            "presentInSkillsOnly": true
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "non_production_scope_cap_not_when_work",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "I operated Kubernetes clusters in production for a live billing service.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "markdown_skill_headers_ongoing",
+      "op": "skills",
+      "text": "Experience with Java",
+      "resume": "**SKILLS**\nJava\nWindows Server 2019 - 2022\nRust (ongoing)\nBuilt Python services.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:java",
+            "label": "Java",
+            "presentInWork": false,
+            "presentInSkillsOnly": true
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "markdown_skills_then_experience_version",
+      "op": "skills",
+      "text": "Experience with Java 21",
+      "resume": "**Skills**\nJava 17\n## Experience\nMaintained Java 21 services.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:java",
+            "label": "Java",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "skills_version_lines_stay_inventory",
+      "op": "skills",
+      "text": "Experience with Java",
+      "resume": "Skills: Java 17\nWindows Server 2019 - 2022\nRust (ongoing)",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:java",
+            "label": "Java",
+            "presentInWork": false,
+            "presentInSkillsOnly": true
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "top_independent_second_copied_not_flagged",
+      "op": "copy",
+      "job": "Requirements\n- build reliable distributed systems across multiple cloud regions",
+      "resume": "build reliable distributed systems across multiple cloud regions\nDesigned a production failover drill.",
+      "evidence": [
+        "Designed a production failover drill.",
+        "build reliable distributed systems across multiple cloud regions"
+      ],
+      "expected": {
+        "copiedRatio": 0.615384615385,
+        "copiedSpans": [
+          {
+            "quote": "build reliable distributed systems across multiple cloud regions",
+            "charStart": 0,
+            "charEnd": 64,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": []
+      }
+    },
+    {
+      "id": "majority_attention_copied_flagged",
+      "op": "copy",
+      "job": "Requirements\n- build reliable distributed systems across multiple cloud regions",
+      "resume": "build reliable distributed systems across multiple cloud regions\nDesigned a production failover drill.",
+      "evidence": [
+        "Designed a production failover drill.",
+        "build reliable distributed systems across multiple cloud regions"
+      ],
+      "attentionMasses": [
+        0.4,
+        0.6
+      ],
+      "expected": {
+        "copiedRatio": 0.615384615385,
+        "copiedSpans": [
+          {
+            "quote": "build reliable distributed systems across multiple cloud regions",
+            "charStart": 0,
+            "charEnd": 64,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      }
+    },
+    {
+      "id": "under_threshold_attention_copied",
+      "op": "copy",
+      "job": "Requirements\n- build reliable distributed systems across multiple cloud regions",
+      "resume": "build reliable distributed systems across multiple cloud regions\nDesigned a production failover drill.",
+      "evidence": [
+        "Designed a production failover drill.",
+        "build reliable distributed systems across multiple cloud regions"
+      ],
+      "attentionMasses": [
+        0.5,
+        0.5
+      ],
+      "expected": {
+        "copiedRatio": 0.615384615385,
+        "copiedSpans": [
+          {
+            "quote": "build reliable distributed systems across multiple cloud regions",
+            "charStart": 0,
+            "charEnd": 64,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": []
+      }
+    },
+    {
+      "id": "coverage_incomplete_suppresses_strong",
+      "op": "scoring",
+      "findings": [
+        {
+          "reqId": "r1",
+          "necessity": "required",
+          "label": "supported",
+          "text": "Python"
+        }
+      ],
+      "coverage": {
+        "coverageComplete": false,
+        "omittedMandatoryCount": 1
+      },
+      "expected": {
+        "matchScore": 100,
+        "verdict": "Not Strong Match",
+        "earnedPoints": 2,
+        "maxPoints": 2,
+        "requiredSupported": 1,
+        "requiredTotal": 1,
+        "preferredSupported": 0,
+        "preferredTotal": 0,
+        "mandatoryGaps": []
+      }
+    },
+    {
+      "id": "omitted_mandatory_suppresses_strong",
+      "op": "scoring",
+      "findings": [
+        {
+          "reqId": "r1",
+          "necessity": "required",
+          "label": "supported",
+          "text": "Python"
+        }
+      ],
+      "coverage": {
+        "coverageComplete": true,
+        "omittedMandatoryCount": 1
+      },
+      "expected": {
+        "matchScore": 100,
+        "verdict": "Not Strong Match",
+        "earnedPoints": 2,
+        "maxPoints": 2,
+        "requiredSupported": 1,
+        "requiredTotal": 1,
+        "preferredSupported": 0,
+        "preferredTotal": 0,
+        "mandatoryGaps": []
+      }
+    },
+    {
+      "id": "merge_low_confidence_contradicted",
+      "op": "merge",
+      "predictions": [
+        {
+          "logits": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "evidence": []
+        },
+        {
+          "logits": [
+            0.5,
+            0.5,
+            0.5,
+            0.6
+          ],
+          "evidence": []
+        }
+      ],
+      "expected": {
+        "label": "supported",
+        "probabilities": {
+          "supported": 0.998994623915,
+          "partial": 0.000335125362,
+          "not_evidenced": 0.000335125362,
+          "contradicted": 0.000335125362
+        },
+        "entropy": 0.006527394724,
+        "confidence": "high",
+        "evidenceSpans": []
+      }
+    },
+    {
+      "id": "merge_supported_low_confidence_blocked",
+      "op": "merge",
+      "predictions": [
+        {
+          "logits": [
+            1,
+            0.95,
+            0,
+            0
+          ],
+          "evidence": []
+        },
+        {
+          "logits": [
+            0,
+            8,
+            0,
+            0
+          ],
+          "evidence": []
+        }
+      ],
+      "expected": {
+        "label": "partial",
+        "probabilities": {
+          "supported": 0.000335125362,
+          "partial": 0.998994623915,
+          "not_evidenced": 0.000335125362,
+          "contradicted": 0.000335125362
+        },
+        "entropy": 0.006527394724,
+        "confidence": "high",
+        "evidenceSpans": []
+      }
+    },
+    {
+      "id": "merge_supported_high_confidence",
+      "op": "merge",
+      "predictions": [
+        {
+          "logits": [
+            3,
+            0,
+            0,
+            0
+          ],
+          "evidence": []
+        },
+        {
+          "logits": [
+            0,
+            8,
+            0,
+            0
+          ],
+          "evidence": []
+        }
+      ],
+      "expected": {
+        "label": "supported",
+        "probabilities": {
+          "supported": 0.870048506561,
+          "partial": 0.04331716448,
+          "not_evidenced": 0.04331716448,
+          "contradicted": 0.04331716448
+        },
+        "entropy": 0.381636692302,
+        "confidence": "medium",
+        "evidenceSpans": []
+      }
+    },
+    {
+      "id": "non_production_scope_cap_pulsar",
+      "op": "skills",
+      "text": "Production experience with Pulsar",
+      "resume": "I maintained Pulsar event pipelines in a sandbox for an internal training exercise.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "data:pulsar",
+            "label": "Apache Pulsar",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "minyears_duration_of",
+      "op": "tenure",
+      "label": "supported",
+      "text": "This internship will last for a duration of 16 months for undergraduate students.",
+      "resume": "Engineer | 2018 - 2022",
+      "expected": {
+        "label": "supported"
+      }
+    },
+    {
+      "id": "sandbox_real_ml_training_pipeline",
+      "op": "skills",
+      "text": "Production PyTorch",
+      "resume": "Experience\n- Built PyTorch training pipelines for production customers.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "ai:pytorch",
+            "label": "PyTorch",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sandbox_real_machine_learning_microservices",
+      "op": "skills",
+      "text": "Production Python",
+      "resume": "Experience\n- Built machine learning microservices in Python for live customers.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:python",
+            "label": "Python",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sandbox_real_ab_experiments",
+      "op": "skills",
+      "text": "Production Python",
+      "resume": "Experience\n- Ran A/B experiments on production Python services.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "lang:python",
+            "label": "Python",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sandbox_real_sre_best_practices",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "Experience\n- Managed Kubernetes clusters using SRE best practices for production.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": true,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": []
+      }
+    },
+    {
+      "id": "sandbox_true_self_training",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "Completed self training on Kubernetes.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "sandbox_true_home_lab",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "Built a home lab Kubernetes cluster.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "sandbox_true_staging_only",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "Deployed Kubernetes in staging only.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "sandbox_true_practice_project",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "Kubernetes practice project for a course.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "sandbox_true_university_lab_assignment",
+      "op": "skills",
+      "text": "Production Kubernetes",
+      "resume": "University lab assignment using Kubernetes.",
+      "expected": {
+        "subSkills": [
+          {
+            "id": "devops:kubernetes",
+            "label": "Kubernetes",
+            "presentInWork": false,
+            "presentInSkillsOnly": false
+          }
+        ],
+        "denials": [],
+        "rules": [
+          "non_production_scope_cap"
+        ]
+      }
+    },
+    {
+      "id": "verified_rescue_supported_clean_clause",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "8+ years of professional engineering experience with Python.",
+      "resume": "Engineer\n\nExperience:\n- Jan 2014 - Dec 2023  Engineer building Python systems.",
+      "expected": {
+        "label": "supported",
+        "duration": {
+          "years": 10.0,
+          "required": 8.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_verified_work_rescue"
+      }
+    },
+    {
+      "id": "verified_rescue_partial_extra_clause",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "8+ years of experience with Python and a Master's degree.",
+      "resume": "Engineer\n\nExperience:\n- Jan 2014 - Dec 2023  Engineer building Python systems.",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 10.0,
+          "required": 8.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_verified_work_rescue"
+      }
+    },
+    {
+      "id": "verified_rescue_partial_dev_clause",
+      "op": "tenure",
+      "label": "contradicted",
+      "text": "4+ years of experience Developing, deploying data solutions using Data Bricks, Azure platform and pyspark.",
+      "resume": "Engineer\n\nExperience:\n- Jan 2014 - Dec 2023  Engineer building Azure Data Bricks and Apache Spark solutions.",
+      "expected": {
+        "label": "partial",
+        "duration": {
+          "years": 10.0,
+          "required": 4.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_verified_work_rescue"
+      }
+    },
+    {
+      "id": "explicit_denial_short_tenure",
+      "op": "tenure",
+      "label": "supported",
+      "text": "8+ years of experience",
+      "resume": "Engineer | 2018 - 2022",
+      "denied": true,
+      "expected": {
+        "label": "contradicted",
+        "duration": {
+          "years": 5.0,
+          "required": 8.0,
+          "timelineConfidence": "complete"
+        },
+        "rule": "tenure_contradiction"
+      }
+    },
+    {
+      "id": "merge_calibrated_middle_window_supported",
+      "op": "merge",
+      "calibration": {
+        "temperature": 1.2531802920794555,
+        "classBias": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "predictions": [
+        {
+          "logits": [
+            0.163,
+            0,
+            -10,
+            -10
+          ],
+          "evidence": []
+        },
+        {
+          "logits": [
+            0,
+            0.3,
+            -10,
+            -10
+          ],
+          "evidence": []
+        }
+      ],
+      "expected": {
+        "label": "supported",
+        "probabilities": {
+          "supported": 0.532301107108,
+          "partial": 0.467378885236,
+          "not_evidenced": 0.000160003828,
+          "contradicted": 0.000160003828
+        },
+        "entropy": 0.500566621817,
+        "confidence": "medium",
+        "evidenceSpans": []
+      }
+    },
+    {
+      "id": "production_scope_rescue_affirmative",
+      "op": "production_rescue",
+      "text": "Production ownership of PyTorch.",
+      "resume": "Engineer\n\nExperience:\n- Deployed and owned PyTorch recommendation models in production serving 200k daily users.",
+      "expected": true
+    },
+    {
+      "id": "production_scope_rescue_inventory_only",
+      "op": "production_rescue",
+      "text": "Production ownership of PyTorch.",
+      "resume": "Skills: PyTorch, Python",
+      "expected": false
+    },
+    {
+      "id": "production_scope_rescue_sandbox_only",
+      "op": "production_rescue",
+      "text": "Production ownership of PyTorch.",
+      "resume": "Experience:\n- Built a PyTorch tutorial classifier for a course.",
+      "expected": false
+    },
+    {
+      "id": "production_scope_rescue_non_production_requirement",
+      "op": "production_rescue",
+      "text": "Experience with PyTorch.",
+      "resume": "Experience:\n- Deployed and owned PyTorch recommendation models in production serving 200k daily users.",
+      "expected": false
+    },
+    {
+      "id": "production_scope_rescue_multi_skill_all_required",
+      "op": "production_rescue",
+      "text": "Production ownership of Python and Kubernetes.",
+      "resume": "Experience:\n- Deployed Python services in production.\n- Ran Kubernetes clusters in production.",
+      "expected": true
+    },
+    {
+      "id": "production_scope_rescue_multi_skill_missing_one_blocked",
+      "op": "production_rescue",
+      "text": "Production ownership of Python and Kubernetes.",
+      "resume": "Experience:\n- Deployed Python services in production.\n- Operated Kubernetes clusters for internal testing.",
+      "expected": false
+    },
+    {
+      "id": "production_scope_rescue_multi_skill_alternative_any",
+      "op": "production_rescue",
+      "text": "Production ownership of Python or Kubernetes.",
+      "resume": "Experience:\n- Deployed Python services in production.\n- Operated Kubernetes clusters for internal testing.",
+      "expected": true
+    },
+    {
+      "id": "production_scope_rescue_multi_skill_version_mismatch_blocked",
+      "op": "production_rescue",
+      "text": "Production ownership of Java 21 and Python.",
+      "resume": "Experience:\n- Maintained Java 17 services in production.\n- Deployed Python services in production.",
+      "expected": false
+    },
+    {
+      "id": "production_scope_rescue_multi_skill_missing_work_blocked",
+      "op": "production_rescue",
+      "text": "Production ownership of Python and Kubernetes.",
+      "resume": "Skills: Python, Kubernetes",
+      "expected": false
+    }
+  ]
+}

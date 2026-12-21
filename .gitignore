@@ -1,0 +1,26 @@
+# Dependencies and build outputs
+node_modules/
+dist/
+build/
+*.tgz
+*.egg-info/
+.npm-cache/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS and editor artifacts
+.DS_Store
+._*
+.env
+.env.*
+!.env.example
+
+# Local model caches (never commit binary weights)
+*.onnx
+*.safetensors
+.cache/

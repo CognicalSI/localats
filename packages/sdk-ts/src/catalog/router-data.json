@@ -1,0 +1,83 @@
+{
+  "routerVersion": "1.0.0",
+  "languageThreshold": 0.6,
+  "conflictThreshold": 0.85,
+  "languageEvidenceFloor": 2,
+  "languageEvidenceTarget": 5,
+  "segmentThreshold": 0.6,
+  "segmentEvidenceTarget": 2,
+  "languages": {
+    "de": {
+      "words": "der die das den dem des ein eine einer einem einen und oder nicht ist sind für mit auf bei von zur zum wir sie sich sowie über unter nach haben suche suchen erfahrung kenntnisse arbeitest arbeiten entwicklung bewerbung vorausgesetzt erforderlich",
+      "phrases": [
+        "wir suchen",
+        "in der",
+        "mit dem",
+        "mit der",
+        "erfahrung mit",
+        "mit der entwicklung"
+      ]
+    },
+    "en": {
+      "words": "the and of for with is are was were you your our we who will have has can should from into which while about their through this that these those must need required preferred experience looking seeking skill skills",
+      "phrases": [
+        "you will",
+        "you have",
+        "with the",
+        "for the",
+        "experience with",
+        "we are looking"
+      ]
+    },
+    "es": {
+      "words": "el la los las del para una unos unas con por como que quien es son será desde hasta sus nuestro nuestra experiencia buscamos equipo trabajo conocimientos requisitos",
+      "phrases": [
+        "del equipo",
+        "para el",
+        "experiencia con",
+        "requisitos del puesto"
+      ]
+    },
+    "fr": {
+      "words": "le la les des du une aux pour avec dans sous chez nous vous votre vos être sont serez qui dont ainsi expérience compétences recherchons poste",
+      "phrases": [
+        "nous recherchons",
+        "avec les",
+        "au sein",
+        "expérience avec les"
+      ]
+    },
+    "it": {
+      "words": "il lo gli dei delle degli nelle della alla alle con per una uno che cui nella nostro nostra siamo sono essere esperienza competenze ricerca lavoro",
+      "phrases": [
+        "siamo alla",
+        "con il",
+        "ricerca di",
+        "siamo alla ricerca"
+      ]
+    },
+    "nl": {
+      "words": "de het een en van voor met bij naar over onder zijn wordt worden jij jouw wij onze zoeken ervaring vaardigheden functie vereist",
+      "phrases": [
+        "wij zoeken",
+        "van het",
+        "ervaring met",
+        "wij zijn op"
+      ]
+    },
+    "pt": {
+      "words": "os as dos das pelo pela uma com por para que qual são será nós você seu sua nosso buscamos experiência trabalho conhecimento requisitos",
+      "phrases": [
+        "nós buscamos",
+        "por meio",
+        "experiência com",
+        "com experiência em"
+      ]
+    }
+  },
+  "segments": {
+    "legal": "attorney attorneys lawyer lawyers litigation compliance deposition paralegal legal pleadings counsel contract contracts regulatory jurisprudence jurist juristin juristen rechtsanwalt recht vertragsrecht",
+    "marketing": "marketing campaigns campaign brand branding advertising seo acquisition conversion copywriting attribution newsletter newsletters growth werbung kampagne kampagnen",
+    "tech": "software engineer engineering developer developers programming python java javascript typescript kubernetes terraform aws azure gcp docker postgresql sql cloud devops api apis backend frontend database databases infrastructure cybersecurity platform deployment git linux golang programmierung softwareentwicklung entwickler entwicklerin"
+  }
+}

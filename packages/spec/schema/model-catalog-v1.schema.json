@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:localats:spec:model-catalog-v1",
+  "type": "array",
+  "items": {
+    "oneOf": [
+      {
+        "$ref": "#/$defs/plannedPack"
+      },
+      {
+        "$ref": "#/$defs/availablePack"
+      }
+    ]
+  },
+  "minItems": 1,
+  "uniqueItems": true,
+  "$defs": {
+    "plannedPack": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "planned"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "tier": {
+          "enum": [
+            "browser-32m",
+            "pro-150m",
+            "server-1b"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "status",
+        "id",
+        "languages",
+        "segments",
+        "tier",
+        "priority"
+      ],
+      "additionalProperties": false
+    },
+    "availablePack": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "const": "available"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "tier": {
+          "enum": [
+            "browser-32m",
+            "pro-150m",
+            "server-1b"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "manifest": {
+          "allOf": [
+            {
+              "$ref": "urn:localats:spec:model-manifest-v1"
+            },
+            {
+              "type": "object",
+              "required": [
+                "tokenizerSha256"
+              ]
+            }
+          ]
+        },
+        "tokenizerBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "executionProfile": {
+          "$ref": "#/$defs/executionProfile"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/capabilities"
+        },
+        "downloadBaseUrl": {
+          "type": "string",
+          "pattern": "^https://[^/?#@]+(?:/[^?#]*)?$"
+        }
+      },
+      "required": [
+        "status",
+        "id",
+        "languages",
+        "segments",
+        "tier",
+        "priority",
+        "version",
+        "manifest",
+        "tokenizerBytes",
+        "executionProfile",
+        "capabilities"
+      ],
+      "additionalProperties": false,
+      "$comment": "The SDK catalog validator enforces descriptor id and version equality with the immutable manifest, filename equality with the manifest id and format, and a consistent execution profile. Standard JSON Schema has no cross-property value equality."
+    },
+    "executionProfile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "maxTokens": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 7999
+        },
+        "windowMaxTokens": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 7999
+        },
+        "windowOverlapTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7999
+        },
+        "policy": {
+          "enum": [
+            "strict",
+            "balanced"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "maxTokens",
+        "windowMaxTokens",
+        "windowOverlapTokens",
+        "policy"
+      ],
+      "additionalProperties": false
+    },
+    "languagePair": {
+      "type": "object",
+      "properties": {
+        "job": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        },
+        "resume": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$"
+        }
+      },
+      "required": [
+        "job",
+        "resume"
+      ],
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "runtimes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "browser-wasm",
+              "node-cpu",
+              "python-onnx",
+              "python-torch"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "languagePairs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/languagePair"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "pipeline": {
+          "type": "object",
+          "properties": {
+            "pipelineId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "rulesetVersion": {
+              "type": "string",
+              "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            }
+          },
+          "required": [
+            "pipelineId",
+            "rulesetVersion"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "runtimes",
+        "languagePairs",
+        "pipeline"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

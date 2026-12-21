@@ -1,0 +1,3080 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "tokenizer": {
+    "model": {
+      "type": "BPE",
+      "vocab": {
+        "[CLS]": 1,
+        "[SEP]": 2,
+        "[UNK]": 3
+      }
+    }
+  },
+  "routerData": {
+    "routerVersion": "1.0.0",
+    "languageThreshold": 0.6,
+    "conflictThreshold": 0.85,
+    "languageEvidenceFloor": 2,
+    "languageEvidenceTarget": 5,
+    "segmentThreshold": 0.6,
+    "segmentEvidenceTarget": 2,
+    "languages": {
+      "de": {
+        "words": "der die das den dem des ein eine einer einem einen und oder nicht ist sind für mit auf bei von zur zum wir sie sich sowie über unter nach haben suche suchen erfahrung kenntnisse arbeitest arbeiten entwicklung bewerbung vorausgesetzt erforderlich",
+        "phrases": [
+          "wir suchen",
+          "in der",
+          "mit dem",
+          "mit der",
+          "erfahrung mit",
+          "mit der entwicklung"
+        ]
+      },
+      "en": {
+        "words": "the and of for with is are was were you your our we who will have has can should from into which while about their through this that these those must need required preferred experience looking seeking skill skills",
+        "phrases": [
+          "you will",
+          "you have",
+          "with the",
+          "for the",
+          "experience with",
+          "we are looking"
+        ]
+      },
+      "es": {
+        "words": "el la los las del para una unos unas con por como que quien es son será desde hasta sus nuestro nuestra experiencia buscamos equipo trabajo conocimientos requisitos",
+        "phrases": [
+          "del equipo",
+          "para el",
+          "experiencia con",
+          "requisitos del puesto"
+        ]
+      },
+      "fr": {
+        "words": "le la les des du une aux pour avec dans sous chez nous vous votre vos être sont serez qui dont ainsi expérience compétences recherchons poste",
+        "phrases": [
+          "nous recherchons",
+          "avec les",
+          "au sein",
+          "expérience avec les"
+        ]
+      },
+      "it": {
+        "words": "il lo gli dei delle degli nelle della alla alle con per una uno che cui nella nostro nostra siamo sono essere esperienza competenze ricerca lavoro",
+        "phrases": [
+          "siamo alla",
+          "con il",
+          "ricerca di",
+          "siamo alla ricerca"
+        ]
+      },
+      "nl": {
+        "words": "de het een en van voor met bij naar over onder zijn wordt worden jij jouw wij onze zoeken ervaring vaardigheden functie vereist",
+        "phrases": [
+          "wij zoeken",
+          "van het",
+          "ervaring met",
+          "wij zijn op"
+        ]
+      },
+      "pt": {
+        "words": "os as dos das pelo pela uma com por para que qual são será nós você seu sua nosso buscamos experiência trabalho conhecimento requisitos",
+        "phrases": [
+          "nós buscamos",
+          "por meio",
+          "experiência com",
+          "com experiência em"
+        ]
+      }
+    },
+    "segments": {
+      "legal": "attorney attorneys lawyer lawyers litigation compliance deposition paralegal legal pleadings counsel contract contracts regulatory jurisprudence jurist juristin juristen rechtsanwalt recht vertragsrecht",
+      "marketing": "marketing campaigns campaign brand branding advertising seo acquisition conversion copywriting attribution newsletter newsletters growth werbung kampagne kampagnen",
+      "tech": "software engineer engineering developer developers programming python java javascript typescript kubernetes terraform aws azure gcp docker postgresql sql cloud devops api apis backend frontend database databases infrastructure cybersecurity platform deployment git linux golang programmierung softwareentwicklung entwickler entwicklerin"
+    }
+  },
+  "cases": [
+    {
+      "id": "qualified_pack_and_planned_descriptors",
+      "op": "pack_catalog",
+      "expected": [
+        {
+          "status": "available",
+          "id": "localats-v1-32m-tech-en",
+          "version": "1.1.0",
+          "languages": [
+            "en"
+          ],
+          "segments": [
+            "tech"
+          ],
+          "tier": "browser-32m",
+          "priority": 100,
+          "manifest": {
+            "schemaVersion": "localats.model.v1",
+            "id": "localats-v1-32m-tech-en",
+            "version": "1.1.0",
+            "filename": "localats-v1-32m-tech-en.onnx",
+            "bytes": 46292122,
+            "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+            "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+            "maxTokens": 7999,
+            "windowMaxTokens": 4096,
+            "windowOverlapTokens": 256,
+            "calibration": {
+              "temperature": 1.253180292079,
+              "classBias": [
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          },
+          "tokenizerBytes": 3583228,
+          "executionProfile": {
+            "id": "localats-v1-4096-strict",
+            "maxTokens": 4096,
+            "windowMaxTokens": 4096,
+            "windowOverlapTokens": 256,
+            "policy": "strict"
+          },
+          "capabilities": {
+            "runtimes": [
+              "browser-wasm",
+              "node-cpu",
+              "python-onnx"
+            ],
+            "languagePairs": [
+              {
+                "job": "en",
+                "resume": "en"
+              }
+            ],
+            "pipeline": {
+              "pipelineId": "tech-en-v1",
+              "rulesetVersion": "1.1.3"
+            }
+          },
+          "downloadBaseUrl": "https://models.localats.com"
+        },
+        {
+          "status": "planned",
+          "id": "tech-eu",
+          "priority": 0,
+          "tier": "browser-32m",
+          "languages": [
+            "de",
+            "es",
+            "fr",
+            "it",
+            "nl",
+            "pt"
+          ],
+          "segments": [
+            "tech"
+          ]
+        },
+        {
+          "status": "planned",
+          "id": "legal-en",
+          "priority": 0,
+          "tier": "browser-32m",
+          "languages": [
+            "en"
+          ],
+          "segments": [
+            "legal"
+          ]
+        },
+        {
+          "status": "planned",
+          "id": "legal-eu",
+          "priority": 0,
+          "tier": "browser-32m",
+          "languages": [
+            "de",
+            "es",
+            "fr",
+            "it",
+            "nl",
+            "pt"
+          ],
+          "segments": [
+            "legal"
+          ]
+        },
+        {
+          "status": "planned",
+          "id": "marketing-en",
+          "priority": 0,
+          "tier": "browser-32m",
+          "languages": [
+            "en"
+          ],
+          "segments": [
+            "marketing"
+          ]
+        },
+        {
+          "status": "planned",
+          "id": "marketing-eu",
+          "priority": 0,
+          "tier": "browser-32m",
+          "languages": [
+            "de",
+            "es",
+            "fr",
+            "it",
+            "nl",
+            "pt"
+          ],
+          "segments": [
+            "marketing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qualified_english",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "resumeText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "resumeLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "tech",
+            "fallbackUsed": false,
+            "resumeLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "effectiveResumeLanguage": "en"
+          }
+        }
+      }
+    },
+    {
+      "id": "tech_in_german",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "Wir suchen eine Person für die Entwicklung von Software mit der Verantwortung für unsere Plattform. Sie haben Erfahrung mit der Arbeit im Team und mit der Entwicklung."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "de",
+          "detected": [
+            "de"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "unknown",
+          "confidence": 0.5
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_LANGUAGE",
+            "message": "The requested language is unqualified.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit_null_resume_is_jd_only",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "resumeText": null
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "tech",
+            "fallbackUsed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "known_language_with_unqualified_pair",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "resumeText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "catalog": [
+          {
+            "status": "available",
+            "id": "localats-v1-32m-tech-en",
+            "version": "1.1.0",
+            "languages": [
+              "en",
+              "de"
+            ],
+            "segments": [
+              "tech"
+            ],
+            "tier": "browser-32m",
+            "priority": 100,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-32m-tech-en",
+              "version": "1.1.0",
+              "filename": "localats-v1-32m-tech-en.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "de"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          }
+        ]
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "resumeLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_LANGUAGE_PAIR",
+            "message": "The job and resume language pair is unqualified.",
+            "supportedLanguages": [
+              "de",
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "same_unsupported_german_language",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "Wir suchen eine Person für die Entwicklung von Software mit der Verantwortung für unsere Plattform. Sie haben Erfahrung mit der Arbeit im Team und mit der Entwicklung.",
+        "resumeText": "Wir suchen eine Person für die Entwicklung von Software mit der Verantwortung für unsere Plattform. Sie haben Erfahrung mit der Arbeit im Team und mit der Entwicklung."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "de",
+          "detected": [
+            "de"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "unknown",
+          "confidence": 0.5
+        },
+        "resumeLanguage": {
+          "primary": "de",
+          "detected": [
+            "de"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_LANGUAGE",
+            "message": "The requested language is unqualified.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "independent_language_pair",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "resumeText": "Wir suchen eine Person für die Entwicklung von Software mit der Verantwortung für unsere Plattform. Sie haben Erfahrung mit der Arbeit im Team und mit der Entwicklung.",
+        "model": "localats-v1-32m-tech-en",
+        "allow_fallback": true
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "resumeLanguage": {
+          "primary": "de",
+          "detected": [
+            "de"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_LANGUAGE_PAIR",
+            "message": "The job and resume language pair is unqualified.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit_language_cannot_override_german",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "resumeText": "Wir suchen eine Person für die Entwicklung von Software mit der Verantwortung für unsere Plattform. Sie haben Erfahrung mit der Arbeit im Team und mit der Entwicklung.",
+        "language": "en"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "resumeLanguage": {
+          "primary": "de",
+          "detected": [
+            "de"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_LANGUAGE",
+            "message": "The selected language conflicts with the detected prose.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "short_technical_job",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "AWS Terraform Kubernetes"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "unknown",
+          "detected": [],
+          "mixed": false,
+          "confidence": 0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "LANGUAGE_UNCERTAIN",
+            "message": "Select a language or provide fuller prose.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "short_technical_job_explicit_language",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "AWS Terraform Kubernetes",
+        "language": "en"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "unknown",
+          "detected": [],
+          "mixed": false,
+          "confidence": 0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "unknown",
+              "detected": [],
+              "mixed": false,
+              "confidence": 0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "tech",
+            "fallbackUsed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "bilingual_prose",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for engineers and you will work with the team. Wir suchen eine Person für die Entwicklung mit der Verantwortung für das Team."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "unknown",
+          "detected": [
+            "en",
+            "de"
+          ],
+          "mixed": true,
+          "confidence": 0.535714285714
+        },
+        "jobSegment": {
+          "primary": "unknown",
+          "confidence": 0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "LANGUAGE_UNCERTAIN",
+            "message": "Select a language or provide fuller prose.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "auto_segment_default_denied",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for someone with experience in contract litigation and legal counsel."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "legal",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_SEGMENT",
+            "message": "The segment is unsupported. Enable allow_fallback for exploratory scoring.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit_segment_default_denied",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "segment": "legal",
+        "model": "localats-v1-32m-tech-en"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_SEGMENT",
+            "message": "The segment is unsupported. Enable allow_fallback for exploratory scoring.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "authorized_auto_fallback",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for someone with experience in contract litigation and legal counsel.",
+        "allow_fallback": true
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "legal",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "legal",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "legal",
+            "fallbackUsed": true,
+            "warning": "This model is unbenchmarked outside its specialty."
+          }
+        }
+      }
+    },
+    {
+      "id": "authorized_explicit_fallback",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "segment": "marketing",
+        "allow_fallback": true
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "marketing",
+            "fallbackUsed": true,
+            "warning": "This model is unbenchmarked outside its specialty."
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown_segment_default_denied",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for a person who can work with the team and help with our plans."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "unknown",
+          "confidence": 0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "SEGMENT_UNCERTAIN",
+            "message": "Select a segment or explicitly allow exploratory segment fallback.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "unknown_segment_authorized_fallback",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for a person who can work with the team and help with our plans.",
+        "allow_fallback": true
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "unknown",
+          "confidence": 0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "unknown",
+              "confidence": 0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "unknown",
+            "fallbackUsed": true,
+            "warning": "This model is unbenchmarked outside its specialty."
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit_planned_model_unavailable",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "model": "legal-en"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_MODEL",
+            "message": "The requested model is unavailable for this runtime.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit_unqualified_pipeline",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "model": "localats-v1-32m-tech-en",
+        "supportedPipelines": []
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_PIPELINE",
+            "message": "The model's pipeline is unqualified.",
+            "supportedLanguages": [],
+            "supportedSegments": [],
+            "availableModels": []
+          }
+        }
+      }
+    },
+    {
+      "id": "batch_jd_only",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "tech",
+            "fallbackUsed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "invalid_selector",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "language": "EN"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_LANGUAGE",
+            "message": "Choose a two-letter language code or auto.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "unicode_nfkc",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "Ｗｅ are looking for an engineer who will build software services for our team and has experience with Ｐｙｔｈｏｎ and AWS."
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-32m-tech-en",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "tech",
+            "fallbackUsed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "invalid_fallback",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "allow_fallback": "true"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_MODEL",
+            "message": "Choose a valid model and runtime, and a boolean allow_fallback.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "priority_then_lexicographic",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "catalog": [
+          {
+            "status": "available",
+            "id": "localats-v1-z",
+            "version": "1.1.0",
+            "languages": [
+              "en"
+            ],
+            "segments": [
+              "tech"
+            ],
+            "tier": "browser-32m",
+            "priority": 12,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-z",
+              "version": "1.1.0",
+              "filename": "localats-v1-z.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "en"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          },
+          {
+            "status": "available",
+            "id": "localats-v1-b",
+            "version": "1.1.0",
+            "languages": [
+              "en"
+            ],
+            "segments": [
+              "tech"
+            ],
+            "tier": "browser-32m",
+            "priority": 12,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-b",
+              "version": "1.1.0",
+              "filename": "localats-v1-b.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "en"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          },
+          {
+            "status": "available",
+            "id": "localats-v1-a",
+            "version": "1.1.0",
+            "languages": [
+              "en"
+            ],
+            "segments": [
+              "tech"
+            ],
+            "tier": "browser-32m",
+            "priority": 3,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-a",
+              "version": "1.1.0",
+              "filename": "localats-v1-a.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "en"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          }
+        ]
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-b",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "tech",
+            "fallbackUsed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "exact_segment_over_higher_priority",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "catalog": [
+          {
+            "status": "available",
+            "id": "localats-v1-legal",
+            "version": "1.1.0",
+            "languages": [
+              "en"
+            ],
+            "segments": [
+              "legal"
+            ],
+            "tier": "browser-32m",
+            "priority": 1000,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-legal",
+              "version": "1.1.0",
+              "filename": "localats-v1-legal.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "en"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          },
+          {
+            "status": "available",
+            "id": "localats-v1-tech",
+            "version": "1.1.0",
+            "languages": [
+              "en"
+            ],
+            "segments": [
+              "tech"
+            ],
+            "tier": "browser-32m",
+            "priority": 1,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-tech",
+              "version": "1.1.0",
+              "filename": "localats-v1-tech.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "en"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          }
+        ]
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": true,
+          "modelId": "localats-v1-tech",
+          "routing": {
+            "routerVersion": "1.0.0",
+            "jobLanguage": {
+              "primary": "en",
+              "detected": [
+                "en"
+              ],
+              "mixed": false,
+              "confidence": 1.0
+            },
+            "jobSegment": {
+              "primary": "tech",
+              "confidence": 1.0
+            },
+            "effectiveJobLanguage": "en",
+            "targetSegment": "tech",
+            "fallbackUsed": false
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit_pack_pinned_before_segment",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "We are looking for an engineer who will build software services for our team and has experience with Python and AWS.",
+        "catalog": [
+          {
+            "status": "available",
+            "id": "localats-v1-legal",
+            "version": "1.1.0",
+            "languages": [
+              "en"
+            ],
+            "segments": [
+              "legal"
+            ],
+            "tier": "browser-32m",
+            "priority": 1000,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-legal",
+              "version": "1.1.0",
+              "filename": "localats-v1-legal.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "en"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          },
+          {
+            "status": "available",
+            "id": "localats-v1-tech",
+            "version": "1.1.0",
+            "languages": [
+              "en"
+            ],
+            "segments": [
+              "tech"
+            ],
+            "tier": "browser-32m",
+            "priority": 1,
+            "manifest": {
+              "schemaVersion": "localats.model.v1",
+              "id": "localats-v1-tech",
+              "version": "1.1.0",
+              "filename": "localats-v1-tech.onnx",
+              "bytes": 46292122,
+              "sha256": "04752fe28e4cd5cc664b09fab98c4834db72491efd7054f29cd636ec1ef7a26c",
+              "tokenizerSha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+              "maxTokens": 7999,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "calibration": {
+                "temperature": 1.2531802920794555,
+                "classBias": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "tokenizerBytes": 3583228,
+            "executionProfile": {
+              "id": "localats-v1-4096-strict",
+              "maxTokens": 4096,
+              "windowMaxTokens": 4096,
+              "windowOverlapTokens": 256,
+              "policy": "strict"
+            },
+            "capabilities": {
+              "runtimes": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx"
+              ],
+              "languagePairs": [
+                {
+                  "job": "en",
+                  "resume": "en"
+                }
+              ],
+              "pipeline": {
+                "pipelineId": "tech-en-v1",
+                "rulesetVersion": "1.1.3"
+              }
+            },
+            "downloadBaseUrl": "https://models.localats.com"
+          }
+        ],
+        "model": "localats-v1-legal"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "en",
+          "detected": [
+            "en"
+          ],
+          "mixed": false,
+          "confidence": 1.0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_SEGMENT",
+            "message": "The segment is unsupported. Enable allow_fallback for exploratory scoring.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "legal"
+            ],
+            "availableModels": [
+              "localats-v1-legal"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "capacity_minus_one",
+      "op": "multi_window",
+      "job": "Requirements\n- 8 years of experience\n- Experience with Redis\n- Maintain Python services",
+      "resume": "Engineer | 2015 - 2021\nBuilt Redis and Python services.\n",
+      "resumeDelta": -1,
+      "policies": [
+        "strict"
+      ],
+      "expected": {
+        "jobTokens": 87,
+        "jobLimit": 1433,
+        "batches": [
+          87
+        ],
+        "capacity": 4006,
+        "resumeTokens": 4005,
+        "windows": [
+          {
+            "tokenStart": 0,
+            "tokenEnd": 4005,
+            "charStart": 0,
+            "charEnd": 4005
+          }
+        ],
+        "maxObservedInput": 4095,
+        "reports": [
+          {
+            "policy": "strict",
+            "score": {
+              "matchScore": 67,
+              "verdict": "Not Strong Match",
+              "earnedPoints": 4.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4005
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4005
+                  ],
+                  [
+                    23,
+                    55
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "15e65203351d0318b5ab56e02336783ff7164af8e10dcb1e2072ffebbdf39d45",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4005
+                  ],
+                  [
+                    23,
+                    55
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "capacity",
+      "op": "multi_window",
+      "job": "Requirements\n- 8 years of experience\n- Experience with Redis\n- Maintain Python services",
+      "resume": "Engineer | 2015 - 2021\nBuilt Redis and Python services.\n",
+      "resumeDelta": 0,
+      "policies": [
+        "strict"
+      ],
+      "expected": {
+        "jobTokens": 87,
+        "jobLimit": 1433,
+        "batches": [
+          87
+        ],
+        "capacity": 4006,
+        "resumeTokens": 4006,
+        "windows": [
+          {
+            "tokenStart": 0,
+            "tokenEnd": 4006,
+            "charStart": 0,
+            "charEnd": 4006
+          }
+        ],
+        "maxObservedInput": 4096,
+        "reports": [
+          {
+            "policy": "strict",
+            "score": {
+              "matchScore": 67,
+              "verdict": "Not Strong Match",
+              "earnedPoints": 4.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4006
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4006
+                  ],
+                  [
+                    23,
+                    55
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "15e65203351d0318b5ab56e02336783ff7164af8e10dcb1e2072ffebbdf39d45",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4006
+                  ],
+                  [
+                    23,
+                    55
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "capacity_plus_one",
+      "op": "multi_window",
+      "job": "Requirements\n- 8 years of experience\n- Experience with Redis\n- Maintain Python services",
+      "resume": "Engineer | 2015 - 2021\nBuilt Redis and Python services.\n",
+      "resumeDelta": 1,
+      "policies": [
+        "strict",
+        "balanced",
+        "strict",
+        "balanced"
+      ],
+      "expected": {
+        "jobTokens": 87,
+        "jobLimit": 1433,
+        "batches": [
+          87
+        ],
+        "capacity": 4006,
+        "resumeTokens": 4007,
+        "windows": [
+          {
+            "tokenStart": 0,
+            "tokenEnd": 56,
+            "charStart": 0,
+            "charEnd": 56
+          },
+          {
+            "tokenStart": 23,
+            "tokenEnd": 4007,
+            "charStart": 23,
+            "charEnd": 4007
+          }
+        ],
+        "maxObservedInput": 4074,
+        "reports": [
+          {
+            "policy": "strict",
+            "score": {
+              "matchScore": 67,
+              "verdict": "Not Strong Match",
+              "earnedPoints": 4.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "15e65203351d0318b5ab56e02336783ff7164af8e10dcb1e2072ffebbdf39d45",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "score": {
+              "matchScore": 83,
+              "verdict": "Strong Match",
+              "earnedPoints": 5.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "15e65203351d0318b5ab56e02336783ff7164af8e10dcb1e2072ffebbdf39d45",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          },
+          {
+            "policy": "strict",
+            "score": {
+              "matchScore": 67,
+              "verdict": "Not Strong Match",
+              "earnedPoints": 4.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "15e65203351d0318b5ab56e02336783ff7164af8e10dcb1e2072ffebbdf39d45",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          },
+          {
+            "policy": "balanced",
+            "score": {
+              "matchScore": 83,
+              "verdict": "Strong Match",
+              "earnedPoints": 5.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "15e65203351d0318b5ab56e02336783ff7164af8e10dcb1e2072ffebbdf39d45",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    4007
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "jd_limit_1432",
+      "op": "multi_window",
+      "job": "Requirements\n- 8 years of experience\n- Experience with Redis\n- Maintain Python services ",
+      "resume": "Engineer | 2015 - 2021\nBuilt Redis and Python services.\n",
+      "jdTokenTarget": 1432,
+      "resumeDelta": 1,
+      "policies": [
+        "strict"
+      ],
+      "expected": {
+        "jobTokens": 1432,
+        "jobLimit": 1433,
+        "batches": [
+          1432
+        ],
+        "capacity": 2661,
+        "resumeTokens": 2662,
+        "windows": [
+          {
+            "tokenStart": 0,
+            "tokenEnd": 56,
+            "charStart": 0,
+            "charEnd": 56
+          },
+          {
+            "tokenStart": 23,
+            "tokenEnd": 2662,
+            "charStart": 23,
+            "charEnd": 2662
+          }
+        ],
+        "maxObservedInput": 4074,
+        "reports": [
+          {
+            "policy": "strict",
+            "score": {
+              "matchScore": 67,
+              "verdict": "Not Strong Match",
+              "earnedPoints": 4.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2662
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2662
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "0ddc1dbca1116e9cda43abbb4c8dd9f48c5f6ec865bf2a4a25667e84444e559f",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2662
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "jd_limit_1433",
+      "op": "multi_window",
+      "job": "Requirements\n- 8 years of experience\n- Experience with Redis\n- Maintain Python services ",
+      "resume": "Engineer | 2015 - 2021\nBuilt Redis and Python services.\n",
+      "jdTokenTarget": 1433,
+      "resumeDelta": 1,
+      "policies": [
+        "strict"
+      ],
+      "expected": {
+        "jobTokens": 1433,
+        "jobLimit": 1433,
+        "batches": [
+          1433
+        ],
+        "capacity": 2660,
+        "resumeTokens": 2661,
+        "windows": [
+          {
+            "tokenStart": 0,
+            "tokenEnd": 56,
+            "charStart": 0,
+            "charEnd": 56
+          },
+          {
+            "tokenStart": 23,
+            "tokenEnd": 2661,
+            "charStart": 23,
+            "charEnd": 2661
+          }
+        ],
+        "maxObservedInput": 4074,
+        "reports": [
+          {
+            "policy": "strict",
+            "score": {
+              "matchScore": 67,
+              "verdict": "Not Strong Match",
+              "earnedPoints": 4.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2661
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2661
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "103f9102a10357f8bb435726acf99470dad12cdb8eb22f438b1cd914254ec841",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2661
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "jd_limit_1434",
+      "op": "multi_window",
+      "job": "Requirements\n- 8 years of experience\n- Experience with Redis\n- Maintain Python services ",
+      "resume": "Engineer | 2015 - 2021\nBuilt Redis and Python services.\n",
+      "jdTokenTarget": 1434,
+      "resumeDelta": 1,
+      "policies": [
+        "strict"
+      ],
+      "expected": {
+        "jobTokens": 1434,
+        "jobLimit": 1433,
+        "batches": [
+          61,
+          1386
+        ],
+        "capacity": 2707,
+        "resumeTokens": 2708,
+        "windows": [
+          {
+            "tokenStart": 0,
+            "tokenEnd": 56,
+            "charStart": 0,
+            "charEnd": 56
+          },
+          {
+            "tokenStart": 23,
+            "tokenEnd": 2708,
+            "charStart": 23,
+            "charEnd": 2708
+          }
+        ],
+        "maxObservedInput": 4074,
+        "reports": [
+          {
+            "policy": "strict",
+            "score": {
+              "matchScore": 67,
+              "verdict": "Not Strong Match",
+              "earnedPoints": 4.0,
+              "maxPoints": 6,
+              "requiredSupported": 2,
+              "requiredTotal": 3,
+              "preferredSupported": 0,
+              "preferredTotal": 0,
+              "mandatoryGaps": [
+                {
+                  "reqId": "r1",
+                  "label": "partial",
+                  "reason": "duration_threshold"
+                }
+              ]
+            },
+            "coverageComplete": true,
+            "findings": [
+              {
+                "reqId": "r1",
+                "textSha256": "ab63a6ffdb981d1e3bd3975fe38d9b84990636e64ca3692b334540981e1c8d15",
+                "necessity": "required",
+                "label": "partial",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2708
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [
+                    "tenure_shortfall"
+                  ],
+                  "finalLabel": "partial"
+                }
+              },
+              {
+                "reqId": "r2",
+                "textSha256": "3dd6d119ae0d11498cb3a882948e4a979b72809b6988c64926d35f6839e5862a",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2708
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              },
+              {
+                "reqId": "r3",
+                "textSha256": "67bd219c910a388ca2642bb229665d8efb90cc9ddd30ba3f3d920e934e61a26b",
+                "necessity": "required",
+                "label": "supported",
+                "probabilities": {
+                  "supported": 0.998994623915,
+                  "partial": 0.000335125362,
+                  "not_evidenced": 0.000335125362,
+                  "contradicted": 0.000335125362
+                },
+                "evidence": [
+                  [
+                    56,
+                    2708
+                  ],
+                  [
+                    23,
+                    55
+                  ],
+                  [
+                    0,
+                    22
+                  ]
+                ],
+                "trace": {
+                  "neuralLabel": "supported",
+                  "rulesApplied": [],
+                  "finalLabel": "supported"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "trailing_newline_selector",
+      "op": "resolve_model_pack",
+      "routing": {
+        "runtime": "node-cpu",
+        "jdText": "AWS Terraform Kubernetes",
+        "language": "en\n"
+      },
+      "expected": {
+        "jobLanguage": {
+          "primary": "unknown",
+          "detected": [],
+          "mixed": false,
+          "confidence": 0
+        },
+        "jobSegment": {
+          "primary": "tech",
+          "confidence": 1.0
+        },
+        "result": {
+          "ok": false,
+          "error": {
+            "code": "UNSUPPORTED_LANGUAGE",
+            "message": "Choose a two-letter language code or auto.",
+            "supportedLanguages": [
+              "en"
+            ],
+            "supportedSegments": [
+              "tech"
+            ],
+            "availableModels": [
+              "localats-v1-32m-tech-en"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

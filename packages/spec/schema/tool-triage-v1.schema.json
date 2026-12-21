@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:localats:spec:tool-triage-v1",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "localats.tool.triage.v1"
+    },
+    "comparable": {
+      "type": "boolean"
+    },
+    "rankingSuppressed": {
+      "type": "boolean"
+    },
+    "comparabilityWarning": {
+      "enum": [
+        "REQUIREMENT_FINGERPRINT_MISMATCH",
+        "INCOMPLETE_COVERAGE",
+        "NO_SCORED_CANDIDATES"
+      ]
+    },
+    "routing": {
+      "$ref": "urn:localats:spec:tool-audit-v1#/$defs/routing"
+    },
+    "privacyApplied": {
+      "type": "boolean"
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidate"
+      },
+      "maxItems": 100
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/candidateError"
+      },
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "comparable",
+    "rankingSuppressed",
+    "routing",
+    "privacyApplied",
+    "candidates",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "comparable": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rankingSuppressed": {
+            "const": false
+          }
+        },
+        "not": {
+          "required": [
+            "comparabilityWarning"
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "rankingSuppressed": {
+            "const": true
+          }
+        },
+        "required": [
+          "comparabilityWarning"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "privacyApplied": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "candidates": {
+            "type": "array",
+            "items": {
+              "not": {
+                "required": [
+                  "filename"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "candidateId": {
+          "type": "string",
+          "pattern": "^cand_[0-9]{3}$"
+        },
+        "score": {
+          "$ref": "urn:localats:spec:tool-audit-v1#/$defs/coverage"
+        },
+        "requirementFingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "candidateId",
+        "score",
+        "requirementFingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "candidateError": {
+      "type": "object",
+      "properties": {
+        "candidateId": {
+          "type": "string",
+          "pattern": "^cand_[0-9]{3}$"
+        },
+        "error": {
+          "$ref": "urn:localats:spec:tool-error-v1"
+        }
+      },
+      "required": [
+        "candidateId",
+        "error"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "resume_dir": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "resume_paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "job_description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "job_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "language": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z]{2}$"
+            },
+            {
+              "const": "auto"
+            }
+          ]
+        },
+        "segment": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "model": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "allow_fallback": {
+          "type": "boolean",
+          "default": false
+        },
+        "evaluation_date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "format": "date"
+        },
+        "policy": {
+          "enum": [
+            "strict",
+            "balanced"
+          ]
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "summary_only": {
+          "type": "boolean",
+          "default": true,
+          "description": "Always return coverage rows. An original filename may be included only when summary_only and redact_pii are both false and the operator grants document text disclosure."
+        },
+        "redact_pii": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "resume_dir"
+              ]
+            },
+            {
+              "required": [
+                "resume_paths"
+              ]
+            }
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "required": [
+                "job_description"
+              ]
+            },
+            {
+              "required": [
+                "job_path"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

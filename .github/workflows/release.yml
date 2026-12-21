@@ -1,0 +1,146 @@
+name: Release LocalATS
+on:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: pypi
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+      - name: Check tag, versions, and provenance source
+        env:
+          REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re, tomllib
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          if os.environ["GITHUB_REF_TYPE"] != "tag" or not re.fullmatch(r"v[0-9]+\.[0-9]+\.[0-9]+", tag):
+              raise SystemExit("The release requires a stable version tag.")
+          if os.environ["REPOSITORY_PRIVATE"] != "false":
+              raise SystemExit("npm provenance requires a public source repository.")
+          version = tag[1:]
+          repository = "git+https://github.com/" + os.environ["GITHUB_REPOSITORY"] + ".git"
+          for directory, name in (("sdk-ts", "@cognical/localats"), ("mcp-server", "@cognical/localats-mcp")):
+              path = f"packages/{directory}/package.json"
+              package = json.loads(Path(path).read_text())
+              if package["name"] != name or package["version"] != version:
+                  raise SystemExit(f"{path} name or version does not match the release.")
+              if package["repository"]["url"] != repository:
+                  raise SystemExit(f"{path} repository does not match the provenance source.")
+              if directory == "mcp-server" and package["dependencies"]["@cognical/localats"] != version:
+                  raise SystemExit("The MCP SDK dependency must exactly match the release version.")
+          project = tomllib.loads(Path("packages/sdk-py/pyproject.toml").read_text())["project"]
+          init = Path("packages/sdk-py/localats/__init__.py").read_text()
+          python_version = re.search(r'^__version__\s*=\s*["\x27]([^"\x27]+)["\x27]\s*$', init, re.M)
+          if project["name"] != "localats" or project["version"] != version or not python_version or python_version[1] != version:
+              raise SystemExit("The Python project and SDK versions must both match the release tag.")
+          PY
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - name: Build, test, and check release artifacts
+        env:
+          LOCALATS_PARITY_PYTHON: python3
+          ONNXRUNTIME_NODE_INSTALL: skip
+          PYTHONPATH: packages/sdk-py
+          PIP_DISABLE_PIP_VERSION_CHECK: "1"
+        run: |
+          set -euo pipefail
+          python3 -m pip install build twine jsonschema 'onnxruntime==1.22.0'
+          npm ci
+          npm run build
+          npm test
+          python3 -m unittest discover -s packages/sdk-py/conformance_tests
+          (cd packages/spec/conformance && sha256sum -c SHA256SUMS)
+          python3 -m build packages/sdk-py --outdir dist-py
+          python3 -m twine check --strict dist-py/*
+      - name: Publish and verify the npm packages in dependency order
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          registry_errors="$(mktemp)"
+          trap 'rm -f "$registry_errors"' EXIT
+
+          published() {
+            local package="$1" published_version
+            if published_version="$(env -u NODE_AUTH_TOKEN npm view "$package@$version" version --json \
+              --registry=https://registry.npmjs.org --userconfig=/dev/null \
+              --fetch-retries=0 --fetch-timeout=15000 2>"$registry_errors")"; then
+              if [[ "$published_version" == "\"$version\"" ]]; then return 0; fi
+              printf 'Unexpected version for %s.\n' "$package" >&2
+              return 2
+            fi
+            if grep -Eq '(^|[[:space:]])E404([[:space:]]|$)' "$registry_errors"; then return 1; fi
+            printf 'Registry verification failed for %s.\n' "$package" >&2
+            return 2
+          }
+
+          publish_once() {
+            local package="$1" status attempt
+            if published "$package"; then
+              printf '%s@%s is already published.\n' "$package" "$version"
+              return 0
+            else
+              status=$?
+              if [[ "$status" != 1 ]]; then return "$status"; fi
+            fi
+            test -n "$NODE_AUTH_TOKEN"
+            npm publish --workspace "$package" --registry=https://registry.npmjs.org --access public --provenance
+            for ((attempt=0; attempt<18; attempt++)); do
+              if published "$package"; then return 0; else status=$?; fi
+              if [[ "$status" != 1 ]]; then return "$status"; fi
+              sleep 5
+            done
+            printf 'Published version did not become visible for %s.\n' "$package" >&2
+            return 1
+          }
+
+          publish_once '@cognical/localats'
+          publish_once '@cognical/localats-mcp'
+          published '@cognical/localats'
+          published '@cognical/localats-mcp'
+      - name: Publish Python distributions with Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          packages-dir: dist-py
+          skip-existing: true
+      - name: Attach the Python distributions and checksums to the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          (cd dist-py && sha256sum -- *.whl *.tar.gz > SHA256SUMS)
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$tag" dist-py/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" dist-py/* --repo "$GITHUB_REPOSITORY" --verify-tag \
+              --title "LocalATS ${tag#v}" \
+              --notes "LocalATS SDK, local MCP server and CLI, and the Python SDK and CLI. The attached Python distributions include SHA-256 checksums."
+          fi

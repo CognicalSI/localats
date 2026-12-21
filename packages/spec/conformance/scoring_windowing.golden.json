@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "tokenizer": {
+    "model": {
+      "type": "BPE",
+      "vocab": {
+        "!": 33,
+        "\"": 34,
+        "#": 35,
+        "$": 36,
+        "%": 37,
+        "&": 38,
+        "'": 39,
+        "(": 40,
+        ")": 41,
+        "*": 42,
+        "+": 43,
+        ",": 44,
+        "-": 45,
+        ".": 46,
+        "/": 47,
+        "0": 48,
+        "1": 49,
+        "2": 50,
+        "3": 51,
+        "4": 52,
+        "5": 53,
+        "6": 54,
+        "7": 55,
+        "8": 56,
+        "9": 57,
+        ":": 58,
+        ";": 59,
+        "<": 60,
+        "=": 61,
+        ">": 62,
+        "?": 63,
+        "@": 64,
+        "A": 65,
+        "B": 66,
+        "C": 67,
+        "D": 68,
+        "E": 69,
+        "F": 70,
+        "G": 71,
+        "H": 72,
+        "I": 73,
+        "J": 74,
+        "K": 75,
+        "L": 76,
+        "M": 77,
+        "N": 78,
+        "O": 79,
+        "P": 80,
+        "Q": 81,
+        "R": 82,
+        "S": 83,
+        "T": 84,
+        "U": 85,
+        "V": 86,
+        "W": 87,
+        "X": 88,
+        "Y": 89,
+        "Z": 90,
+        "[": 91,
+        "\\": 92,
+        "]": 93,
+        "^": 94,
+        "_": 95,
+        "`": 96,
+        "a": 97,
+        "b": 98,
+        "c": 99,
+        "d": 100,
+        "e": 101,
+        "f": 102,
+        "g": 103,
+        "h": 104,
+        "i": 105,
+        "j": 106,
+        "k": 107,
+        "l": 108,
+        "m": 109,
+        "n": 110,
+        "o": 111,
+        "p": 112,
+        "q": 113,
+        "r": 114,
+        "s": 115,
+        "t": 116,
+        "u": 117,
+        "v": 118,
+        "w": 119,
+        "x": 120,
+        "y": 121,
+        "z": 122,
+        "{": 123,
+        "|": 124,
+        "}": 125,
+        "~": 126,
+        "¡": 161,
+        "¢": 162,
+        "£": 163,
+        "¤": 164,
+        "¥": 165,
+        "¦": 166,
+        "§": 167,
+        "¨": 168,
+        "©": 169,
+        "ª": 170,
+        "«": 171,
+        "¬": 172,
+        "®": 174,
+        "¯": 175,
+        "°": 176,
+        "±": 177,
+        "²": 178,
+        "³": 179,
+        "´": 180,
+        "µ": 181,
+        "¶": 182,
+        "·": 183,
+        "¸": 184,
+        "¹": 185,
+        "º": 186,
+        "»": 187,
+        "¼": 188,
+        "½": 189,
+        "¾": 190,
+        "¿": 191,
+        "À": 192,
+        "Á": 193,
+        "Â": 194,
+        "Ã": 195,
+        "Ä": 196,
+        "Å": 197,
+        "Æ": 198,
+        "Ç": 199,
+        "È": 200,
+        "É": 201,
+        "Ê": 202,
+        "Ë": 203,
+        "Ì": 204,
+        "Í": 205,
+        "Î": 206,
+        "Ï": 207,
+        "Ð": 208,
+        "Ñ": 209,
+        "Ò": 210,
+        "Ó": 211,
+        "Ô": 212,
+        "Õ": 213,
+        "Ö": 214,
+        "×": 215,
+        "Ø": 216,
+        "Ù": 217,
+        "Ú": 218,
+        "Û": 219,
+        "Ü": 220,
+        "Ý": 221,
+        "Þ": 222,
+        "ß": 223,
+        "à": 224,
+        "á": 225,
+        "â": 226,
+        "ã": 227,
+        "ä": 228,
+        "å": 229,
+        "æ": 230,
+        "ç": 231,
+        "è": 232,
+        "é": 233,
+        "ê": 234,
+        "ë": 235,
+        "ì": 236,
+        "í": 237,
+        "î": 238,
+        "ï": 239,
+        "ð": 240,
+        "ñ": 241,
+        "ò": 242,
+        "ó": 243,
+        "ô": 244,
+        "õ": 245,
+        "ö": 246,
+        "÷": 247,
+        "ø": 248,
+        "ù": 249,
+        "ú": 250,
+        "û": 251,
+        "ü": 252,
+        "ý": 253,
+        "þ": 254,
+        "ÿ": 255,
+        "Ā": 0,
+        "ā": 1,
+        "Ă": 2,
+        "ă": 3,
+        "Ą": 4,
+        "ą": 5,
+        "Ć": 6,
+        "ć": 7,
+        "Ĉ": 8,
+        "ĉ": 9,
+        "Ċ": 10,
+        "ċ": 11,
+        "Č": 12,
+        "č": 13,
+        "Ď": 14,
+        "ď": 15,
+        "Đ": 16,
+        "đ": 17,
+        "Ē": 18,
+        "ē": 19,
+        "Ĕ": 20,
+        "ĕ": 21,
+        "Ė": 22,
+        "ė": 23,
+        "Ę": 24,
+        "ę": 25,
+        "Ě": 26,
+        "ě": 27,
+        "Ĝ": 28,
+        "ĝ": 29,
+        "Ğ": 30,
+        "ğ": 31,
+        "Ġ": 32,
+        "ġ": 127,
+        "Ģ": 128,
+        "ģ": 129,
+        "Ĥ": 130,
+        "ĥ": 131,
+        "Ħ": 132,
+        "ħ": 133,
+        "Ĩ": 134,
+        "ĩ": 135,
+        "Ī": 136,
+        "ī": 137,
+        "Ĭ": 138,
+        "ĭ": 139,
+        "Į": 140,
+        "į": 141,
+        "İ": 142,
+        "ı": 143,
+        "Ĳ": 144,
+        "ĳ": 145,
+        "Ĵ": 146,
+        "ĵ": 147,
+        "Ķ": 148,
+        "ķ": 149,
+        "ĸ": 150,
+        "Ĺ": 151,
+        "ĺ": 152,
+        "Ļ": 153,
+        "ļ": 154,
+        "Ľ": 155,
+        "ľ": 156,
+        "Ŀ": 157,
+        "ŀ": 158,
+        "Ł": 159,
+        "ł": 160,
+        "Ń": 173,
+        "Ã©": 256,
+        "Ġa": 257,
+        "ab": 258,
+        "Ġab": 259,
+        "ĠÃ©": 260
+      },
+      "merges": [
+        [
+          "Ã",
+          "©"
+        ],
+        "Ġ a",
+        "a b",
+        "Ġa b",
+        [
+          "Ġ",
+          "Ã©"
+        ]
+      ]
+    },
+    "normalizer": {
+      "type": "NFC"
+    },
+    "pre_tokenizer": {
+      "type": "ByteLevel",
+      "add_prefix_space": false,
+      "use_regex": true
+    },
+    "added_tokens": [
+      {
+        "id": 300,
+        "content": "[CLS]",
+        "normalized": false
+      },
+      {
+        "id": 301,
+        "content": "[SEP]",
+        "normalized": false
+      },
+      {
+        "id": 302,
+        "content": "<KEEP>",
+        "normalized": false,
+        "lstrip": true,
+        "rstrip": true
+      },
+      {
+        "id": 303,
+        "content": "café",
+        "normalized": true,
+        "single_word": true
+      },
+      {
+        "id": 304,
+        "content": "é",
+        "normalized": false,
+        "single_word": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "sentence_windows",
+      "op": "windows",
+      "text": "One. Two! Three? Four. Five.",
+      "capacity": 13,
+      "overlap": 6,
+      "expected": [
+        {
+          "tokenStart": 0,
+          "tokenEnd": 9,
+          "charStart": 0,
+          "charEnd": 9
+        },
+        {
+          "tokenStart": 4,
+          "tokenEnd": 16,
+          "charStart": 4,
+          "charEnd": 16
+        },
+        {
+          "tokenStart": 10,
+          "tokenEnd": 22,
+          "charStart": 10,
+          "charEnd": 22
+        },
+        {
+          "tokenStart": 16,
+          "tokenEnd": 28,
+          "charStart": 16,
+          "charEnd": 28
+        }
+      ]
+    },
+    {
+      "id": "oversized_sentence",
+      "op": "windows",
+      "text": "Unbroken oversized phrase",
+      "capacity": 7,
+      "overlap": 2,
+      "expected": [
+        {
+          "tokenStart": 0,
+          "tokenEnd": 7,
+          "charStart": 0,
+          "charEnd": 7
+        },
+        {
+          "tokenStart": 5,
+          "tokenEnd": 12,
+          "charStart": 5,
+          "charEnd": 12
+        },
+        {
+          "tokenStart": 10,
+          "tokenEnd": 17,
+          "charStart": 10,
+          "charEnd": 17
+        },
+        {
+          "tokenStart": 15,
+          "tokenEnd": 22,
+          "charStart": 15,
+          "charEnd": 22
+        },
+        {
+          "tokenStart": 20,
+          "tokenEnd": 25,
+          "charStart": 20,
+          "charEnd": 25
+        }
+      ]
+    },
+    {
+      "id": "head_and_tail",
+      "op": "merge",
+      "predictions": [
+        {
+          "logits": [
+            0,
+            7,
+            0,
+            0
+          ],
+          "evidence": [
+            {
+              "quote": "MongoDB",
+              "charStart": 0,
+              "charEnd": 7,
+              "lineNumber": 1,
+              "attentionMass": 0.3,
+              "source": "neural"
+            }
+          ]
+        },
+        {
+          "logits": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "evidence": [
+            {
+              "quote": "PostgreSQL",
+              "charStart": 12,
+              "charEnd": 22,
+              "lineNumber": 1,
+              "attentionMass": 0.8,
+              "source": "neural"
+            }
+          ]
+        },
+        {
+          "logits": [
+            7,
+            0,
+            0,
+            0
+          ],
+          "evidence": [
+            {
+              "quote": "PostgreSQL",
+              "charStart": 12,
+              "charEnd": 22,
+              "lineNumber": 1,
+              "attentionMass": 0.7,
+              "source": "neural"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        "db:mongodb",
+        "db:postgresql"
+      ],
+      "expected": {
+        "label": "supported",
+        "probabilities": {
+          "supported": 0.998994623915,
+          "partial": 0.000335125362,
+          "not_evidenced": 0.000335125362,
+          "contradicted": 0.000335125362
+        },
+        "entropy": 0.006527394724,
+        "confidence": "high",
+        "evidenceSpans": [
+          {
+            "quote": "PostgreSQL",
+            "charStart": 12,
+            "charEnd": 22,
+            "lineNumber": 1,
+            "attentionMass": 0.8,
+            "source": "neural"
+          },
+          {
+            "quote": "MongoDB",
+            "charStart": 0,
+            "charEnd": 7,
+            "lineNumber": 1,
+            "attentionMass": 0.3,
+            "source": "neural"
+          }
+        ]
+      }
+    },
+    {
+      "id": "contradiction_precedence",
+      "op": "merge",
+      "predictions": [
+        {
+          "logits": [
+            8,
+            0,
+            0,
+            0
+          ],
+          "evidence": [
+            {
+              "quote": "Rust",
+              "charStart": 0,
+              "charEnd": 4,
+              "lineNumber": 1,
+              "attentionMass": 1,
+              "source": "neural"
+            }
+          ]
+        },
+        {
+          "logits": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "evidence": [
+            {
+              "quote": "Never Rust",
+              "charStart": 20,
+              "charEnd": 30,
+              "lineNumber": 1,
+              "attentionMass": 0.7,
+              "source": "neural"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "label": "contradicted",
+        "probabilities": {
+          "supported": 0.04331716448,
+          "partial": 0.04331716448,
+          "not_evidenced": 0.04331716448,
+          "contradicted": 0.870048506561
+        },
+        "entropy": 0.381636692302,
+        "confidence": "medium",
+        "evidenceSpans": [
+          {
+            "quote": "Never Rust",
+            "charStart": 20,
+            "charEnd": 30,
+            "lineNumber": 1,
+            "attentionMass": 0.7,
+            "source": "neural"
+          }
+        ]
+      }
+    },
+    {
+      "id": "neural_over_activity_verbs",
+      "op": "evidence",
+      "text": "Built Python systems\nMongoDB\nKubernetes",
+      "lineLogits": [
+        -2,
+        7,
+        5
+      ],
+      "skills": [
+        "db:mongodb",
+        "devops:kubernetes"
+      ],
+      "expected": [
+        {
+          "quote": "MongoDB",
+          "charStart": 21,
+          "charEnd": 28,
+          "lineNumber": 2,
+          "attentionMass": 0.748187427384,
+          "source": "neural"
+        },
+        {
+          "quote": "Kubernetes",
+          "charStart": 29,
+          "charEnd": 39,
+          "lineNumber": 3,
+          "attentionMass": 0.144651653427,
+          "source": "neural"
+        }
+      ]
+    },
+    {
+      "id": "calibration_bias",
+      "op": "merge",
+      "calibration": {
+        "temperature": 2,
+        "classBias": [
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "predictions": [
+        {
+          "logits": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "evidence": []
+        }
+      ],
+      "expected": {
+        "label": "not_evidenced",
+        "probabilities": {
+          "supported": 0.224515235699,
+          "partial": 0.082594539444,
+          "not_evidenced": 0.610295685414,
+          "contradicted": 0.082594539444
+        },
+        "entropy": 0.756480825399,
+        "confidence": "low",
+        "evidenceSpans": []
+      }
+    },
+    {
+      "id": "weighted_strict",
+      "op": "scoring",
+      "findings": [
+        {
+          "reqId": "r1",
+          "necessity": "required",
+          "label": "supported",
+          "text": "Python"
+        },
+        {
+          "reqId": "r2",
+          "necessity": "required",
+          "label": "partial",
+          "text": "8 years of experience",
+          "duration": {
+            "required": 8
+          }
+        },
+        {
+          "reqId": "r3",
+          "necessity": "preferred",
+          "label": "supported",
+          "text": "Rust"
+        }
+      ],
+      "policy": "strict",
+      "expected": {
+        "matchScore": 60,
+        "verdict": "Not Strong Match",
+        "earnedPoints": 3,
+        "maxPoints": 5,
+        "requiredSupported": 1,
+        "requiredTotal": 2,
+        "preferredSupported": 1,
+        "preferredTotal": 1,
+        "mandatoryGaps": [
+          {
+            "reqId": "r2",
+            "label": "partial",
+            "reason": "duration_threshold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "weighted_balanced",
+      "op": "scoring",
+      "findings": [
+        {
+          "reqId": "r1",
+          "necessity": "required",
+          "label": "supported",
+          "text": "Python"
+        },
+        {
+          "reqId": "r2",
+          "necessity": "required",
+          "label": "partial",
+          "text": "8 years of experience",
+          "duration": {
+            "required": 8
+          }
+        },
+        {
+          "reqId": "r3",
+          "necessity": "preferred",
+          "label": "supported",
+          "text": "Rust"
+        }
+      ],
+      "policy": "balanced",
+      "expected": {
+        "matchScore": 80,
+        "verdict": "Strong Match",
+        "earnedPoints": 4,
+        "maxPoints": 5,
+        "requiredSupported": 1,
+        "requiredTotal": 2,
+        "preferredSupported": 1,
+        "preferredTotal": 1,
+        "mandatoryGaps": [
+          {
+            "reqId": "r2",
+            "label": "partial",
+            "reason": "duration_threshold"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no_requirements",
+      "op": "scoring",
+      "findings": [],
+      "expected": {
+        "matchScore": 0,
+        "verdict": "Not Strong Match",
+        "earnedPoints": 0,
+        "maxPoints": 0,
+        "requiredSupported": 0,
+        "requiredTotal": 0,
+        "preferredSupported": 0,
+        "preferredTotal": 0,
+        "mandatoryGaps": []
+      }
+    },
+    {
+      "id": "mock_end_to_end",
+      "op": "audit",
+      "resume": "🧑🏽\nEngineer | 2018 - 2024\nBuilt PostgreSQL and Redis systems.",
+      "job": "Requirements\n- 8 years of engineering experience\n- Experience with PostgreSQL and Redis\nPreferred\n- Rust",
+      "expected": {
+        "schemaVersion": "localats.audit.v1",
+        "model": {
+          "id": "localats-v1-fixture",
+          "version": "1.0.0",
+          "backend": "mock",
+          "runtime": "test",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evaluationDate": "2026-12-18",
+        "documentDiagnostics": {
+          "resumeWords": 8,
+          "resumeTokens": 66,
+          "jdTokens": 87,
+          "windowCount": 1,
+          "warnings": [
+            "jd_trimmed"
+          ],
+          "jdTrimmedFromTokens": 103,
+          "scoredRequirements": 3,
+          "omittedRequirements": 0,
+          "omittedMandatoryCount": 0,
+          "coverageComplete": true
+        },
+        "timeline": {
+          "careerYears": 7,
+          "internshipYears": 0,
+          "confidence": "complete",
+          "intervals": [
+            {
+              "quote": "2018 - 2024",
+              "charStart": 16,
+              "charEnd": 27,
+              "startMonth": 24216,
+              "endMonth": 24300,
+              "kind": "work"
+            }
+          ],
+          "excludedIntervals": [],
+          "diagnostics": []
+        },
+        "copyAudit": {
+          "copiedRatio": 0,
+          "copiedSpans": [],
+          "flaggedRequirementIds": []
+        },
+        "score": {
+          "matchScore": 60,
+          "verdict": "Not Strong Match",
+          "earnedPoints": 3,
+          "maxPoints": 5,
+          "requiredSupported": 1,
+          "requiredTotal": 2,
+          "preferredSupported": 1,
+          "preferredTotal": 1,
+          "mandatoryGaps": [
+            {
+              "reqId": "r1",
+              "label": "partial",
+              "reason": "duration_threshold"
+            }
+          ]
+        },
+        "findings": [
+          {
+            "label": "partial",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "entropy": 0.006527394724,
+            "confidence": "high",
+            "evidenceSpans": [
+              {
+                "quote": "Built PostgreSQL and Redis systems.",
+                "charStart": 28,
+                "charEnd": 63,
+                "lineNumber": 3,
+                "attentionMass": 0.515151515152,
+                "source": "neural"
+              },
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 5,
+                "charEnd": 27,
+                "lineNumber": 2,
+                "attentionMass": 0.333333333333,
+                "source": "neural"
+              }
+            ],
+            "reqId": "r1",
+            "text": "8 years of engineering experience",
+            "necessity": "required",
+            "subSkills": [],
+            "duration": {
+              "years": 7,
+              "required": 8,
+              "timelineConfidence": "complete"
+            },
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [
+                "tenure_shortfall"
+              ],
+              "finalLabel": "partial"
+            }
+          },
+          {
+            "label": "supported",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "entropy": 0.006527394724,
+            "confidence": "high",
+            "evidenceSpans": [
+              {
+                "quote": "Built PostgreSQL and Redis systems.",
+                "charStart": 28,
+                "charEnd": 63,
+                "lineNumber": 3,
+                "attentionMass": 0.515151515152,
+                "source": "neural"
+              },
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 5,
+                "charEnd": 27,
+                "lineNumber": 2,
+                "attentionMass": 0.333333333333,
+                "source": "neural"
+              }
+            ],
+            "reqId": "r2",
+            "text": "Experience with PostgreSQL and Redis",
+            "necessity": "required",
+            "subSkills": [
+              {
+                "id": "db:postgresql",
+                "label": "PostgreSQL",
+                "presentInWork": true,
+                "presentInSkillsOnly": false
+              },
+              {
+                "id": "db:redis",
+                "label": "Redis",
+                "presentInWork": true,
+                "presentInSkillsOnly": false
+              }
+            ],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [],
+              "finalLabel": "supported"
+            }
+          },
+          {
+            "label": "supported",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "entropy": 0.006527394724,
+            "confidence": "high",
+            "evidenceSpans": [
+              {
+                "quote": "Built PostgreSQL and Redis systems.",
+                "charStart": 28,
+                "charEnd": 63,
+                "lineNumber": 3,
+                "attentionMass": 0.515151515152,
+                "source": "neural"
+              },
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 5,
+                "charEnd": 27,
+                "lineNumber": 2,
+                "attentionMass": 0.333333333333,
+                "source": "neural"
+              }
+            ],
+            "reqId": "r3",
+            "text": "Rust",
+            "necessity": "preferred",
+            "subSkills": [
+              {
+                "id": "lang:rust",
+                "label": "Rust",
+                "presentInWork": false,
+                "presentInSkillsOnly": false
+              }
+            ],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [],
+              "finalLabel": "supported"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "oversized_item_omitted_suppresses_strong",
+      "op": "audit",
+      "resume": "Engineer | 2018 - 2024\nBuilt Python systems.",
+      "job": "Required:\n- Python\n- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expected": {
+        "schemaVersion": "localats.audit.v1",
+        "model": {
+          "id": "localats-v1-fixture",
+          "version": "1.0.0",
+          "backend": "mock",
+          "runtime": "test",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evaluationDate": "2026-12-18",
+        "documentDiagnostics": {
+          "resumeWords": 6,
+          "resumeTokens": 44,
+          "jdTokens": 89,
+          "windowCount": 1,
+          "warnings": [
+            "jd_trimmed",
+            "requirements_outside_model_context"
+          ],
+          "jdTrimmedFromTokens": 271,
+          "scoredRequirements": 1,
+          "omittedRequirements": 1,
+          "omittedMandatoryCount": 1,
+          "coverageComplete": false
+        },
+        "timeline": {
+          "careerYears": 7,
+          "internshipYears": 0,
+          "confidence": "complete",
+          "intervals": [
+            {
+              "quote": "2018 - 2024",
+              "charStart": 11,
+              "charEnd": 22,
+              "startMonth": 24216,
+              "endMonth": 24300,
+              "kind": "work"
+            }
+          ],
+          "excludedIntervals": [],
+          "diagnostics": []
+        },
+        "copyAudit": {
+          "copiedRatio": 0,
+          "copiedSpans": [],
+          "flaggedRequirementIds": []
+        },
+        "score": {
+          "matchScore": 100,
+          "verdict": "Not Strong Match",
+          "earnedPoints": 2,
+          "maxPoints": 2,
+          "requiredSupported": 1,
+          "requiredTotal": 1,
+          "preferredSupported": 0,
+          "preferredTotal": 0,
+          "mandatoryGaps": []
+        },
+        "findings": [
+          {
+            "label": "supported",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "entropy": 0.006527394724,
+            "confidence": "high",
+            "evidenceSpans": [
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 0,
+                "charEnd": 22,
+                "lineNumber": 1,
+                "attentionMass": 0.5,
+                "source": "neural"
+              },
+              {
+                "quote": "Built Python systems.",
+                "charStart": 23,
+                "charEnd": 44,
+                "lineNumber": 2,
+                "attentionMass": 0.477272727273,
+                "source": "neural"
+              }
+            ],
+            "reqId": "r1",
+            "text": "Python",
+            "necessity": "required",
+            "subSkills": [
+              {
+                "id": "lang:python",
+                "label": "Python",
+                "presentInWork": true,
+                "presentInSkillsOnly": false
+              }
+            ],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [],
+              "finalLabel": "supported"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "jd_batching_keeps_all_requirements",
+      "op": "audit",
+      "resume": "Engineer | 2018 - 2024\nBuilt Python and SQL systems.",
+      "job": "About us\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nCompany builds products for customers.\nRequired:\n- Python\n- SQL",
+      "expected": {
+        "schemaVersion": "localats.audit.v1",
+        "model": {
+          "id": "localats-v1-fixture",
+          "version": "1.0.0",
+          "backend": "mock",
+          "runtime": "test",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evaluationDate": "2026-12-18",
+        "documentDiagnostics": {
+          "resumeWords": 8,
+          "resumeTokens": 51,
+          "jdTokens": 33,
+          "windowCount": 1,
+          "warnings": [
+            "jd_trimmed"
+          ],
+          "jdTrimmedFromTokens": 1008,
+          "scoredRequirements": 2,
+          "omittedRequirements": 0,
+          "omittedMandatoryCount": 0,
+          "coverageComplete": true
+        },
+        "timeline": {
+          "careerYears": 7.0,
+          "internshipYears": 0.0,
+          "confidence": "complete",
+          "intervals": [
+            {
+              "quote": "2018 - 2024",
+              "charStart": 11,
+              "charEnd": 22,
+              "startMonth": 24216,
+              "endMonth": 24300,
+              "kind": "work"
+            }
+          ],
+          "excludedIntervals": [],
+          "diagnostics": []
+        },
+        "copyAudit": {
+          "copiedRatio": 0.0,
+          "copiedSpans": [],
+          "flaggedRequirementIds": []
+        },
+        "score": {
+          "matchScore": 100,
+          "verdict": "Strong Match",
+          "earnedPoints": 4.0,
+          "maxPoints": 4,
+          "requiredSupported": 2,
+          "requiredTotal": 2,
+          "preferredSupported": 0,
+          "preferredTotal": 0,
+          "mandatoryGaps": []
+        },
+        "findings": [
+          {
+            "reqId": "r1",
+            "text": "Python",
+            "necessity": "required",
+            "label": "supported",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "confidence": "high",
+            "entropy": 0.006527394724,
+            "evidenceSpans": [
+              {
+                "quote": "Built Python and SQL systems.",
+                "charStart": 23,
+                "charEnd": 52,
+                "lineNumber": 2,
+                "attentionMass": 0.549019607843,
+                "source": "neural"
+              },
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 0,
+                "charEnd": 22,
+                "lineNumber": 1,
+                "attentionMass": 0.43137254902,
+                "source": "neural"
+              }
+            ],
+            "subSkills": [
+              {
+                "id": "lang:python",
+                "label": "Python",
+                "presentInWork": true,
+                "presentInSkillsOnly": false
+              }
+            ],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [],
+              "finalLabel": "supported"
+            }
+          },
+          {
+            "reqId": "r2",
+            "text": "SQL",
+            "necessity": "required",
+            "label": "supported",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "confidence": "high",
+            "entropy": 0.006527394724,
+            "evidenceSpans": [
+              {
+                "quote": "Built Python and SQL systems.",
+                "charStart": 23,
+                "charEnd": 52,
+                "lineNumber": 2,
+                "attentionMass": 0.549019607843,
+                "source": "neural"
+              },
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 0,
+                "charEnd": 22,
+                "lineNumber": 1,
+                "attentionMass": 0.43137254902,
+                "source": "neural"
+              }
+            ],
+            "subSkills": [
+              {
+                "id": "lang:sql",
+                "label": "SQL",
+                "presentInWork": true,
+                "presentInSkillsOnly": false
+              }
+            ],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [],
+              "finalLabel": "supported"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

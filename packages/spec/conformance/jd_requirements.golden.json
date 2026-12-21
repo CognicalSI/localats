@@ -1,0 +1,1813 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "tokenizer": {
+    "model": {
+      "type": "BPE",
+      "vocab": {
+        "!": 33,
+        "\"": 34,
+        "#": 35,
+        "$": 36,
+        "%": 37,
+        "&": 38,
+        "'": 39,
+        "(": 40,
+        ")": 41,
+        "*": 42,
+        "+": 43,
+        ",": 44,
+        "-": 45,
+        ".": 46,
+        "/": 47,
+        "0": 48,
+        "1": 49,
+        "2": 50,
+        "3": 51,
+        "4": 52,
+        "5": 53,
+        "6": 54,
+        "7": 55,
+        "8": 56,
+        "9": 57,
+        ":": 58,
+        ";": 59,
+        "<": 60,
+        "=": 61,
+        ">": 62,
+        "?": 63,
+        "@": 64,
+        "A": 65,
+        "B": 66,
+        "C": 67,
+        "D": 68,
+        "E": 69,
+        "F": 70,
+        "G": 71,
+        "H": 72,
+        "I": 73,
+        "J": 74,
+        "K": 75,
+        "L": 76,
+        "M": 77,
+        "N": 78,
+        "O": 79,
+        "P": 80,
+        "Q": 81,
+        "R": 82,
+        "S": 83,
+        "T": 84,
+        "U": 85,
+        "V": 86,
+        "W": 87,
+        "X": 88,
+        "Y": 89,
+        "Z": 90,
+        "[": 91,
+        "\\": 92,
+        "]": 93,
+        "^": 94,
+        "_": 95,
+        "`": 96,
+        "a": 97,
+        "b": 98,
+        "c": 99,
+        "d": 100,
+        "e": 101,
+        "f": 102,
+        "g": 103,
+        "h": 104,
+        "i": 105,
+        "j": 106,
+        "k": 107,
+        "l": 108,
+        "m": 109,
+        "n": 110,
+        "o": 111,
+        "p": 112,
+        "q": 113,
+        "r": 114,
+        "s": 115,
+        "t": 116,
+        "u": 117,
+        "v": 118,
+        "w": 119,
+        "x": 120,
+        "y": 121,
+        "z": 122,
+        "{": 123,
+        "|": 124,
+        "}": 125,
+        "~": 126,
+        "¡": 161,
+        "¢": 162,
+        "£": 163,
+        "¤": 164,
+        "¥": 165,
+        "¦": 166,
+        "§": 167,
+        "¨": 168,
+        "©": 169,
+        "ª": 170,
+        "«": 171,
+        "¬": 172,
+        "®": 174,
+        "¯": 175,
+        "°": 176,
+        "±": 177,
+        "²": 178,
+        "³": 179,
+        "´": 180,
+        "µ": 181,
+        "¶": 182,
+        "·": 183,
+        "¸": 184,
+        "¹": 185,
+        "º": 186,
+        "»": 187,
+        "¼": 188,
+        "½": 189,
+        "¾": 190,
+        "¿": 191,
+        "À": 192,
+        "Á": 193,
+        "Â": 194,
+        "Ã": 195,
+        "Ä": 196,
+        "Å": 197,
+        "Æ": 198,
+        "Ç": 199,
+        "È": 200,
+        "É": 201,
+        "Ê": 202,
+        "Ë": 203,
+        "Ì": 204,
+        "Í": 205,
+        "Î": 206,
+        "Ï": 207,
+        "Ð": 208,
+        "Ñ": 209,
+        "Ò": 210,
+        "Ó": 211,
+        "Ô": 212,
+        "Õ": 213,
+        "Ö": 214,
+        "×": 215,
+        "Ø": 216,
+        "Ù": 217,
+        "Ú": 218,
+        "Û": 219,
+        "Ü": 220,
+        "Ý": 221,
+        "Þ": 222,
+        "ß": 223,
+        "à": 224,
+        "á": 225,
+        "â": 226,
+        "ã": 227,
+        "ä": 228,
+        "å": 229,
+        "æ": 230,
+        "ç": 231,
+        "è": 232,
+        "é": 233,
+        "ê": 234,
+        "ë": 235,
+        "ì": 236,
+        "í": 237,
+        "î": 238,
+        "ï": 239,
+        "ð": 240,
+        "ñ": 241,
+        "ò": 242,
+        "ó": 243,
+        "ô": 244,
+        "õ": 245,
+        "ö": 246,
+        "÷": 247,
+        "ø": 248,
+        "ù": 249,
+        "ú": 250,
+        "û": 251,
+        "ü": 252,
+        "ý": 253,
+        "þ": 254,
+        "ÿ": 255,
+        "Ā": 0,
+        "ā": 1,
+        "Ă": 2,
+        "ă": 3,
+        "Ą": 4,
+        "ą": 5,
+        "Ć": 6,
+        "ć": 7,
+        "Ĉ": 8,
+        "ĉ": 9,
+        "Ċ": 10,
+        "ċ": 11,
+        "Č": 12,
+        "č": 13,
+        "Ď": 14,
+        "ď": 15,
+        "Đ": 16,
+        "đ": 17,
+        "Ē": 18,
+        "ē": 19,
+        "Ĕ": 20,
+        "ĕ": 21,
+        "Ė": 22,
+        "ė": 23,
+        "Ę": 24,
+        "ę": 25,
+        "Ě": 26,
+        "ě": 27,
+        "Ĝ": 28,
+        "ĝ": 29,
+        "Ğ": 30,
+        "ğ": 31,
+        "Ġ": 32,
+        "ġ": 127,
+        "Ģ": 128,
+        "ģ": 129,
+        "Ĥ": 130,
+        "ĥ": 131,
+        "Ħ": 132,
+        "ħ": 133,
+        "Ĩ": 134,
+        "ĩ": 135,
+        "Ī": 136,
+        "ī": 137,
+        "Ĭ": 138,
+        "ĭ": 139,
+        "Į": 140,
+        "į": 141,
+        "İ": 142,
+        "ı": 143,
+        "Ĳ": 144,
+        "ĳ": 145,
+        "Ĵ": 146,
+        "ĵ": 147,
+        "Ķ": 148,
+        "ķ": 149,
+        "ĸ": 150,
+        "Ĺ": 151,
+        "ĺ": 152,
+        "Ļ": 153,
+        "ļ": 154,
+        "Ľ": 155,
+        "ľ": 156,
+        "Ŀ": 157,
+        "ŀ": 158,
+        "Ł": 159,
+        "ł": 160,
+        "Ń": 173,
+        "Ã©": 256,
+        "Ġa": 257,
+        "ab": 258,
+        "Ġab": 259,
+        "ĠÃ©": 260
+      },
+      "merges": [
+        [
+          "Ã",
+          "©"
+        ],
+        "Ġ a",
+        "a b",
+        "Ġa b",
+        [
+          "Ġ",
+          "Ã©"
+        ]
+      ]
+    },
+    "normalizer": {
+      "type": "NFC"
+    },
+    "pre_tokenizer": {
+      "type": "ByteLevel",
+      "add_prefix_space": false,
+      "use_regex": true
+    },
+    "added_tokens": [
+      {
+        "id": 300,
+        "content": "[CLS]",
+        "normalized": false
+      },
+      {
+        "id": 301,
+        "content": "[SEP]",
+        "normalized": false
+      },
+      {
+        "id": 302,
+        "content": "<KEEP>",
+        "normalized": false,
+        "lstrip": true,
+        "rstrip": true
+      },
+      {
+        "id": 303,
+        "content": "café",
+        "normalized": true,
+        "single_word": true
+      },
+      {
+        "id": 304,
+        "content": "é",
+        "normalized": false,
+        "single_word": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "one_bullet_three_skills",
+      "op": "requirements",
+      "job": "Required Qualifications\n- Proficiency with PostgreSQL, MongoDB, and Redis\nPreferred Skills\n- Terraform",
+      "expected": [
+        {
+          "quote": "Proficiency with PostgreSQL, MongoDB, and Redis",
+          "charStart": 26,
+          "charEnd": 73,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "db:postgresql",
+              "label": "PostgreSQL"
+            },
+            {
+              "id": "db:mongodb",
+              "label": "MongoDB"
+            },
+            {
+              "id": "db:redis",
+              "label": "Redis"
+            }
+          ]
+        },
+        {
+          "quote": "Terraform",
+          "charStart": 93,
+          "charEnd": 102,
+          "necessity": "preferred",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "devops:terraform",
+              "label": "Terraform"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested_punctuation",
+      "op": "requirements",
+      "job": "Required\n- Python (pandas, numpy); SQL; and Terraform",
+      "expected": [
+        {
+          "quote": "Python (pandas, numpy); SQL; and Terraform",
+          "charStart": 11,
+          "charEnd": 53,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            },
+            {
+              "id": "ml:pandas",
+              "label": "pandas"
+            },
+            {
+              "id": "ml:numpy",
+              "label": "NumPy"
+            },
+            {
+              "id": "lang:sql",
+              "label": "SQL"
+            },
+            {
+              "id": "devops:terraform",
+              "label": "Terraform"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preserve_alternatives",
+      "op": "requirements",
+      "job": "Required: Bachelor's degree or 8 years of software engineering experience",
+      "expected": [
+        {
+          "quote": "Bachelor's degree or 8 years of software engineering experience",
+          "charStart": 10,
+          "charEnd": 73,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "ignore_admin_sections",
+      "op": "requirements",
+      "job": "About us\nWork on important projects\nRequirements\n- Java\nBenefits\n- Free Java training\n- Salary: $100,000",
+      "expected": [
+        {
+          "quote": "Java",
+          "charStart": 51,
+          "charEnd": 55,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:java",
+              "label": "Java"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dedupe_keep_required",
+      "op": "requirements",
+      "job": "Preferred Skills\n- PostgreSQL.\nRequired Skills\n- PostgreSQL",
+      "expected": [
+        {
+          "quote": "PostgreSQL",
+          "charStart": 49,
+          "charEnd": 59,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "db:postgresql",
+              "label": "PostgreSQL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verb_wrapping",
+      "op": "requirements",
+      "job": "Requirements\n- Experience building with PostgreSQL\n  and operating databases in production.\n- Redis",
+      "expected": [
+        {
+          "quote": "Experience building with PostgreSQL\n  and operating databases in production.",
+          "charStart": 15,
+          "charEnd": 91,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "db:postgresql",
+              "label": "PostgreSQL"
+            }
+          ]
+        },
+        {
+          "quote": "Redis",
+          "charStart": 94,
+          "charEnd": 99,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "db:redis",
+              "label": "Redis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio_marks_preferred",
+      "op": "requirements",
+      "job": "Kubernetes is helpful",
+      "decoded": [
+        {
+          "quote": "Kubernetes",
+          "charStart": 0,
+          "charEnd": 10,
+          "necessity": "preferred"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Kubernetes is helpful",
+          "charStart": 0,
+          "charEnd": 21,
+          "necessity": "preferred",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "devops:kubernetes",
+              "label": "Kubernetes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jd_over_2048",
+      "op": "trim",
+      "preamble": "Our company builds valuable products for our customers.\n",
+      "repeat": 55,
+      "job": "Requirements\n- Experience with Rust\n- Kubernetes\nPreferred\n- Redis",
+      "limit": 140,
+      "expected": {
+        "total": 3091,
+        "selected": 98,
+        "text": "Our company builds valuable products for our customers.\n- Experience with Rust\n- Kubernetes\n- Redis"
+      }
+    },
+    {
+      "id": "markdown_qualification_headers",
+      "op": "requirements",
+      "job": "### **What We're Looking For**\n- Python\n### **Nice-to-Have Qualifications:**\n- Docker\n**Your Background** Kubernetes\nEducation & Experience: Bachelor's degree or equivalent experience\nPlus Skills: Redis",
+      "decoded": [
+        {
+          "quote": "Nice-to-Have Qualifications",
+          "charStart": 46,
+          "charEnd": 73,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Python",
+          "charStart": 33,
+          "charEnd": 39,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "Docker",
+          "charStart": 79,
+          "charEnd": 85,
+          "necessity": "preferred",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "devops:docker",
+              "label": "Docker"
+            }
+          ]
+        },
+        {
+          "quote": "Kubernetes",
+          "charStart": 106,
+          "charEnd": 116,
+          "necessity": "required",
+          "reqId": "r3",
+          "subSkills": [
+            {
+              "id": "devops:kubernetes",
+              "label": "Kubernetes"
+            }
+          ]
+        },
+        {
+          "quote": "Bachelor's degree or equivalent experience",
+          "charStart": 141,
+          "charEnd": 183,
+          "necessity": "required",
+          "reqId": "r4",
+          "subSkills": []
+        },
+        {
+          "quote": "Redis",
+          "charStart": 197,
+          "charEnd": 202,
+          "necessity": "preferred",
+          "reqId": "r5",
+          "subSkills": [
+            {
+              "id": "db:redis",
+              "label": "Redis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offer_and_benefit_headings_override_bio",
+      "op": "requirements",
+      "job": "What You'll Bring: Java\n## Tech Breakdown\n80% Python development\n**The Offer**\nContinuous education and certifications\n- Medical, Dental, and Vision Insurance\n- Vacation/Sick Time\n- PTO\n- 401(k)\nSalary: $140,000 with annual bonus\nEqual Opportunity\nWe provide professional training in Java.",
+      "decoded": [
+        {
+          "quote": "Tech Breakdown",
+          "charStart": 27,
+          "charEnd": 41,
+          "necessity": "required"
+        },
+        {
+          "quote": "80% Python development",
+          "charStart": 42,
+          "charEnd": 64,
+          "necessity": "required"
+        },
+        {
+          "quote": "The Offer",
+          "charStart": 67,
+          "charEnd": 76,
+          "necessity": "required"
+        },
+        {
+          "quote": "Continuous education and certifications",
+          "charStart": 79,
+          "charEnd": 118,
+          "necessity": "required"
+        },
+        {
+          "quote": "Medical, Dental, and Vision Insurance",
+          "charStart": 121,
+          "charEnd": 158,
+          "necessity": "required"
+        },
+        {
+          "quote": "PTO",
+          "charStart": 182,
+          "charEnd": 185,
+          "necessity": "required"
+        },
+        {
+          "quote": "401(k)",
+          "charStart": 188,
+          "charEnd": 194,
+          "necessity": "required"
+        },
+        {
+          "quote": "annual bonus",
+          "charStart": 217,
+          "charEnd": 229,
+          "necessity": "required"
+        },
+        {
+          "quote": "professional training in Java",
+          "charStart": 259,
+          "charEnd": 288,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Java",
+          "charStart": 19,
+          "charEnd": 23,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:java",
+              "label": "Java"
+            }
+          ]
+        },
+        {
+          "quote": "80% Python development",
+          "charStart": 42,
+          "charEnd": 64,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "required_and_preferred_sentences",
+      "op": "requirements",
+      "job": "Good foundation on Unix and bash. Some basic knowledge of Cloud networking is preferred.",
+      "expected": [
+        {
+          "quote": "Good foundation on Unix and bash.",
+          "charStart": 0,
+          "charEnd": 33,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "os:unix",
+              "label": "Unix"
+            },
+            {
+              "id": "lang:bash",
+              "label": "Bash"
+            }
+          ]
+        },
+        {
+          "quote": "Some basic knowledge of Cloud networking is preferred.",
+          "charStart": 34,
+          "charEnd": 88,
+          "necessity": "preferred",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "cloud:cloud-computing",
+              "label": "Cloud Computing"
+            },
+            {
+              "id": "networking:network",
+              "label": "Computer Networking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio_splits_scraped_prose_at_word_boundaries",
+      "op": "requirements",
+      "job": "About You: Production experience with Node.js  Familiarity with Terraform; Proficiency with Kubernetes.",
+      "decoded": [
+        {
+          "quote": "duction experience with Node.",
+          "charStart": 14,
+          "charEnd": 43,
+          "necessity": "required"
+        },
+        {
+          "quote": "Familiarity with Terra",
+          "charStart": 47,
+          "charEnd": 69,
+          "necessity": "required"
+        },
+        {
+          "quote": "Proficiency with Kubernetes.",
+          "charStart": 75,
+          "charEnd": 103,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Production experience with Node.js",
+          "charStart": 11,
+          "charEnd": 45,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "runtime:nodejs",
+              "label": "Node.js"
+            }
+          ]
+        },
+        {
+          "quote": "Familiarity with Terraform",
+          "charStart": 47,
+          "charEnd": 73,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "devops:terraform",
+              "label": "Terraform"
+            }
+          ]
+        },
+        {
+          "quote": "Proficiency with Kubernetes.",
+          "charStart": 75,
+          "charEnd": 103,
+          "necessity": "required",
+          "reqId": "r3",
+          "subSkills": [
+            {
+              "id": "devops:kubernetes",
+              "label": "Kubernetes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distinct_bio_spans_keep_one_bullet",
+      "op": "requirements",
+      "job": "Minimum Skills:\n- PostgreSQL, MongoDB, and Redis\n- Experience with Python. Must include writing tests.",
+      "decoded": [
+        {
+          "quote": "PostgreSQL",
+          "charStart": 18,
+          "charEnd": 28,
+          "necessity": "required"
+        },
+        {
+          "quote": "MongoDB",
+          "charStart": 30,
+          "charEnd": 37,
+          "necessity": "required"
+        },
+        {
+          "quote": "Redis",
+          "charStart": 43,
+          "charEnd": 48,
+          "necessity": "preferred"
+        },
+        {
+          "quote": "Experience with Python",
+          "charStart": 51,
+          "charEnd": 73,
+          "necessity": "required"
+        },
+        {
+          "quote": "Must include writing tests",
+          "charStart": 75,
+          "charEnd": 101,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "PostgreSQL, MongoDB, and Redis",
+          "charStart": 18,
+          "charEnd": 48,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "db:postgresql",
+              "label": "PostgreSQL"
+            },
+            {
+              "id": "db:mongodb",
+              "label": "MongoDB"
+            },
+            {
+              "id": "db:redis",
+              "label": "Redis"
+            }
+          ]
+        },
+        {
+          "quote": "Experience with Python. Must include writing tests.",
+          "charStart": 51,
+          "charEnd": 102,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bio_rescue_outside_qualifications",
+      "op": "requirements",
+      "job": "Hands-on service ownership\nRequired Skills: Java\nAbout the Role\nWe build reliable services for local businesses.\nSystems design for distributed workloads\nDaily Responsibilities\nWrite sprint notes\nOperational readiness for distributed services\nPerks\nTraining in Terraform",
+      "decoded": [
+        {
+          "quote": "service ownership",
+          "charStart": 9,
+          "charEnd": 26,
+          "necessity": "required"
+        },
+        {
+          "quote": "Systems design",
+          "charStart": 113,
+          "charEnd": 127,
+          "necessity": "required"
+        },
+        {
+          "quote": "Daily Responsibilities",
+          "charStart": 154,
+          "charEnd": 176,
+          "necessity": "required"
+        },
+        {
+          "quote": "Operational readiness",
+          "charStart": 196,
+          "charEnd": 217,
+          "necessity": "preferred"
+        },
+        {
+          "quote": "Training in Terraform",
+          "charStart": 249,
+          "charEnd": 270,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Hands-on service ownership",
+          "charStart": 0,
+          "charEnd": 26,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": []
+        },
+        {
+          "quote": "Java",
+          "charStart": 44,
+          "charEnd": 48,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:java",
+              "label": "Java"
+            }
+          ]
+        },
+        {
+          "quote": "Systems design for distributed workloads",
+          "charStart": 113,
+          "charEnd": 153,
+          "necessity": "required",
+          "reqId": "r3",
+          "subSkills": []
+        },
+        {
+          "quote": "Operational readiness for distributed services",
+          "charStart": 196,
+          "charEnd": 242,
+          "necessity": "preferred",
+          "reqId": "r4",
+          "subSkills": []
+        },
+        {
+          "quote": "Training in Terraform",
+          "charStart": 249,
+          "charEnd": 270,
+          "necessity": "required",
+          "reqId": "r5",
+          "subSkills": [
+            {
+              "id": "devops:terraform",
+              "label": "Terraform"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inline_scraped_sections_keep_bullet_boundaries",
+      "op": "requirements",
+      "job": "About Us: We build cloud software. Key Responsibilities: - Run regular standups Basic Qualifications: - Experience with Python - PostgreSQL, MongoDB, and Redis Nice-to-Have Qualifications: - Familiarity with Terraform The Offer: - Training in Kubernetes",
+      "decoded": [
+        {
+          "quote": "Training in Kubernetes",
+          "charStart": 231,
+          "charEnd": 253,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Experience with Python",
+          "charStart": 104,
+          "charEnd": 126,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "PostgreSQL, MongoDB, and Redis",
+          "charStart": 129,
+          "charEnd": 159,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "db:postgresql",
+              "label": "PostgreSQL"
+            },
+            {
+              "id": "db:mongodb",
+              "label": "MongoDB"
+            },
+            {
+              "id": "db:redis",
+              "label": "Redis"
+            }
+          ]
+        },
+        {
+          "quote": "Familiarity with Terraform",
+          "charStart": 191,
+          "charEnd": 217,
+          "necessity": "preferred",
+          "reqId": "r3",
+          "subSkills": [
+            {
+              "id": "devops:terraform",
+              "label": "Terraform"
+            }
+          ]
+        },
+        {
+          "quote": "Training in Kubernetes",
+          "charStart": 231,
+          "charEnd": 253,
+          "necessity": "required",
+          "reqId": "r4",
+          "subSkills": [
+            {
+              "id": "devops:kubernetes",
+              "label": "Kubernetes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unheaded_admin_prose_ignores_bio",
+      "op": "requirements",
+      "job": "Required Skills:\n- Knowledge of Python\nOur compensation includes annual salary and a bonus.\nSpecific benefits are shown on our careers page.\nWe provide equal employment opportunities to all applicants.",
+      "decoded": [
+        {
+          "quote": "annual salary and a bonus",
+          "charStart": 65,
+          "charEnd": 90,
+          "necessity": "required"
+        },
+        {
+          "quote": "Specific benefits",
+          "charStart": 92,
+          "charEnd": 109,
+          "necessity": "required"
+        },
+        {
+          "quote": "equal employment opportunities",
+          "charStart": 152,
+          "charEnd": 182,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Knowledge of Python",
+          "charStart": 19,
+          "charEnd": 38,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sticky_excluded_about_job_headings",
+      "op": "requirements",
+      "job": "About the job\nWe build software.\nRequired: Experience with Python\nKey Qualifications\n- 5+ years with Go\nRole And Responsibilities\n- Build services\nYour Key Skills\n- SQL\nAbout You And Your Skills\n- Proficiency with Kubernetes",
+      "expected": [
+        {
+          "quote": "Experience with Python",
+          "charStart": 43,
+          "charEnd": 65,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "5+ years with Go",
+          "charStart": 87,
+          "charEnd": 103,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:go",
+              "label": "Go"
+            }
+          ]
+        },
+        {
+          "quote": "SQL",
+          "charStart": 165,
+          "charEnd": 168,
+          "necessity": "required",
+          "reqId": "r3",
+          "subSkills": [
+            {
+              "id": "lang:sql",
+              "label": "SQL"
+            }
+          ]
+        },
+        {
+          "quote": "Proficiency with Kubernetes",
+          "charStart": 197,
+          "charEnd": 224,
+          "necessity": "required",
+          "reqId": "r4",
+          "subSkills": [
+            {
+              "id": "devops:kubernetes",
+              "label": "Kubernetes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "about_company_excluded_admin_filters",
+      "op": "requirements",
+      "job": "About AtkinsRéalis\nCandidate Privacy Notice | Wood Mackenzie\nRequired Skills:\n- Java\nhttps://example.com/jobs\nApply today\nPension contribution\nReasonable accommodation\nWe do not discriminate",
+      "expected": [
+        {
+          "quote": "Java",
+          "charStart": 80,
+          "charEnd": 84,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:java",
+              "label": "Java"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flattened_colonless_headings",
+      "op": "requirements",
+      "job": "Overview We build tools Responsibilities - Build APIs What you bring 3 years of Unity experience",
+      "expected": [
+        {
+          "quote": "3 years of Unity experience",
+          "charStart": 69,
+          "charEnd": 96,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "necessity_switch_clause",
+      "op": "requirements",
+      "job": "Required: Python required, Go preferred.",
+      "expected": [
+        {
+          "quote": "Python required",
+          "charStart": 10,
+          "charEnd": 25,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "Go preferred.",
+          "charStart": 27,
+          "charEnd": 40,
+          "necessity": "preferred",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:go",
+              "label": "Go"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin_intro_then_requirement",
+      "op": "requirements",
+      "job": "We offer insurance. You must have SQL experience.",
+      "expected": [
+        {
+          "quote": "You must have SQL experience.",
+          "charStart": 20,
+          "charEnd": 49,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:sql",
+              "label": "SQL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excluded_about_then_prose_heading",
+      "op": "requirements",
+      "job": "About Us: We build games. What you bring 3 years of Unity experience.",
+      "expected": [
+        {
+          "quote": "3 years of Unity experience.",
+          "charStart": 41,
+          "charEnd": 69,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "multi_sentence_bullet_split",
+      "op": "requirements",
+      "job": "Required Skills:\n- Experience with Python. 5+ years Kubernetes.",
+      "expected": [
+        {
+          "quote": "Experience with Python.",
+          "charStart": 19,
+          "charEnd": 42,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "5+ years Kubernetes.",
+          "charStart": 43,
+          "charEnd": 63,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "devops:kubernetes",
+              "label": "Kubernetes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inline_bullets_after_heading",
+      "op": "requirements",
+      "job": "Required Skills: • Python • Go • AWS",
+      "expected": [
+        {
+          "quote": "Python",
+          "charStart": 19,
+          "charEnd": 25,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "Go",
+          "charStart": 28,
+          "charEnd": 30,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:go",
+              "label": "Go"
+            }
+          ]
+        },
+        {
+          "quote": "AWS",
+          "charStart": 33,
+          "charEnd": 36,
+          "necessity": "required",
+          "reqId": "r3",
+          "subSkills": [
+            {
+              "id": "cloud:aws",
+              "label": "AWS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inline_bullets_after_nested_heading",
+      "op": "requirements",
+      "job": "Qualifications: We seek: • Python • Go • AWS",
+      "expected": [
+        {
+          "quote": "Python",
+          "charStart": 27,
+          "charEnd": 33,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "Go",
+          "charStart": 36,
+          "charEnd": 38,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:go",
+              "label": "Go"
+            }
+          ]
+        },
+        {
+          "quote": "AWS",
+          "charStart": 41,
+          "charEnd": 44,
+          "necessity": "required",
+          "reqId": "r3",
+          "subSkills": [
+            {
+              "id": "cloud:aws",
+              "label": "AWS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "independent_duration_comma_clauses",
+      "op": "requirements",
+      "job": "Requirements:\n- 5+ years of Java and 3+ years of SQL",
+      "expected": [
+        {
+          "quote": "5+ years of Java",
+          "charStart": 16,
+          "charEnd": 32,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:java",
+              "label": "Java"
+            }
+          ]
+        },
+        {
+          "quote": "3+ years of SQL",
+          "charStart": 37,
+          "charEnd": 52,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:sql",
+              "label": "SQL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java_sql_duration_with_bio",
+      "op": "requirements",
+      "job": "Requirements:\n- Java 3+ years and SQL 5+ years",
+      "decoded": [
+        {
+          "quote": "Java 3+ years",
+          "charStart": 14,
+          "charEnd": 27,
+          "necessity": "required"
+        },
+        {
+          "quote": "SQL 5+ years",
+          "charStart": 32,
+          "charEnd": 44,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Java 3+ years",
+          "charStart": 16,
+          "charEnd": 29,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": []
+        },
+        {
+          "quote": "SQL 5+ years",
+          "charStart": 34,
+          "charEnd": 46,
+          "necessity": "required",
+          "reqId": "r2",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "sentence_break_parentheses_quotes",
+      "op": "requirements",
+      "job": "Requirements: Experience with Python. (Preferred) Experience with Go.",
+      "expected": [
+        {
+          "quote": "Experience with Python.",
+          "charStart": 14,
+          "charEnd": 37,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ]
+        },
+        {
+          "quote": "(Preferred) Experience with Go.",
+          "charStart": 38,
+          "charEnd": 69,
+          "necessity": "preferred",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:go",
+              "label": "Go"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sentence_break_eg_abbreviation",
+      "op": "requirements",
+      "job": "Requirements: Experience with Python (e.g.) SQL. (Preferred) Experience with Go.",
+      "expected": [
+        {
+          "quote": "Experience with Python (e.g.) SQL.",
+          "charStart": 14,
+          "charEnd": 48,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            },
+            {
+              "id": "lang:sql",
+              "label": "SQL"
+            }
+          ]
+        },
+        {
+          "quote": "(Preferred) Experience with Go.",
+          "charStart": 49,
+          "charEnd": 80,
+          "necessity": "preferred",
+          "reqId": "r2",
+          "subSkills": [
+            {
+              "id": "lang:go",
+              "label": "Go"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "admin_filters_full",
+      "op": "requirements",
+      "job": "Required:\n- Java\n- Salary: $140,000\n- Reasonable accommodation is available\n- We do not discriminate\n- Inclusive and accessible workplace\n- Candidate privacy notice\n- Background check required\n- Drug screen\n- Pension contribution\n- Life assurance\n- Private medical insurance\n- https://example.com/careers\n- Apply today",
+      "expected": [
+        {
+          "quote": "Java",
+          "charStart": 12,
+          "charEnd": 16,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:java",
+              "label": "Java"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combined_admin_requirement_clause",
+      "op": "requirements",
+      "job": "Requirements:\n- We offer insurance; You must have SQL experience",
+      "expected": [
+        {
+          "quote": "You must have SQL experience",
+          "charStart": 36,
+          "charEnd": 64,
+          "necessity": "required",
+          "reqId": "r1",
+          "subSkills": [
+            {
+              "id": "lang:sql",
+              "label": "SQL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bom_and_crlf_marks",
+      "op": "audit",
+      "resume": "﻿Engineer | 2018 - 2024\r\nBuilt Python systems.",
+      "job": "﻿Required:\r\n- Python",
+      "expected": {
+        "schemaVersion": "localats.audit.v1",
+        "model": {
+          "id": "localats-v1-fixture",
+          "version": "1.0.0",
+          "backend": "mock",
+          "runtime": "test",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "evaluationDate": "2026-12-18",
+        "documentDiagnostics": {
+          "resumeWords": 6,
+          "resumeTokens": 44,
+          "jdTokens": 18,
+          "windowCount": 1,
+          "warnings": [],
+          "scoredRequirements": 1,
+          "omittedRequirements": 0,
+          "omittedMandatoryCount": 0,
+          "coverageComplete": true
+        },
+        "timeline": {
+          "careerYears": 7,
+          "internshipYears": 0,
+          "confidence": "complete",
+          "intervals": [
+            {
+              "quote": "2018 - 2024",
+              "charStart": 11,
+              "charEnd": 22,
+              "startMonth": 24216,
+              "endMonth": 24300,
+              "kind": "work"
+            }
+          ],
+          "excludedIntervals": [],
+          "diagnostics": []
+        },
+        "copyAudit": {
+          "copiedRatio": 0,
+          "copiedSpans": [],
+          "flaggedRequirementIds": []
+        },
+        "score": {
+          "matchScore": 100,
+          "verdict": "Strong Match",
+          "earnedPoints": 2,
+          "maxPoints": 2,
+          "requiredSupported": 1,
+          "requiredTotal": 1,
+          "preferredSupported": 0,
+          "preferredTotal": 0,
+          "mandatoryGaps": []
+        },
+        "findings": [
+          {
+            "label": "supported",
+            "probabilities": {
+              "supported": 0.998994623915,
+              "partial": 0.000335125362,
+              "not_evidenced": 0.000335125362,
+              "contradicted": 0.000335125362
+            },
+            "entropy": 0.006527394724,
+            "confidence": "high",
+            "evidenceSpans": [
+              {
+                "quote": "Engineer | 2018 - 2024",
+                "charStart": 0,
+                "charEnd": 22,
+                "lineNumber": 1,
+                "attentionMass": 0.5,
+                "source": "neural"
+              },
+              {
+                "quote": "Built Python systems.",
+                "charStart": 23,
+                "charEnd": 44,
+                "lineNumber": 2,
+                "attentionMass": 0.477272727273,
+                "source": "neural"
+              }
+            ],
+            "reqId": "r1",
+            "text": "Python",
+            "necessity": "required",
+            "subSkills": [
+              {
+                "id": "lang:python",
+                "label": "Python",
+                "presentInWork": true,
+                "presentInSkillsOnly": false
+              }
+            ],
+            "trace": {
+              "neuralLabel": "supported",
+              "rulesApplied": [],
+              "finalLabel": "supported"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "dependent_including_duration_not_split",
+      "op": "requirements",
+      "job": "Requirements:\n- 3+ years of professional software engineering experience, including at least 1 year building production systems.",
+      "expected": [
+        {
+          "quote": "3+ years of professional software engineering experience, including at least 1 year building production systems.",
+          "charStart": 16,
+          "charEnd": 128,
+          "necessity": "required",
+          "subSkills": [],
+          "reqId": "r1"
+        }
+      ]
+    },
+    {
+      "id": "dependent_with_duration_not_split",
+      "op": "requirements",
+      "job": "Requirements:\n- 4 years experience in System Engineering, with at least 1 year of experience C5ISR System Engineering",
+      "expected": [
+        {
+          "quote": "4 years experience in System Engineering, with at least 1 year of experience C5ISR System Engineering",
+          "charStart": 16,
+          "charEnd": 117,
+          "necessity": "required",
+          "subSkills": [],
+          "reqId": "r1"
+        }
+      ]
+    },
+    {
+      "id": "parenthetical_number_not_inline_bullet",
+      "op": "requirements",
+      "job": "Requirements:\n- One (1) year of minimum experience developing software.",
+      "expected": [
+        {
+          "quote": "One (1) year of minimum experience developing software.",
+          "charStart": 16,
+          "charEnd": 71,
+          "necessity": "required",
+          "subSkills": [],
+          "reqId": "r1"
+        }
+      ]
+    },
+    {
+      "id": "storage_data_protection_not_admin_filtered",
+      "op": "requirements",
+      "job": "Requirements:\n- Block, file, object, and archive storage technologies knowledge including Pure, Cleversafe, and NetApp; data protection solutions such as Commvault.",
+      "expected": [
+        {
+          "quote": "Block, file, object, and archive storage technologies knowledge including Pure, Cleversafe, and NetApp; data protection solutions such as Commvault.",
+          "charStart": 16,
+          "charEnd": 164,
+          "necessity": "required",
+          "subSkills": [],
+          "reqId": "r1"
+        }
+      ]
+    },
+    {
+      "id": "split_sentence_single_space_phrase_kept",
+      "op": "requirements",
+      "job": "Required:\n- Solid SQL and API integration experience; familiarity with FHIR is a strong plus.",
+      "decoded": [
+        {
+          "quote": "Solid SQL and API integration",
+          "charStart": 12,
+          "charEnd": 41,
+          "necessity": "required"
+        },
+        {
+          "quote": "experience; familiarity with FHIR is a strong plus.",
+          "charStart": 42,
+          "charEnd": 93,
+          "necessity": "required"
+        }
+      ],
+      "expected": [
+        {
+          "quote": "Solid SQL and API integration experience; familiarity with FHIR is a strong plus.",
+          "charStart": 12,
+          "charEnd": 93,
+          "necessity": "required",
+          "subSkills": [
+            {
+              "id": "project:solid",
+              "label": "SOLID Principles"
+            },
+            {
+              "id": "lang:sql",
+              "label": "SQL"
+            },
+            {
+              "id": "tech:api",
+              "label": "API"
+            }
+          ],
+          "reqId": "r1"
+        }
+      ]
+    },
+    {
+      "id": "summary_and_benefits_noise_pruned",
+      "op": "requirements",
+      "job": "Summary\nWe are a fast-growing company building tools for teams.\nRequired Qualifications:\n- Experience with Python\nBenefits:\n- Competitive salary and medical, dental insurance\n- Equal opportunity employer\nAt Acme, we offer flexible work-life balance and paid time off.\n",
+      "expected": [
+        {
+          "quote": "Experience with Python",
+          "charStart": 91,
+          "charEnd": 113,
+          "necessity": "required",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ],
+          "reqId": "r1"
+        }
+      ]
+    },
+    {
+      "id": "clearance_requirement_kept",
+      "op": "requirements",
+      "job": "Required:\n- Must have an active TS/SCI security clearance.\n- Python experience\n",
+      "expected": [
+        {
+          "quote": "Must have an active TS/SCI security clearance.",
+          "charStart": 12,
+          "charEnd": 58,
+          "necessity": "required",
+          "subSkills": [
+            {
+              "id": "lang:typescript",
+              "label": "TypeScript"
+            },
+            {
+              "id": "security:cybersecurity",
+              "label": "Cybersecurity"
+            }
+          ],
+          "reqId": "r1"
+        },
+        {
+          "quote": "Python experience",
+          "charStart": 61,
+          "charEnd": 78,
+          "necessity": "required",
+          "subSkills": [
+            {
+              "id": "lang:python",
+              "label": "Python"
+            }
+          ],
+          "reqId": "r2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "cases": [
+    {
+      "id": "implicit_hierarchy_00_nextjs_react",
+      "op": "tech_skills",
+      "text": "Built and operated Next.js in production.",
+      "expected": {
+        "matched": [
+          "frontend:nextjs"
+        ],
+        "expanded": [
+          "frontend:nextjs",
+          "frontend:react",
+          "lang:javascript",
+          "runtime:nodejs"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_01_eks_kubernetes",
+      "op": "tech_skills",
+      "text": "Built and operated AWS EKS in production.",
+      "expected": {
+        "matched": [
+          "cloud:eks"
+        ],
+        "expanded": [
+          "cloud:aws",
+          "cloud:cloud-computing",
+          "cloud:eks",
+          "devops:containers",
+          "devops:kubernetes"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_02_postgresql_sql",
+      "op": "tech_skills",
+      "text": "Built and operated PostgreSQL in production.",
+      "expected": {
+        "matched": [
+          "db:postgresql"
+        ],
+        "expanded": [
+          "db:postgresql",
+          "lang:sql"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_03_pytorch_deep_learning",
+      "op": "tech_skills",
+      "text": "Built and operated PyTorch in production.",
+      "expected": {
+        "matched": [
+          "ai:pytorch"
+        ],
+        "expanded": [
+          "ai:artificial-intelligence",
+          "ai:deep-learning",
+          "ai:machine-learning",
+          "ai:pytorch",
+          "lang:python"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_04_typescript_javascript",
+      "op": "tech_skills",
+      "text": "Built and operated TypeScript in production.",
+      "expected": {
+        "matched": [
+          "lang:typescript"
+        ],
+        "expanded": [
+          "lang:javascript",
+          "lang:typescript"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_05_gke_kubernetes",
+      "op": "tech_skills",
+      "text": "Built and operated Google GKE in production.",
+      "expected": {
+        "matched": [
+          "cloud:gke"
+        ],
+        "expanded": [
+          "cloud:cloud-computing",
+          "cloud:gcp",
+          "cloud:gke",
+          "devops:containers",
+          "devops:kubernetes"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_06_mysql_sql",
+      "op": "tech_skills",
+      "text": "Built and operated MySQL in production.",
+      "expected": {
+        "matched": [
+          "db:mysql"
+        ],
+        "expanded": [
+          "db:mysql",
+          "lang:sql"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_07_tensorflow_deep_learning",
+      "op": "tech_skills",
+      "text": "Built and operated TensorFlow in production.",
+      "expected": {
+        "matched": [
+          "ai:tensorflow"
+        ],
+        "expanded": [
+          "ai:artificial-intelligence",
+          "ai:deep-learning",
+          "ai:machine-learning",
+          "ai:tensorflow",
+          "lang:python"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_08_nodejs_javascript",
+      "op": "tech_skills",
+      "text": "Built and operated Node.js in production.",
+      "expected": {
+        "matched": [
+          "runtime:nodejs"
+        ],
+        "expanded": [
+          "lang:javascript",
+          "runtime:nodejs"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_09_openshift_kubernetes",
+      "op": "tech_skills",
+      "text": "Built and operated OpenShift in production.",
+      "expected": {
+        "matched": [
+          "cloud:openshift"
+        ],
+        "expanded": [
+          "cloud:openshift",
+          "devops:containers",
+          "devops:kubernetes"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_10_snowflake_sql",
+      "op": "tech_skills",
+      "text": "Built and operated Snowflake in production.",
+      "expected": {
+        "matched": [
+          "db:snowflake"
+        ],
+        "expanded": [
+          "db:data-warehouse",
+          "db:snowflake",
+          "lang:sql"
+        ]
+      }
+    },
+    {
+      "id": "implicit_hierarchy_11_langgraph_agent_orchestration",
+      "op": "tech_skills",
+      "text": "Built and operated LangGraph in production.",
+      "expected": {
+        "matched": [
+          "ai:langgraph"
+        ],
+        "expanded": [
+          "ai:agent-orchestration",
+          "ai:artificial-intelligence",
+          "ai:langchain",
+          "ai:langgraph",
+          "ai:llm",
+          "ai:machine-learning"
+        ]
+      }
+    },
+    {
+      "id": "requirement_agent_orchestration",
+      "op": "tech_skills",
+      "text": "Production experience with Agent orchestration.",
+      "expected": {
+        "matched": [
+          "ai:agent-orchestration"
+        ],
+        "expanded": [
+          "ai:agent-orchestration",
+          "ai:artificial-intelligence",
+          "ai:llm",
+          "ai:machine-learning"
+        ]
+      }
+    },
+    {
+      "id": "alias_openshift_container_platform",
+      "op": "tech_skills",
+      "text": "Red Hat OpenShift Container Platform",
+      "expected": {
+        "matched": [
+          "cloud:openshift"
+        ],
+        "expanded": [
+          "cloud:openshift",
+          "devops:containers",
+          "devops:kubernetes"
+        ]
+      }
+    },
+    {
+      "id": "alias_multi_agent_orchestration",
+      "op": "tech_skills",
+      "text": "multi-agent orchestration",
+      "expected": {
+        "matched": [
+          "ai:agent-orchestration"
+        ],
+        "expanded": [
+          "ai:agent-orchestration",
+          "ai:artificial-intelligence",
+          "ai:llm",
+          "ai:machine-learning"
+        ]
+      }
+    },
+    {
+      "id": "one_way_react_excludes_nextjs_remix",
+      "op": "tech_skills",
+      "ids": [
+        "frontend:react"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "frontend:react",
+          "lang:javascript"
+        ]
+      }
+    },
+    {
+      "id": "one_way_kubernetes_excludes_eks",
+      "op": "tech_skills",
+      "ids": [
+        "devops:kubernetes"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "devops:containers",
+          "devops:kubernetes"
+        ]
+      }
+    },
+    {
+      "id": "one_way_sql_excludes_snowflake_postgres_mysql",
+      "op": "tech_skills",
+      "ids": [
+        "lang:sql"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "lang:sql"
+        ]
+      }
+    },
+    {
+      "id": "one_way_deep_learning_excludes_pytorch_tensorflow",
+      "op": "tech_skills",
+      "ids": [
+        "ai:deep-learning"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "ai:artificial-intelligence",
+          "ai:deep-learning",
+          "ai:machine-learning"
+        ]
+      }
+    },
+    {
+      "id": "one_way_agent_orchestration_excludes_langgraph",
+      "op": "tech_skills",
+      "ids": [
+        "ai:agent-orchestration"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "ai:agent-orchestration",
+          "ai:artificial-intelligence",
+          "ai:llm",
+          "ai:machine-learning"
+        ]
+      }
+    },
+    {
+      "id": "one_way_javascript_excludes_typescript_nodejs",
+      "op": "tech_skills",
+      "ids": [
+        "lang:javascript"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "lang:javascript"
+        ]
+      }
+    },
+    {
+      "id": "one_way_dart_excludes_flutter",
+      "op": "tech_skills",
+      "ids": [
+        "lang:dart"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "lang:dart"
+        ]
+      }
+    },
+    {
+      "id": "flutter_still_implies_dart",
+      "op": "tech_skills",
+      "ids": [
+        "mobile:flutter"
+      ],
+      "expected": {
+        "matched": [],
+        "expanded": [
+          "lang:dart",
+          "mobile:flutter"
+        ]
+      }
+    }
+  ]
+}

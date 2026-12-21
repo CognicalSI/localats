@@ -1,0 +1,1048 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "tokenizer": {
+    "model": {
+      "type": "BPE",
+      "vocab": {
+        "!": 33,
+        "\"": 34,
+        "#": 35,
+        "$": 36,
+        "%": 37,
+        "&": 38,
+        "'": 39,
+        "(": 40,
+        ")": 41,
+        "*": 42,
+        "+": 43,
+        ",": 44,
+        "-": 45,
+        ".": 46,
+        "/": 47,
+        "0": 48,
+        "1": 49,
+        "2": 50,
+        "3": 51,
+        "4": 52,
+        "5": 53,
+        "6": 54,
+        "7": 55,
+        "8": 56,
+        "9": 57,
+        ":": 58,
+        ";": 59,
+        "<": 60,
+        "=": 61,
+        ">": 62,
+        "?": 63,
+        "@": 64,
+        "A": 65,
+        "B": 66,
+        "C": 67,
+        "D": 68,
+        "E": 69,
+        "F": 70,
+        "G": 71,
+        "H": 72,
+        "I": 73,
+        "J": 74,
+        "K": 75,
+        "L": 76,
+        "M": 77,
+        "N": 78,
+        "O": 79,
+        "P": 80,
+        "Q": 81,
+        "R": 82,
+        "S": 83,
+        "T": 84,
+        "U": 85,
+        "V": 86,
+        "W": 87,
+        "X": 88,
+        "Y": 89,
+        "Z": 90,
+        "[": 91,
+        "\\": 92,
+        "]": 93,
+        "^": 94,
+        "_": 95,
+        "`": 96,
+        "a": 97,
+        "b": 98,
+        "c": 99,
+        "d": 100,
+        "e": 101,
+        "f": 102,
+        "g": 103,
+        "h": 104,
+        "i": 105,
+        "j": 106,
+        "k": 107,
+        "l": 108,
+        "m": 109,
+        "n": 110,
+        "o": 111,
+        "p": 112,
+        "q": 113,
+        "r": 114,
+        "s": 115,
+        "t": 116,
+        "u": 117,
+        "v": 118,
+        "w": 119,
+        "x": 120,
+        "y": 121,
+        "z": 122,
+        "{": 123,
+        "|": 124,
+        "}": 125,
+        "~": 126,
+        "¡": 161,
+        "¢": 162,
+        "£": 163,
+        "¤": 164,
+        "¥": 165,
+        "¦": 166,
+        "§": 167,
+        "¨": 168,
+        "©": 169,
+        "ª": 170,
+        "«": 171,
+        "¬": 172,
+        "®": 174,
+        "¯": 175,
+        "°": 176,
+        "±": 177,
+        "²": 178,
+        "³": 179,
+        "´": 180,
+        "µ": 181,
+        "¶": 182,
+        "·": 183,
+        "¸": 184,
+        "¹": 185,
+        "º": 186,
+        "»": 187,
+        "¼": 188,
+        "½": 189,
+        "¾": 190,
+        "¿": 191,
+        "À": 192,
+        "Á": 193,
+        "Â": 194,
+        "Ã": 195,
+        "Ä": 196,
+        "Å": 197,
+        "Æ": 198,
+        "Ç": 199,
+        "È": 200,
+        "É": 201,
+        "Ê": 202,
+        "Ë": 203,
+        "Ì": 204,
+        "Í": 205,
+        "Î": 206,
+        "Ï": 207,
+        "Ð": 208,
+        "Ñ": 209,
+        "Ò": 210,
+        "Ó": 211,
+        "Ô": 212,
+        "Õ": 213,
+        "Ö": 214,
+        "×": 215,
+        "Ø": 216,
+        "Ù": 217,
+        "Ú": 218,
+        "Û": 219,
+        "Ü": 220,
+        "Ý": 221,
+        "Þ": 222,
+        "ß": 223,
+        "à": 224,
+        "á": 225,
+        "â": 226,
+        "ã": 227,
+        "ä": 228,
+        "å": 229,
+        "æ": 230,
+        "ç": 231,
+        "è": 232,
+        "é": 233,
+        "ê": 234,
+        "ë": 235,
+        "ì": 236,
+        "í": 237,
+        "î": 238,
+        "ï": 239,
+        "ð": 240,
+        "ñ": 241,
+        "ò": 242,
+        "ó": 243,
+        "ô": 244,
+        "õ": 245,
+        "ö": 246,
+        "÷": 247,
+        "ø": 248,
+        "ù": 249,
+        "ú": 250,
+        "û": 251,
+        "ü": 252,
+        "ý": 253,
+        "þ": 254,
+        "ÿ": 255,
+        "Ā": 0,
+        "ā": 1,
+        "Ă": 2,
+        "ă": 3,
+        "Ą": 4,
+        "ą": 5,
+        "Ć": 6,
+        "ć": 7,
+        "Ĉ": 8,
+        "ĉ": 9,
+        "Ċ": 10,
+        "ċ": 11,
+        "Č": 12,
+        "č": 13,
+        "Ď": 14,
+        "ď": 15,
+        "Đ": 16,
+        "đ": 17,
+        "Ē": 18,
+        "ē": 19,
+        "Ĕ": 20,
+        "ĕ": 21,
+        "Ė": 22,
+        "ė": 23,
+        "Ę": 24,
+        "ę": 25,
+        "Ě": 26,
+        "ě": 27,
+        "Ĝ": 28,
+        "ĝ": 29,
+        "Ğ": 30,
+        "ğ": 31,
+        "Ġ": 32,
+        "ġ": 127,
+        "Ģ": 128,
+        "ģ": 129,
+        "Ĥ": 130,
+        "ĥ": 131,
+        "Ħ": 132,
+        "ħ": 133,
+        "Ĩ": 134,
+        "ĩ": 135,
+        "Ī": 136,
+        "ī": 137,
+        "Ĭ": 138,
+        "ĭ": 139,
+        "Į": 140,
+        "į": 141,
+        "İ": 142,
+        "ı": 143,
+        "Ĳ": 144,
+        "ĳ": 145,
+        "Ĵ": 146,
+        "ĵ": 147,
+        "Ķ": 148,
+        "ķ": 149,
+        "ĸ": 150,
+        "Ĺ": 151,
+        "ĺ": 152,
+        "Ļ": 153,
+        "ļ": 154,
+        "Ľ": 155,
+        "ľ": 156,
+        "Ŀ": 157,
+        "ŀ": 158,
+        "Ł": 159,
+        "ł": 160,
+        "Ń": 173,
+        "Ã©": 256,
+        "Ġa": 257,
+        "ab": 258,
+        "Ġab": 259,
+        "ĠÃ©": 260
+      },
+      "merges": [
+        [
+          "Ã",
+          "©"
+        ],
+        "Ġ a",
+        "a b",
+        "Ġa b",
+        [
+          "Ġ",
+          "Ã©"
+        ]
+      ]
+    },
+    "normalizer": {
+      "type": "NFC"
+    },
+    "pre_tokenizer": {
+      "type": "ByteLevel",
+      "add_prefix_space": false,
+      "use_regex": true
+    },
+    "added_tokens": [
+      {
+        "id": 300,
+        "content": "[CLS]",
+        "normalized": false
+      },
+      {
+        "id": 301,
+        "content": "[SEP]",
+        "normalized": false
+      },
+      {
+        "id": 302,
+        "content": "<KEEP>",
+        "normalized": false,
+        "lstrip": true,
+        "rstrip": true
+      },
+      {
+        "id": 303,
+        "content": "café",
+        "normalized": true,
+        "single_word": true
+      },
+      {
+        "id": 304,
+        "content": "é",
+        "normalized": false,
+        "single_word": true
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "nfc_composed",
+      "op": "tokenize",
+      "text": "Élan, café!",
+      "expected": [
+        {
+          "id": 195,
+          "charStart": 0,
+          "charEnd": 1,
+          "text": "É",
+          "byteStart": 0,
+          "byteEnd": 2
+        },
+        {
+          "id": 137,
+          "charStart": 0,
+          "charEnd": 1,
+          "text": "É",
+          "byteStart": 0,
+          "byteEnd": 2
+        },
+        {
+          "id": 108,
+          "charStart": 1,
+          "charEnd": 2,
+          "text": "l",
+          "byteStart": 2,
+          "byteEnd": 3
+        },
+        {
+          "id": 97,
+          "charStart": 2,
+          "charEnd": 3,
+          "text": "a",
+          "byteStart": 3,
+          "byteEnd": 4
+        },
+        {
+          "id": 110,
+          "charStart": 3,
+          "charEnd": 4,
+          "text": "n",
+          "byteStart": 4,
+          "byteEnd": 5
+        },
+        {
+          "id": 44,
+          "charStart": 4,
+          "charEnd": 5,
+          "text": ",",
+          "byteStart": 5,
+          "byteEnd": 6
+        },
+        {
+          "id": 32,
+          "charStart": 5,
+          "charEnd": 6,
+          "text": " ",
+          "byteStart": 6,
+          "byteEnd": 7
+        },
+        {
+          "id": 303,
+          "charStart": 6,
+          "charEnd": 10,
+          "text": "café",
+          "byteStart": 7,
+          "byteEnd": 12
+        },
+        {
+          "id": 33,
+          "charStart": 10,
+          "charEnd": 11,
+          "text": "!",
+          "byteStart": 12,
+          "byteEnd": 13
+        }
+      ]
+    },
+    {
+      "id": "nfc_decomposed",
+      "op": "tokenize",
+      "text": "Élan café!",
+      "expected": [
+        {
+          "id": 195,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "É",
+          "byteStart": 0,
+          "byteEnd": 3
+        },
+        {
+          "id": 137,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "É",
+          "byteStart": 0,
+          "byteEnd": 3
+        },
+        {
+          "id": 108,
+          "charStart": 2,
+          "charEnd": 3,
+          "text": "l",
+          "byteStart": 3,
+          "byteEnd": 4
+        },
+        {
+          "id": 97,
+          "charStart": 3,
+          "charEnd": 4,
+          "text": "a",
+          "byteStart": 4,
+          "byteEnd": 5
+        },
+        {
+          "id": 110,
+          "charStart": 4,
+          "charEnd": 5,
+          "text": "n",
+          "byteStart": 5,
+          "byteEnd": 6
+        },
+        {
+          "id": 32,
+          "charStart": 5,
+          "charEnd": 6,
+          "text": " ",
+          "byteStart": 6,
+          "byteEnd": 7
+        },
+        {
+          "id": 303,
+          "charStart": 6,
+          "charEnd": 11,
+          "text": "café",
+          "byteStart": 7,
+          "byteEnd": 13
+        },
+        {
+          "id": 33,
+          "charStart": 11,
+          "charEnd": 12,
+          "text": "!",
+          "byteStart": 13,
+          "byteEnd": 14
+        }
+      ]
+    },
+    {
+      "id": "utf16_utf8",
+      "op": "tokenize",
+      "text": "😀naïve—中文",
+      "expected": [
+        {
+          "id": 240,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "😀",
+          "byteStart": 0,
+          "byteEnd": 4
+        },
+        {
+          "id": 159,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "😀",
+          "byteStart": 0,
+          "byteEnd": 4
+        },
+        {
+          "id": 152,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "😀",
+          "byteStart": 0,
+          "byteEnd": 4
+        },
+        {
+          "id": 128,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "😀",
+          "byteStart": 0,
+          "byteEnd": 4
+        },
+        {
+          "id": 110,
+          "charStart": 2,
+          "charEnd": 3,
+          "text": "n",
+          "byteStart": 4,
+          "byteEnd": 5
+        },
+        {
+          "id": 97,
+          "charStart": 3,
+          "charEnd": 4,
+          "text": "a",
+          "byteStart": 5,
+          "byteEnd": 6
+        },
+        {
+          "id": 195,
+          "charStart": 4,
+          "charEnd": 5,
+          "text": "ï",
+          "byteStart": 6,
+          "byteEnd": 8
+        },
+        {
+          "id": 175,
+          "charStart": 4,
+          "charEnd": 5,
+          "text": "ï",
+          "byteStart": 6,
+          "byteEnd": 8
+        },
+        {
+          "id": 118,
+          "charStart": 5,
+          "charEnd": 6,
+          "text": "v",
+          "byteStart": 8,
+          "byteEnd": 9
+        },
+        {
+          "id": 101,
+          "charStart": 6,
+          "charEnd": 7,
+          "text": "e",
+          "byteStart": 9,
+          "byteEnd": 10
+        },
+        {
+          "id": 226,
+          "charStart": 7,
+          "charEnd": 8,
+          "text": "—",
+          "byteStart": 10,
+          "byteEnd": 13
+        },
+        {
+          "id": 128,
+          "charStart": 7,
+          "charEnd": 8,
+          "text": "—",
+          "byteStart": 10,
+          "byteEnd": 13
+        },
+        {
+          "id": 148,
+          "charStart": 7,
+          "charEnd": 8,
+          "text": "—",
+          "byteStart": 10,
+          "byteEnd": 13
+        },
+        {
+          "id": 228,
+          "charStart": 8,
+          "charEnd": 9,
+          "text": "中",
+          "byteStart": 13,
+          "byteEnd": 16
+        },
+        {
+          "id": 184,
+          "charStart": 8,
+          "charEnd": 9,
+          "text": "中",
+          "byteStart": 13,
+          "byteEnd": 16
+        },
+        {
+          "id": 173,
+          "charStart": 8,
+          "charEnd": 9,
+          "text": "中",
+          "byteStart": 13,
+          "byteEnd": 16
+        },
+        {
+          "id": 230,
+          "charStart": 9,
+          "charEnd": 10,
+          "text": "文",
+          "byteStart": 16,
+          "byteEnd": 19
+        },
+        {
+          "id": 150,
+          "charStart": 9,
+          "charEnd": 10,
+          "text": "文",
+          "byteStart": 16,
+          "byteEnd": 19
+        },
+        {
+          "id": 135,
+          "charStart": 9,
+          "charEnd": 10,
+          "text": "文",
+          "byteStart": 16,
+          "byteEnd": 19
+        }
+      ]
+    },
+    {
+      "id": "normalized_single_word",
+      "op": "tokenize",
+      "text": "cafés / café",
+      "expected": [
+        {
+          "id": 99,
+          "charStart": 0,
+          "charEnd": 1,
+          "text": "c",
+          "byteStart": 0,
+          "byteEnd": 1
+        },
+        {
+          "id": 97,
+          "charStart": 1,
+          "charEnd": 2,
+          "text": "a",
+          "byteStart": 1,
+          "byteEnd": 2
+        },
+        {
+          "id": 102,
+          "charStart": 2,
+          "charEnd": 3,
+          "text": "f",
+          "byteStart": 2,
+          "byteEnd": 3
+        },
+        {
+          "id": 256,
+          "charStart": 3,
+          "charEnd": 4,
+          "text": "é",
+          "byteStart": 3,
+          "byteEnd": 5
+        },
+        {
+          "id": 115,
+          "charStart": 4,
+          "charEnd": 5,
+          "text": "s",
+          "byteStart": 5,
+          "byteEnd": 6
+        },
+        {
+          "id": 32,
+          "charStart": 5,
+          "charEnd": 6,
+          "text": " ",
+          "byteStart": 6,
+          "byteEnd": 7
+        },
+        {
+          "id": 47,
+          "charStart": 6,
+          "charEnd": 7,
+          "text": "/",
+          "byteStart": 7,
+          "byteEnd": 8
+        },
+        {
+          "id": 32,
+          "charStart": 7,
+          "charEnd": 8,
+          "text": " ",
+          "byteStart": 8,
+          "byteEnd": 9
+        },
+        {
+          "id": 303,
+          "charStart": 8,
+          "charEnd": 13,
+          "text": "café",
+          "byteStart": 9,
+          "byteEnd": 15
+        }
+      ]
+    },
+    {
+      "id": "raw_added_precedes_nfc",
+      "op": "tokenize",
+      "text": "é é",
+      "expected": [
+        {
+          "id": 304,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "é",
+          "byteStart": 0,
+          "byteEnd": 3
+        },
+        {
+          "id": 260,
+          "charStart": 2,
+          "charEnd": 4,
+          "text": " é",
+          "byteStart": 3,
+          "byteEnd": 6
+        }
+      ]
+    },
+    {
+      "id": "raw_added_strip",
+      "op": "tokenize",
+      "text": "ab\t <KEEP> \nab",
+      "expected": [
+        {
+          "id": 258,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "ab",
+          "byteStart": 0,
+          "byteEnd": 2
+        },
+        {
+          "id": 302,
+          "charStart": 2,
+          "charEnd": 12,
+          "text": "\t <KEEP> \n",
+          "byteStart": 2,
+          "byteEnd": 12
+        },
+        {
+          "id": 258,
+          "charStart": 12,
+          "charEnd": 14,
+          "text": "ab",
+          "byteStart": 12,
+          "byteEnd": 14
+        }
+      ]
+    },
+    {
+      "id": "virtual_prefix_merged",
+      "op": "tokenize",
+      "text": "ab é",
+      "overrides": {
+        "pre_tokenizer": {
+          "type": "ByteLevel",
+          "add_prefix_space": true
+        }
+      },
+      "expected": [
+        {
+          "id": 259,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "ab",
+          "byteStart": 0,
+          "byteEnd": 2
+        },
+        {
+          "id": 260,
+          "charStart": 2,
+          "charEnd": 4,
+          "text": " é",
+          "byteStart": 2,
+          "byteEnd": 5
+        }
+      ]
+    },
+    {
+      "id": "virtual_prefix_standalone",
+      "op": "tokenize",
+      "text": "z!",
+      "overrides": {
+        "pre_tokenizer": {
+          "type": "ByteLevel",
+          "add_prefix_space": true
+        }
+      },
+      "expected": [
+        {
+          "id": 32,
+          "charStart": 0,
+          "charEnd": 0,
+          "text": "",
+          "byteStart": 0,
+          "byteEnd": 0
+        },
+        {
+          "id": 122,
+          "charStart": 0,
+          "charEnd": 1,
+          "text": "z",
+          "byteStart": 0,
+          "byteEnd": 1
+        },
+        {
+          "id": 33,
+          "charStart": 1,
+          "charEnd": 2,
+          "text": "!",
+          "byteStart": 1,
+          "byteEnd": 2
+        }
+      ]
+    },
+    {
+      "id": "prefix_after_added",
+      "op": "tokenize",
+      "text": "ab[SEP]ab",
+      "overrides": {
+        "pre_tokenizer": {
+          "type": "ByteLevel",
+          "add_prefix_space": true
+        }
+      },
+      "expected": [
+        {
+          "id": 259,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "ab",
+          "byteStart": 0,
+          "byteEnd": 2
+        },
+        {
+          "id": 301,
+          "charStart": 2,
+          "charEnd": 7,
+          "text": "[SEP]",
+          "byteStart": 2,
+          "byteEnd": 7
+        },
+        {
+          "id": 259,
+          "charStart": 7,
+          "charEnd": 9,
+          "text": "ab",
+          "byteStart": 7,
+          "byteEnd": 9
+        }
+      ]
+    },
+    {
+      "id": "whitespace_punctuation",
+      "op": "tokenize",
+      "text": "you're  ready?!\t\n",
+      "expected": [
+        {
+          "id": 121,
+          "charStart": 0,
+          "charEnd": 1,
+          "text": "y",
+          "byteStart": 0,
+          "byteEnd": 1
+        },
+        {
+          "id": 111,
+          "charStart": 1,
+          "charEnd": 2,
+          "text": "o",
+          "byteStart": 1,
+          "byteEnd": 2
+        },
+        {
+          "id": 117,
+          "charStart": 2,
+          "charEnd": 3,
+          "text": "u",
+          "byteStart": 2,
+          "byteEnd": 3
+        },
+        {
+          "id": 39,
+          "charStart": 3,
+          "charEnd": 4,
+          "text": "'",
+          "byteStart": 3,
+          "byteEnd": 4
+        },
+        {
+          "id": 114,
+          "charStart": 4,
+          "charEnd": 5,
+          "text": "r",
+          "byteStart": 4,
+          "byteEnd": 5
+        },
+        {
+          "id": 101,
+          "charStart": 5,
+          "charEnd": 6,
+          "text": "e",
+          "byteStart": 5,
+          "byteEnd": 6
+        },
+        {
+          "id": 32,
+          "charStart": 6,
+          "charEnd": 7,
+          "text": " ",
+          "byteStart": 6,
+          "byteEnd": 7
+        },
+        {
+          "id": 32,
+          "charStart": 7,
+          "charEnd": 8,
+          "text": " ",
+          "byteStart": 7,
+          "byteEnd": 8
+        },
+        {
+          "id": 114,
+          "charStart": 8,
+          "charEnd": 9,
+          "text": "r",
+          "byteStart": 8,
+          "byteEnd": 9
+        },
+        {
+          "id": 101,
+          "charStart": 9,
+          "charEnd": 10,
+          "text": "e",
+          "byteStart": 9,
+          "byteEnd": 10
+        },
+        {
+          "id": 97,
+          "charStart": 10,
+          "charEnd": 11,
+          "text": "a",
+          "byteStart": 10,
+          "byteEnd": 11
+        },
+        {
+          "id": 100,
+          "charStart": 11,
+          "charEnd": 12,
+          "text": "d",
+          "byteStart": 11,
+          "byteEnd": 12
+        },
+        {
+          "id": 121,
+          "charStart": 12,
+          "charEnd": 13,
+          "text": "y",
+          "byteStart": 12,
+          "byteEnd": 13
+        },
+        {
+          "id": 63,
+          "charStart": 13,
+          "charEnd": 14,
+          "text": "?",
+          "byteStart": 13,
+          "byteEnd": 14
+        },
+        {
+          "id": 33,
+          "charStart": 14,
+          "charEnd": 15,
+          "text": "!",
+          "byteStart": 14,
+          "byteEnd": 15
+        },
+        {
+          "id": 9,
+          "charStart": 15,
+          "charEnd": 16,
+          "text": "\t",
+          "byteStart": 15,
+          "byteEnd": 16
+        },
+        {
+          "id": 10,
+          "charStart": 16,
+          "charEnd": 17,
+          "text": "\n",
+          "byteStart": 16,
+          "byteEnd": 17
+        }
+      ]
+    },
+    {
+      "id": "no_regex",
+      "op": "tokenize",
+      "text": "ab ab",
+      "overrides": {
+        "pre_tokenizer": {
+          "type": "ByteLevel",
+          "use_regex": false
+        }
+      },
+      "expected": [
+        {
+          "id": 258,
+          "charStart": 0,
+          "charEnd": 2,
+          "text": "ab",
+          "byteStart": 0,
+          "byteEnd": 2
+        },
+        {
+          "id": 259,
+          "charStart": 2,
+          "charEnd": 5,
+          "text": " ab",
+          "byteStart": 2,
+          "byteEnd": 5
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "op": "tokenize",
+      "text": "",
+      "expected": []
+    }
+  ]
+}

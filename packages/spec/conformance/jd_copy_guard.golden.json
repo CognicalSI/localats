@@ -1,0 +1,703 @@
+{
+  "schemaVersion": "localats.conformance.v1",
+  "cases": [
+    {
+      "id": "verbatim_ngram",
+      "op": "copy",
+      "job": "Requirements\n- build reliable distributed systems across multiple cloud regions",
+      "resume": "Profile\nbuild reliable distributed systems across multiple cloud regions",
+      "evidence": [
+        "build reliable distributed systems across multiple cloud regions"
+      ],
+      "expected": {
+        "copiedRatio": 0.888888888889,
+        "copiedSpans": [
+          {
+            "quote": "build reliable distributed systems across multiple cloud regions",
+            "charStart": 8,
+            "charEnd": 72,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      }
+    },
+    {
+      "id": "variant",
+      "op": "copy",
+      "job": "Requirements\n- build reliable distributed systems across multiple cloud regions",
+      "resume": "🧪 BUILD, reliable\n distributed SYSTEMS across multiple cloud REGIONS!",
+      "evidence": [
+        "BUILD, reliable\n distributed SYSTEMS across multiple cloud REGIONS"
+      ],
+      "expected": {
+        "copiedRatio": 1,
+        "copiedSpans": [
+          {
+            "quote": "BUILD, reliable\n distributed SYSTEMS across multiple cloud REGIONS",
+            "charStart": 3,
+            "charEnd": 69,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      }
+    },
+    {
+      "id": "short_copy",
+      "op": "copy",
+      "job": "Requirements\n- experience with Java and Spring Boot",
+      "resume": "experience with Java and Spring Boot",
+      "expected": {
+        "copiedRatio": 0,
+        "copiedSpans": [],
+        "flaggedRequirementIds": []
+      }
+    },
+    {
+      "id": "legitimate_overlap",
+      "op": "copy",
+      "job": "Requirements\n- Experience with Python Java Spring Boot Kubernetes PostgreSQL Redis and Kafka",
+      "resume": "Built a Kafka event bus. Led the Java and Spring Boot team with Python tooling and Kubernetes.",
+      "evidence": [
+        "Built a Kafka event bus."
+      ],
+      "expected": {
+        "copiedRatio": 0,
+        "copiedSpans": [],
+        "flaggedRequirementIds": []
+      }
+    },
+    {
+      "id": "independent_evidence",
+      "op": "copy",
+      "job": "Requirements\n- build reliable distributed systems across multiple cloud regions",
+      "resume": "build reliable distributed systems across multiple cloud regions\nDesigned a production failover drill.",
+      "evidence": [
+        "build reliable distributed systems across multiple cloud regions",
+        "Designed a production failover drill."
+      ],
+      "expected": {
+        "copiedRatio": 0.615384615385,
+        "copiedSpans": [
+          {
+            "quote": "build reliable distributed systems across multiple cloud regions",
+            "charStart": 0,
+            "charEnd": 64,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      }
+    },
+    {
+      "id": "stuffing",
+      "op": "copy",
+      "job": "Requirements\n- write Python\n- build services\n- tune PostgreSQL\n- monitor Redis\n- use Kubernetes\n- manage rollouts",
+      "resume": "write Python | build services | tune PostgreSQL | monitor Redis | use Kubernetes | manage rollouts",
+      "evidence": [
+        "write Python | build services | tune PostgreSQL | monitor Redis | use Kubernetes | manage rollouts"
+      ],
+      "expected": {
+        "copiedRatio": 1,
+        "copiedSpans": [
+          {
+            "charStart": 0,
+            "charEnd": 98,
+            "quote": "write Python | build services | tune PostgreSQL | monitor Redis | use Kubernetes | manage rollouts",
+            "kind": "stuffing"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1",
+          "r2",
+          "r3",
+          "r4",
+          "r5",
+          "r6"
+        ]
+      }
+    },
+    {
+      "id": "stuffing_unrelated_evidence",
+      "op": "copy",
+      "job": "Requirements\n- write Python\n- build services\n- tune PostgreSQL\n- monitor Redis\n- use Kubernetes\n- manage rollouts",
+      "resume": "write Python | build services | tune PostgreSQL | monitor Redis | use Kubernetes | manage rollouts\nSeparate live project.",
+      "evidence": [
+        "Separate live project."
+      ],
+      "expected": {
+        "copiedRatio": 0.8,
+        "copiedSpans": [
+          {
+            "charStart": 0,
+            "charEnd": 98,
+            "quote": "write Python | build services | tune PostgreSQL | monitor Redis | use Kubernetes | manage rollouts",
+            "kind": "stuffing"
+          }
+        ],
+        "flaggedRequirementIds": []
+      }
+    },
+    {
+      "id": "six_phrases_with_work_context",
+      "op": "copy",
+      "job": "Requirements\n- write Python\n- build services\n- tune PostgreSQL\n- monitor Redis\n- use Kubernetes\n- manage rollouts",
+      "resume": "I write Python every week and often use review feedback to build services that we tune PostgreSQL for. Our monitoring helps us monitor Redis in daily operations. When we use Kubernetes the platform team can manage rollouts with production checks.",
+      "evidence": [
+        "I write Python every week and often use review feedback to build services that we tune PostgreSQL for. Our monitoring helps us monitor Redis in daily operations. When we use Kubernetes the platform team can manage rollouts with production checks."
+      ],
+      "expected": {
+        "copiedRatio": 0,
+        "copiedSpans": [],
+        "flaggedRequirementIds": []
+      }
+    },
+    {
+      "id": "cf_copy_00",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on Python delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on Python delivery. Three or more years of hands-on Python delivery. Three or more years of hands-on Python delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on Python delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on Python delivery",
+            "charStart": 24,
+            "charEnd": 71,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Python delivery",
+            "charStart": 73,
+            "charEnd": 120,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Python delivery",
+            "charStart": 122,
+            "charEnd": 169,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on Python delivery.",
+          "charStart": 46,
+          "charEnd": 94,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_01",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on Kubernetes delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on Kubernetes delivery. Three or more years of hands-on Kubernetes delivery. Three or more years of hands-on Kubernetes delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on Kubernetes delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on Kubernetes delivery",
+            "charStart": 24,
+            "charEnd": 75,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Kubernetes delivery",
+            "charStart": 77,
+            "charEnd": 128,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Kubernetes delivery",
+            "charStart": 130,
+            "charEnd": 181,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on Kubernetes delivery.",
+          "charStart": 46,
+          "charEnd": 98,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_02",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on customer-facing LLM deployments delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on customer-facing LLM deployments delivery. Three or more years of hands-on customer-facing LLM deployments delivery. Three or more years of hands-on customer-facing LLM deployments delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on customer-facing LLM deployments delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.878048780488,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on customer-facing LLM deployments delivery",
+            "charStart": 24,
+            "charEnd": 96,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on customer-facing LLM deployments delivery",
+            "charStart": 98,
+            "charEnd": 170,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on customer-facing LLM deployments delivery",
+            "charStart": 172,
+            "charEnd": 244,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on customer-facing LLM deployments delivery.",
+          "charStart": 46,
+          "charEnd": 119,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_03",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on RAG evaluation delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on RAG evaluation delivery. Three or more years of hands-on RAG evaluation delivery. Three or more years of hands-on RAG evaluation delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on RAG evaluation delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.857142857143,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on RAG evaluation delivery",
+            "charStart": 24,
+            "charEnd": 79,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on RAG evaluation delivery",
+            "charStart": 81,
+            "charEnd": 136,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on RAG evaluation delivery",
+            "charStart": 138,
+            "charEnd": 193,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on RAG evaluation delivery.",
+          "charStart": 46,
+          "charEnd": 102,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_04",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on TypeScript delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on TypeScript delivery. Three or more years of hands-on TypeScript delivery. Three or more years of hands-on TypeScript delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on TypeScript delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on TypeScript delivery",
+            "charStart": 24,
+            "charEnd": 75,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on TypeScript delivery",
+            "charStart": 77,
+            "charEnd": 128,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on TypeScript delivery",
+            "charStart": 130,
+            "charEnd": 181,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on TypeScript delivery.",
+          "charStart": 46,
+          "charEnd": 98,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_05",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on PostgreSQL delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on PostgreSQL delivery. Three or more years of hands-on PostgreSQL delivery. Three or more years of hands-on PostgreSQL delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on PostgreSQL delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on PostgreSQL delivery",
+            "charStart": 24,
+            "charEnd": 75,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on PostgreSQL delivery",
+            "charStart": 77,
+            "charEnd": 128,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on PostgreSQL delivery",
+            "charStart": 130,
+            "charEnd": 181,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on PostgreSQL delivery.",
+          "charStart": 46,
+          "charEnd": 98,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_06",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on Go delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on Go delivery. Three or more years of hands-on Go delivery. Three or more years of hands-on Go delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on Go delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on Go delivery",
+            "charStart": 24,
+            "charEnd": 67,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Go delivery",
+            "charStart": 69,
+            "charEnd": 112,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Go delivery",
+            "charStart": 114,
+            "charEnd": 157,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on Go delivery.",
+          "charStart": 46,
+          "charEnd": 90,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_07",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on Java delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on Java delivery. Three or more years of hands-on Java delivery. Three or more years of hands-on Java delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on Java delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on Java delivery",
+            "charStart": 24,
+            "charEnd": 69,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Java delivery",
+            "charStart": 71,
+            "charEnd": 116,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Java delivery",
+            "charStart": 118,
+            "charEnd": 163,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on Java delivery.",
+          "charStart": 46,
+          "charEnd": 92,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_08",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on C++ delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on C++ delivery. Three or more years of hands-on C++ delivery. Three or more years of hands-on C++ delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on C++ delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on C++ delivery",
+            "charStart": 24,
+            "charEnd": 68,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on C++ delivery",
+            "charStart": 70,
+            "charEnd": 114,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on C++ delivery",
+            "charStart": 116,
+            "charEnd": 160,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on C++ delivery.",
+          "charStart": 46,
+          "charEnd": 91,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_09",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on Terraform delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on Terraform delivery. Three or more years of hands-on Terraform delivery. Three or more years of hands-on Terraform delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on Terraform delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on Terraform delivery",
+            "charStart": 24,
+            "charEnd": 74,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Terraform delivery",
+            "charStart": 76,
+            "charEnd": 126,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Terraform delivery",
+            "charStart": 128,
+            "charEnd": 178,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on Terraform delivery.",
+          "charStart": 46,
+          "charEnd": 97,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_10",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on Kafka delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on Kafka delivery. Three or more years of hands-on Kafka delivery. Three or more years of hands-on Kafka delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on Kafka delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on Kafka delivery",
+            "charStart": 24,
+            "charEnd": 70,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Kafka delivery",
+            "charStart": 72,
+            "charEnd": 118,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on Kafka delivery",
+            "charStart": 120,
+            "charEnd": 166,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on Kafka delivery.",
+          "charStart": 46,
+          "charEnd": 93,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    },
+    {
+      "id": "cf_copy_11",
+      "op": "copy",
+      "job": "Software Engineer\n\nRequired Qualifications:\n- Three or more years of hands-on PyTorch delivery.\n- Strong written communication in English.\n\nPreferred Qualifications:\n- Familiarity with observability tooling.\n",
+      "resume": "Engineer\n\nExperience:\n- Three or more years of hands-on PyTorch delivery. Three or more years of hands-on PyTorch delivery. Three or more years of hands-on PyTorch delivery.\n\nSkills: Communication, Documentation\n",
+      "evidence": [
+        "Three or more years of hands-on PyTorch delivery"
+      ],
+      "expected": {
+        "copiedRatio": 0.84375,
+        "copiedSpans": [
+          {
+            "quote": "Three or more years of hands-on PyTorch delivery",
+            "charStart": 24,
+            "charEnd": 72,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on PyTorch delivery",
+            "charStart": 74,
+            "charEnd": 122,
+            "kind": "verbatim"
+          },
+          {
+            "quote": "Three or more years of hands-on PyTorch delivery",
+            "charStart": 124,
+            "charEnd": 172,
+            "kind": "verbatim"
+          }
+        ],
+        "flaggedRequirementIds": [
+          "r1"
+        ]
+      },
+      "requirements": [
+        {
+          "reqId": "r1",
+          "quote": "Three or more years of hands-on PyTorch delivery.",
+          "charStart": 46,
+          "charEnd": 95,
+          "necessity": "required",
+          "subSkills": []
+        }
+      ]
+    }
+  ]
+}
