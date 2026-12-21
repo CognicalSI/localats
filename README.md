@@ -10,15 +10,15 @@ The packages and skill in this repository use the [Apache-2.0 license](LICENSE).
 
 | Package or tool | Version or entry point | Status |
 |---|---|---|
-| [TypeScript SDK](packages/sdk-ts/) | `@cognical/localats@1.1.3` | Staged for npm |
-| [Python SDK and CLI](packages/sdk-py/README.md) | `localats==1.1.3`, `localats-py` | Staged for PyPI |
-| [Local stdio MCP server and Node CLI](packages/mcp-server/README.md) | `@cognical/localats-mcp@1.1.3`, `localats-mcp`, `localats` | Staged for npm |
+| [TypeScript SDK](packages/sdk-ts/) | `@cognical/localats@1.1.3` | [Live on npm](https://www.npmjs.com/package/@cognical/localats/v/1.1.3) |
+| [Python SDK and CLI](packages/sdk-py/README.md) | `localats==1.1.3`, `localats-py` | [Live on PyPI](https://pypi.org/project/localats/1.1.3/) |
+| [Local stdio MCP server and Node CLI](packages/mcp-server/README.md) | `@cognical/localats-mcp@1.1.3`, `localats-mcp`, `localats` | [Live on npm](https://www.npmjs.com/package/@cognical/localats-mcp/v/1.1.3) |
 | [Open Agent Skill](skills/localats/SKILL.md) | `skills/localats/SKILL.md` | In this checkout |
 | [Shared schemas and conformance fixtures](packages/spec/) | `packages/spec` | In this checkout |
 
 The v1 pack serves English technology roles. The Node CLI and MCP server allow file access only in directories granted with `--allow-dir`, with a limit of 25 MiB per file. Returning quotes, extracted text or original filenames also requires `--allow-document-text` and a matching request. The Python CLI reads UTF-8 text files and uses ONNX Runtime on CPU.
 
-With the staged Node package installed locally, provision the managed cache explicitly with `localats model install localats-v1-32m-tech-en`. MCP tool calls run offline without downloading models. Use `--model-dir` to point to a verified read-only pack and run offline.
+With the Node package installed locally, provision the managed cache explicitly with `localats model install localats-v1-32m-tech-en`. MCP tool calls run offline without downloading models. Use `--model-dir` to point to a verified read-only pack and run offline.
 
 ## Development checks
 
