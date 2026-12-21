@@ -63,6 +63,7 @@ jobs:
           cache: npm
           registry-url: https://registry.npmjs.org
       - name: Build, test, and check release artifacts
+        id: verify
         env:
           LOCALATS_PARITY_PYTHON: python3
           ONNXRUNTIME_NODE_INSTALL: skip
@@ -79,6 +80,7 @@ jobs:
           python3 -m build packages/sdk-py --outdir dist-py
           python3 -m twine check --strict dist-py/*
       - name: Publish and verify the npm packages in dependency order
+        timeout-minutes: 12
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
@@ -112,10 +114,10 @@ jobs:
             fi
             test -n "$NODE_AUTH_TOKEN"
             npm publish --workspace "$package" --registry=https://registry.npmjs.org --access public --provenance
-            for ((attempt=0; attempt<18; attempt++)); do
+            for ((attempt=0; attempt<36; attempt++)); do
               if published "$package"; then return 0; else status=$?; fi
               if [[ "$status" != 1 ]]; then return "$status"; fi
-              sleep 5
+              sleep 10
             done
             printf 'Published version did not become visible for %s.\n' "$package" >&2
             return 1
@@ -126,6 +128,7 @@ jobs:
           published '@cognical/localats'
           published '@cognical/localats-mcp'
       - name: Publish Python distributions with Trusted Publishing
+        if: ${{ !cancelled() && steps.verify.outcome == 'success' }}
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
           packages-dir: dist-py
