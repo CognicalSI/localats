@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CognicalSI/localats.git",
+    "url": "git+https://github.com/cognical-si/localats.git",
     "directory": "packages/mcp-server"
   },
   "type": "module",

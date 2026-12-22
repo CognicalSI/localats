@@ -23,7 +23,7 @@ dependencies = []
 
 [project.urls]
 Homepage = "https://localats.com"
-Repository = "https://github.com/CognicalSI/localats"
+Repository = "https://github.com/cognical-si/localats"
 
 [project.scripts]
 localats-py = "localats.cli:main"
