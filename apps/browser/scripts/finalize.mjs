@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
+const shareImage = "social-preview.png";
+const shareImageSource = new URL(`../../../.github/assets/${shareImage}`, import.meta.url);
+await cp(shareImageSource, join(dist, shareImage));
 const runtime = dirname(require.resolve("onnxruntime-web"));
 const ortVersion = "1.22.0";
 const runtimeTarget = join(dist, "runtime", ortVersion);
@@ -29,6 +32,7 @@ await cp(join(dirname(fflate), "..", "LICENSE"), join(licenses, "fflate.txt"));
 // are scoped to upstream notices, feature tests, and runtime diagnostics.
 const origins = new Set(["https://models.localats.com", "https://localats.com"]);
 const allowedUrls = new Set(["https://github.com/cognical-si/localats"]);
+const landingPageUrls = new Set(["https://app.localats.com/", `https://app.localats.com/${shareImage}`]);
 const pdfCoreJs = new Set([
   "https://a",
   "https://a#б",
@@ -92,6 +96,7 @@ function checkUrls(path, buffer) {
     const url = URL.canParse(value) ? new URL(value) : undefined;
     if (url && !url.username && !url.password && origins.has(url.origin)) continue;
     if (allowedUrls.has(value)) continue;
+    if (path === "index.html" && landingPageUrls.has(value)) continue;
     if (/^assets\/pdf(?:\.worker\.min)?-[\w-]+\.js$/.test(path) && pdfCoreJs.has(value)) continue;
     if (/^assets\/ort\.(?:webgpu|wasm)\.min-[\w-]+\.js$/.test(path) &&
         value === "https://web.dev/cross-origin-isolation-guide/") continue;
@@ -102,7 +107,7 @@ function checkUrls(path, buffer) {
 }
 
 const paths = (await readdir(dist, { recursive: true, withFileTypes: true }))
-  .filter((item) => item.isFile() && !["_headers", "sw.js", "404.html"].includes(item.name))
+  .filter((item) => item.isFile() && !["_headers", "sw.js", "404.html", shareImage].includes(item.name))
   .map((item) => join(item.parentPath, item.name).slice(dist.length))
   .sort();
 const template = await readFile(new URL("./sw.js", import.meta.url), "utf8");
