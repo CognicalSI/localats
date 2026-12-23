@@ -207,7 +207,7 @@ Your résumé is nobody's business but yours.
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/phone-dark.webp">
-  <img src=".github/assets/phone-light.webp" alt="The LocalATS match report and an open requirement on a phone, with 0 bytes uploaded shown below">
+  <img src=".github/assets/phone-light.webp" width="360" alt="The LocalATS match report and an open requirement on a phone, with 0 bytes uploaded shown below">
 </picture>
 </p>
 
