@@ -1,9 +1,7 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo-dark.png">
-  <img src=".github/assets/logo-light.png" alt="LocalATS" width="260">
-</picture>
+<a href=".github/assets/logo-light.png#gh-light-mode-only"><img src=".github/assets/logo-light.png" alt="LocalATS" width="400"></a>
+<a href=".github/assets/logo-dark.png#gh-dark-mode-only"><img src=".github/assets/logo-dark.png" alt="LocalATS" width="400"></a>
 
 ### See how your résumé matches the job, line by line.
 
