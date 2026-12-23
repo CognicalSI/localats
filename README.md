@@ -10,7 +10,7 @@
 Private · Local · Instant
 
 <a href="https://app.localats.com/"><img src=".github/assets/open-app.png" alt="Open the app" height="48"></a>&nbsp;
-<a href="https://localats.com/benchmarks/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/view-model-dark.png"><img src=".github/assets/view-model-light.png" alt="See how our model was tested" height="48"></picture></a>
+<a href="https://huggingface.co/cognical/localats-v1-32m-tech-en"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/view-model-dark.png"><img src=".github/assets/view-model-light.png" alt="See the browser model on Hugging Face" height="48"></picture></a>
 
 [![npm](https://img.shields.io/npm/v/@cognical/localats?label=npm&color=4248e2)](https://www.npmjs.com/package/@cognical/localats)
 [![PyPI](https://img.shields.io/pypi/v/localats?label=PyPI&color=4248e2)](https://pypi.org/project/localats/)
@@ -54,10 +54,12 @@ LocalATS doesn't borrow a general-purpose chatbot. It runs on our own custom mod
 - **Small.** 32 million parameters in a 46 MB file, light enough to run in a browser tab.
 - **Yours to run.** It works on your own device, with no GPU and no cloud service behind it.
 
-The [model manifest](https://models.localats.com/localats-v1-32m-tech-en/model_manifest.json) identifies the released weights and tokenizer. The quick start below installs the model pack for local use.
+Hugging Face hosts the [32M browser model](https://huggingface.co/cognical/localats-v1-32m-tech-en) under Apache 2.0 and the [1B self-hosted server model](https://huggingface.co/cognical/localats-v1-1b-tech-en) under CC BY-NC 4.0, with separate commercial licensing for the 1B model. See the [benchmarks](https://localats.com/benchmarks/) for the results and tested configurations.
+
+The [model manifest](https://models.localats.com/localats-v1-32m-tech-en/model_manifest.json) identifies the released browser weights and tokenizer. The quick start below installs the model pack for local use.
 
 <p>
-<a href="https://localats.com/benchmarks/"><img src=".github/assets/meet-model.png" alt="Read the LocalATS benchmarks" height="48"></a>&nbsp;
+<a href="https://huggingface.co/cognical/localats-v1-32m-tech-en"><img src=".github/assets/meet-model.png" alt="Meet the browser model on Hugging Face" height="48"></a>&nbsp;
 <a href="https://huggingface.co/cognical"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/cognical-labs-dark.png"><img src=".github/assets/cognical-labs-light.png" alt="More from Cognical Labs on Hugging Face" height="48"></picture></a>
 </p>
 
