@@ -1,0 +1,38 @@
+.sheet.fullscreen {
+  inline-size: 100vw;
+  border-inline-start: 0;
+  box-shadow: none;
+  opacity: 0;
+  translate: 0 1rem;
+  transition: opacity .3s var(--ease), translate .45s var(--ease), display .45s allow-discrete, overlay .45s allow-discrete;
+}
+.sheet.fullscreen[open] { opacity: 1; translate: 0 0; }
+@starting-style { .sheet.fullscreen[open] { opacity: 0; translate: 0 1rem; } }
+
+.sheet.fullscreen .sheet-head {
+  padding-inline: max(var(--sheet-pad), (100% - 72rem) / 2) max(.75rem, (100% - 72rem) / 2);
+}
+.sheet-brand {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: .5rem;
+  color: var(--ink);
+  font-size: .9375rem;
+  font-weight: 640;
+  letter-spacing: -.025em;
+}
+.sheet-brand .icon { inline-size: 1.3rem; block-size: 1.3rem; color: var(--brand); stroke: none; }
+.sheet-crumb { color: var(--faint); font-weight: 400; }
+.sheet-section-name { color: var(--muted); font-weight: 500; }
+.sheet-head-actions { display: inline-flex; align-items: center; gap: .5rem; }
+.sheet-github .icon { font-size: .95rem; }
+
+.sheet-page[data-panel="benchmarks"] {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+@media (max-width: 480px) {
+  .sheet-github span { display: none; }
+}

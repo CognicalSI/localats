@@ -4,13 +4,16 @@
   "license": "Apache-2.0",
   "workspaces": [
     "packages/sdk-ts",
-    "packages/mcp-server"
+    "packages/mcp-server",
+    "apps/browser"
   ],
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "test": "npm test --workspaces --if-present"
+    "check": "npm run check --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "dev:browser": "npm run dev -w apps/browser"
   }
 }

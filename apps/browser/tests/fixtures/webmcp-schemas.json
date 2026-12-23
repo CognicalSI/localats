@@ -1,0 +1,1627 @@
+{
+  "sourceCommit": "8d27761c2d9bda8e771f4b090201a38f8178e779",
+  "schemas": {
+    "audit-report-v1": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:localats:spec:audit-report-v1",
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "model",
+        "evaluationDate",
+        "documentDiagnostics",
+        "timeline",
+        "copyAudit",
+        "score",
+        "findings"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "localats.audit.v1"
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "evaluationDate": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "documentDiagnostics": {
+          "$ref": "#/$defs/documentDiagnostics"
+        },
+        "timeline": {
+          "$ref": "#/$defs/timeline"
+        },
+        "copyAudit": {
+          "$ref": "#/$defs/copyAudit"
+        },
+        "score": {
+          "$ref": "#/$defs/score"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "$defs": {
+        "label": {
+          "enum": [
+            "supported",
+            "partial",
+            "not_evidenced",
+            "contradicted"
+          ]
+        },
+        "timelineConfidence": {
+          "enum": [
+            "complete",
+            "partial",
+            "ambiguous"
+          ]
+        },
+        "model": {
+          "type": "object",
+          "required": [
+            "id",
+            "version",
+            "backend",
+            "runtime",
+            "sha256"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "backend": {
+              "type": "string"
+            },
+            "runtime": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "fallbackReason": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "documentDiagnostics": {
+          "type": "object",
+          "required": [
+            "resumeWords",
+            "resumeTokens",
+            "jdTokens",
+            "windowCount",
+            "warnings"
+          ],
+          "properties": {
+            "resumeWords": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "resumeTokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "jdTokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "windowCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "jdTrimmedFromTokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "scoredRequirements": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "omittedRequirements": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "omittedMandatoryCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "coverageComplete": {
+              "type": "boolean"
+            },
+            "pdfLayout": {
+              "enum": [
+                "single-column",
+                "two-column",
+                "table-grid",
+                "scanned"
+              ]
+            },
+            "hiddenTextDetected": {
+              "type": "boolean"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "timeline": {
+          "type": "object",
+          "required": [
+            "careerYears",
+            "internshipYears",
+            "confidence",
+            "intervals",
+            "excludedIntervals",
+            "diagnostics"
+          ],
+          "properties": {
+            "careerYears": {
+              "type": "number",
+              "minimum": 0
+            },
+            "internshipYears": {
+              "type": "number",
+              "minimum": 0
+            },
+            "confidence": {
+              "$ref": "#/$defs/timelineConfidence"
+            },
+            "intervals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "quote",
+                  "charStart",
+                  "charEnd",
+                  "startMonth",
+                  "endMonth",
+                  "kind"
+                ],
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "charStart": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "charEnd": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "startMonth": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "endMonth": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "enum": [
+                      "work",
+                      "internship"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "excludedIntervals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "quote",
+                  "charStart",
+                  "charEnd",
+                  "startMonth",
+                  "endMonth",
+                  "reason"
+                ],
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "charStart": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "charEnd": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "startMonth": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "endMonth": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "reason": {
+                    "enum": [
+                      "education",
+                      "certification",
+                      "non_work"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "diagnostics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "copyAudit": {
+          "type": "object",
+          "required": [
+            "copiedRatio",
+            "copiedSpans",
+            "flaggedRequirementIds"
+          ],
+          "properties": {
+            "copiedRatio": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "copiedSpans": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "quote",
+                  "charStart",
+                  "charEnd",
+                  "kind"
+                ],
+                "properties": {
+                  "quote": {
+                    "type": "string"
+                  },
+                  "charStart": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "charEnd": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "kind": {
+                    "enum": [
+                      "verbatim",
+                      "stuffing"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "flaggedRequirementIds": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "score": {
+          "type": "object",
+          "required": [
+            "matchScore",
+            "verdict",
+            "earnedPoints",
+            "maxPoints",
+            "requiredSupported",
+            "requiredTotal",
+            "preferredSupported",
+            "preferredTotal",
+            "mandatoryGaps"
+          ],
+          "properties": {
+            "matchScore": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "verdict": {
+              "enum": [
+                "Strong Match",
+                "Not Strong Match"
+              ]
+            },
+            "earnedPoints": {
+              "type": "number",
+              "minimum": 0
+            },
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requiredSupported": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requiredTotal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "preferredSupported": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "preferredTotal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mandatoryGaps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "reqId",
+                  "label",
+                  "reason"
+                ],
+                "properties": {
+                  "reqId": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "$ref": "#/$defs/label"
+                  },
+                  "reason": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "evidenceSpan": {
+          "type": "object",
+          "required": [
+            "quote",
+            "charStart",
+            "charEnd",
+            "lineNumber",
+            "attentionMass",
+            "source"
+          ],
+          "properties": {
+            "quote": {
+              "type": "string"
+            },
+            "charStart": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "charEnd": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lineNumber": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "attentionMass": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "source": {
+              "enum": [
+                "neural",
+                "explicit_denial"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "finding": {
+          "type": "object",
+          "required": [
+            "reqId",
+            "text",
+            "necessity",
+            "label",
+            "probabilities",
+            "confidence",
+            "entropy",
+            "evidenceSpans",
+            "subSkills",
+            "trace"
+          ],
+          "properties": {
+            "reqId": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "necessity": {
+              "enum": [
+                "required",
+                "preferred"
+              ]
+            },
+            "label": {
+              "$ref": "#/$defs/label"
+            },
+            "probabilities": {
+              "type": "object",
+              "required": [
+                "supported",
+                "partial",
+                "not_evidenced",
+                "contradicted"
+              ],
+              "properties": {
+                "supported": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "partial": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "not_evidenced": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "contradicted": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "confidence": {
+              "enum": [
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "entropy": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "evidenceSpans": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/evidenceSpan"
+              },
+              "maxItems": 3
+            },
+            "subSkills": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "label",
+                  "presentInWork",
+                  "presentInSkillsOnly"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "presentInWork": {
+                    "type": "boolean"
+                  },
+                  "presentInSkillsOnly": {
+                    "type": "boolean"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "duration": {
+              "type": "object",
+              "required": [
+                "years",
+                "required",
+                "timelineConfidence"
+              ],
+              "properties": {
+                "years": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "required": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "timelineConfidence": {
+                  "$ref": "#/$defs/timelineConfidence"
+                }
+              },
+              "additionalProperties": false
+            },
+            "trace": {
+              "type": "object",
+              "required": [
+                "neuralLabel",
+                "rulesApplied",
+                "finalLabel"
+              ],
+              "properties": {
+                "neuralLabel": {
+                  "$ref": "#/$defs/label"
+                },
+                "rulesApplied": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "finalLabel": {
+                  "$ref": "#/$defs/label"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "model-manifest-v1": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:localats:spec:model-manifest-v1",
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "id",
+        "version",
+        "filename",
+        "bytes",
+        "sha256",
+        "maxTokens",
+        "calibration"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "localats.model.v1"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "filename": {
+          "type": "string",
+          "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*\\.(onnx|safetensors)$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "tokenizerSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "maxTokens": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 7999
+        },
+        "windowMaxTokens": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 7999
+        },
+        "windowOverlapTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7999
+        },
+        "reduce_range": {
+          "type": "boolean",
+          "description": "Dynamic INT8 quantization uses overflow-safe reduced activation range."
+        },
+        "calibration": {
+          "type": "object",
+          "required": [
+            "temperature",
+            "classBias"
+          ],
+          "properties": {
+            "temperature": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "classBias": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "model-catalog-v1": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:localats:spec:model-catalog-v1",
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/plannedPack"
+          },
+          {
+            "$ref": "#/$defs/availablePack"
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "$defs": {
+        "plannedPack": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "planned"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "tier": {
+              "enum": [
+                "browser-32m",
+                "pro-150m",
+                "server-1b"
+              ]
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "status",
+            "id",
+            "languages",
+            "segments",
+            "tier",
+            "priority"
+          ],
+          "additionalProperties": false
+        },
+        "availablePack": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "const": "available"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "languages": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "tier": {
+              "enum": [
+                "browser-32m",
+                "pro-150m",
+                "server-1b"
+              ]
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "manifest": {
+              "allOf": [
+                {
+                  "$ref": "urn:localats:spec:model-manifest-v1"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "tokenizerSha256"
+                  ]
+                }
+              ]
+            },
+            "tokenizerBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "executionProfile": {
+              "$ref": "#/$defs/executionProfile"
+            },
+            "capabilities": {
+              "$ref": "#/$defs/capabilities"
+            },
+            "downloadBaseUrl": {
+              "type": "string",
+              "pattern": "^https://[^/?#@]+(?:/[^?#]*)?$"
+            }
+          },
+          "required": [
+            "status",
+            "id",
+            "languages",
+            "segments",
+            "tier",
+            "priority",
+            "version",
+            "manifest",
+            "tokenizerBytes",
+            "executionProfile",
+            "capabilities"
+          ],
+          "additionalProperties": false,
+          "$comment": "The SDK catalog validator enforces descriptor id and version equality with the immutable manifest, filename equality with the manifest id and format, and a consistent execution profile. Standard JSON Schema has no cross-property value equality."
+        },
+        "executionProfile": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "maxTokens": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 7999
+            },
+            "windowMaxTokens": {
+              "type": "integer",
+              "minimum": 8,
+              "maximum": 7999
+            },
+            "windowOverlapTokens": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7999
+            },
+            "policy": {
+              "enum": [
+                "strict",
+                "balanced"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "maxTokens",
+            "windowMaxTokens",
+            "windowOverlapTokens",
+            "policy"
+          ],
+          "additionalProperties": false
+        },
+        "languagePair": {
+          "type": "object",
+          "properties": {
+            "job": {
+              "type": "string",
+              "pattern": "^[a-z]{2}$"
+            },
+            "resume": {
+              "type": "string",
+              "pattern": "^[a-z]{2}$"
+            }
+          },
+          "required": [
+            "job",
+            "resume"
+          ],
+          "additionalProperties": false
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "runtimes": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "browser-wasm",
+                  "node-cpu",
+                  "python-onnx",
+                  "python-torch"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "languagePairs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/languagePair"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "pipeline": {
+              "type": "object",
+              "properties": {
+                "pipelineId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "rulesetVersion": {
+                  "type": "string",
+                  "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+                }
+              },
+              "required": [
+                "pipelineId",
+                "rulesetVersion"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "runtimes",
+            "languagePairs",
+            "pipeline"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "tool-audit-v1": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:localats:spec:tool-audit-v1",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "const": "localats.tool.audit.v1"
+            },
+            "routing": {
+              "$ref": "#/$defs/routing"
+            },
+            "engine": {
+              "$ref": "#/$defs/engine"
+            },
+            "privacyApplied": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "summary"
+            },
+            "evaluationDate": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            },
+            "score": {
+              "$ref": "#/$defs/coverage"
+            },
+            "auditHandle": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{16,128}$"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "routing",
+            "engine",
+            "privacyApplied",
+            "kind",
+            "evaluationDate",
+            "score"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "properties": {
+                "privacyApplied": {
+                  "const": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "const": "localats.tool.audit.v1"
+            },
+            "routing": {
+              "$ref": "#/$defs/routing"
+            },
+            "engine": {
+              "$ref": "#/$defs/engine"
+            },
+            "privacyApplied": {
+              "type": "boolean"
+            },
+            "kind": {
+              "const": "full"
+            },
+            "report": {
+              "$ref": "urn:localats:spec:audit-report-v1"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "routing",
+            "engine",
+            "privacyApplied",
+            "kind",
+            "report"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "$defs": {
+        "languageAssessment": {
+          "type": "object",
+          "properties": {
+            "primary": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z]{2}$"
+                },
+                {
+                  "const": "unknown"
+                }
+              ]
+            },
+            "detected": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z]{2}$"
+              },
+              "uniqueItems": true
+            },
+            "mixed": {
+              "type": "boolean"
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          },
+          "required": [
+            "primary",
+            "detected",
+            "mixed",
+            "confidence"
+          ],
+          "additionalProperties": false
+        },
+        "routing": {
+          "type": "object",
+          "properties": {
+            "routerVersion": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "jobLanguage": {
+              "$ref": "#/$defs/languageAssessment"
+            },
+            "resumeLanguage": {
+              "$ref": "#/$defs/languageAssessment"
+            },
+            "jobSegment": {
+              "type": "object",
+              "properties": {
+                "primary": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "primary",
+                "confidence"
+              ],
+              "additionalProperties": false
+            },
+            "effectiveJobLanguage": {
+              "type": "string",
+              "pattern": "^[a-z]{2}$"
+            },
+            "effectiveResumeLanguage": {
+              "type": "string",
+              "pattern": "^[a-z]{2}$"
+            },
+            "targetSegment": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "fallbackUsed": {
+              "type": "boolean"
+            },
+            "warning": {
+              "const": "This model is unbenchmarked outside its specialty."
+            }
+          },
+          "required": [
+            "routerVersion",
+            "jobLanguage",
+            "jobSegment",
+            "effectiveJobLanguage",
+            "targetSegment",
+            "fallbackUsed"
+          ],
+          "additionalProperties": false,
+          "dependentRequired": {
+            "resumeLanguage": [
+              "effectiveResumeLanguage"
+            ],
+            "effectiveResumeLanguage": [
+              "resumeLanguage"
+            ]
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "fallbackUsed": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "warning"
+                ]
+              },
+              "else": {
+                "not": {
+                  "required": [
+                    "warning"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "engine": {
+          "type": "object",
+          "properties": {
+            "modelId": {
+              "type": "string",
+              "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "modelVersion": {
+              "type": "string",
+              "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "runtime": {
+              "enum": [
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx",
+                "python-torch"
+              ]
+            },
+            "executionProfileId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            }
+          },
+          "required": [
+            "modelId",
+            "modelVersion",
+            "runtime",
+            "executionProfileId"
+          ],
+          "additionalProperties": false
+        },
+        "coverage": {
+          "type": "object",
+          "properties": {
+            "matchScore": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "verdict": {
+              "enum": [
+                "Strong Match",
+                "Not Strong Match"
+              ]
+            },
+            "requiredSupported": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "requiredTotal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "preferredSupported": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "preferredTotal": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mandatoryGaps": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "coverageComplete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "matchScore",
+            "verdict",
+            "requiredSupported",
+            "requiredTotal",
+            "preferredSupported",
+            "preferredTotal",
+            "mandatoryGaps",
+            "coverageComplete"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "properties": {
+            "resume_text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200000
+            },
+            "resume_path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "job_description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "job_path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "language": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z]{2}$"
+                },
+                {
+                  "const": "auto"
+                }
+              ]
+            },
+            "segment": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "model": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "allow_fallback": {
+              "type": "boolean",
+              "default": false
+            },
+            "evaluation_date": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+              "format": "date"
+            },
+            "policy": {
+              "enum": [
+                "strict",
+                "balanced"
+              ]
+            },
+            "include_quotes": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "oneOf": [
+                {
+                  "required": [
+                    "resume_text"
+                  ]
+                },
+                {
+                  "required": [
+                    "resume_path"
+                  ]
+                }
+              ]
+            },
+            {
+              "oneOf": [
+                {
+                  "required": [
+                    "job_description"
+                  ]
+                },
+                {
+                  "required": [
+                    "job_path"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "tool-error-v1": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:localats:spec:tool-error-v1",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "localats.tool.error.v1"
+        },
+        "code": {
+          "enum": [
+            "MODEL_NOT_READY",
+            "MODEL_NOT_INSTALLED",
+            "MODEL_INTEGRITY_FAILED",
+            "UNSUPPORTED_LANGUAGE",
+            "UNSUPPORTED_LANGUAGE_PAIR",
+            "LANGUAGE_UNCERTAIN",
+            "UNSUPPORTED_SEGMENT",
+            "SEGMENT_UNCERTAIN",
+            "UNSUPPORTED_MODEL",
+            "UNSUPPORTED_PIPELINE",
+            "ACCESS_DENIED",
+            "DISCLOSURE_DENIED",
+            "FILE_LIMIT_EXCEEDED",
+            "BATCH_LIMIT_EXCEEDED",
+            "PARSE_FAILED",
+            "CONFLICT_HUMAN_WORK",
+            "TIMEOUT",
+            "CANCELLED",
+            "QUEUE_SATURATED"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "retryable": {
+          "type": "boolean"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "downloadBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "supportedLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "supportedSegments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "availableModels": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "code",
+        "message",
+        "retryable"
+      ],
+      "additionalProperties": false
+    },
+    "tool-model-status-v1": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "urn:localats:spec:tool-model-status-v1",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": "localats.tool.model-status.v1"
+        },
+        "activeSession": {
+          "anyOf": [
+            {
+              "const": null
+            },
+            {
+              "$ref": "#/$defs/session"
+            }
+          ]
+        },
+        "installedModels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/installed"
+          }
+        },
+        "availableModels": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:localats:spec:model-catalog-v1#/$defs/availablePack"
+          }
+        },
+        "plannedModels": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:localats:spec:model-catalog-v1#/$defs/plannedPack"
+          }
+        },
+        "supportedLanguages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2}$"
+          },
+          "uniqueItems": true
+        },
+        "supportedSegments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "offlineReady": {
+          "type": "boolean"
+        },
+        "cacheLocationKind": {
+          "enum": [
+            "default",
+            "custom"
+          ]
+        },
+        "loaded": {
+          "type": "boolean"
+        },
+        "loading": {
+          "type": "boolean"
+        },
+        "verifiedCached": {
+          "type": "boolean"
+        },
+        "durable": {
+          "type": "boolean"
+        },
+        "neuralReady": {
+          "type": "boolean"
+        },
+        "lastAuditEngine": {
+          "enum": [
+            "neural",
+            "preview",
+            null
+          ]
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "activeSession",
+        "installedModels",
+        "availableModels",
+        "plannedModels",
+        "supportedLanguages",
+        "supportedSegments",
+        "offlineReady",
+        "cacheLocationKind"
+      ],
+      "additionalProperties": false,
+      "$defs": {
+        "session": {
+          "type": "object",
+          "properties": {
+            "modelId": {
+              "type": "string",
+              "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "modelVersion": {
+              "type": "string",
+              "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "modelSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "tokenizerSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "executionProfileId": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "runtime": {
+              "enum": [
+                "wasm",
+                "webgpu",
+                "browser-wasm",
+                "node-cpu",
+                "python-onnx",
+                "python-torch"
+              ]
+            }
+          },
+          "required": [
+            "modelId",
+            "modelVersion",
+            "modelSha256",
+            "tokenizerSha256",
+            "executionProfileId",
+            "runtime"
+          ],
+          "additionalProperties": false
+        },
+        "installed": {
+          "type": "object",
+          "properties": {
+            "modelId": {
+              "type": "string",
+              "pattern": "^localats-v1-[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "modelVersion": {
+              "type": "string",
+              "pattern": "^1\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+            },
+            "modelSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "tokenizerSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "integrity": {
+              "enum": [
+                "verified",
+                "missing",
+                "failed"
+              ]
+            }
+          },
+          "required": [
+            "modelId",
+            "modelVersion",
+            "modelSha256",
+            "tokenizerSha256",
+            "integrity"
+          ],
+          "additionalProperties": false
+        },
+        "input": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}

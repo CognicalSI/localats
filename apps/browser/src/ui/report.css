@@ -1,0 +1,173 @@
+/* Match report */
+/* The report keeps a reading measure on the pane title's left edge; only a very wide pane centres it. */
+.empty, .results { --report-pad: var(--pad); flex: 1; min-block-size: 0; overflow: auto; padding: 1.1rem max(var(--report-pad), 100% - 46rem - var(--report-pad)) 3rem var(--report-pad); scrollbar-gutter: stable; scrollbar-width: thin; }
+.empty { display: flex; flex-direction: column; align-items: flex-start; }
+.figure {
+  display: flex;
+  align-items: flex-start;
+  color: var(--ink);
+  font-size: clamp(3.75rem, 12cqi, 5.75rem);
+  font-weight: 480;
+  line-height: .86;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+  /* Optical alignment: the numerals' side bearing would otherwise indent the figure past the text below. */
+  margin-inline-start: -.055em;
+}
+.figure .unit { margin-block-start: .1em; margin-inline-start: .06em; color: var(--muted); font-size: .3em; font-weight: 400; letter-spacing: -.02em; }
+.empty h3 { margin-block-start: .9rem; font-size: 1.5rem; font-weight: 560; letter-spacing: -.035em; }
+.empty > p { max-inline-size: 42ch; margin-block: .5rem 1.6rem; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+.checklist { display: grid; inline-size: min(100%, 26rem); border-block-start: 1px solid var(--hair); }
+.checklist li { display: flex; align-items: center; gap: .85rem; min-block-size: 2.75rem; border-block-end: 1px solid var(--hair); color: var(--muted); font-size: .875rem; transition: color .2s; }
+.checklist li[data-done] { color: var(--ink-2); }
+.checklist li[data-done] .glyph { background: var(--brand); box-shadow: none; }
+.checklist li[data-current] { color: var(--ink); font-weight: 520; }
+.checklist li[data-current] .glyph { box-shadow: inset 0 0 0 1.5px var(--brand); }
+.checklist kbd { margin-inline-start: auto; }
+/* The model's own row. It fills its hairline as the pack arrives, and its glyph fills like a pie. */
+#check-model { position: relative; color: var(--ink-2); }
+.model-step { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; min-inline-size: 0; }
+.model-step small { color: var(--muted); font-size: .75rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+#model-step-action { margin-inline-start: auto; font-weight: 400; }
+#check-model .load-meter { position: absolute; inset-inline: 0; inset-block-end: -1.5px; background: none; border-radius: 0; }
+#check-model:not([data-state="downloading"], [data-state="preparing"]) .load-meter { display: none; }
+#check-model:is([data-state="downloading"], [data-state="preparing"]) { color: var(--ink); font-weight: 520; }
+#check-model:is([data-state="downloading"], [data-state="preparing"]) .glyph {
+  background: conic-gradient(var(--brand) calc(var(--progress, 0) * 1turn), transparent 0);
+  box-shadow: inset 0 0 0 1.25px var(--brand);
+}
+#check-model[data-state="ready"] .glyph { background: var(--brand); box-shadow: none; }
+#check-model[data-state="failed"] .glyph { box-shadow: inset 0 0 0 1.25px var(--red-mark); }
+#check-model[data-state="failed"] small { color: var(--red); }
+#try-example { margin-block-start: 1.4rem; }
+#try-example .icon { color: inherit; transition: transform .2s var(--ease); }
+#try-example:hover .icon { transform: translateX(2px); }
+
+/* Summary: the score and its verdict, then one bar that shows where every point came from */
+.headline { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .9rem 1.75rem; }
+.verdict-copy { flex: 1 1 15rem; padding-block-end: .15rem; }
+.summary { --verdict: var(--faint); }
+.summary[data-level="strong"] { --verdict: var(--green); }
+.summary[data-level="close"] { --verdict: var(--teal); }
+.summary[data-level="fair"] { --verdict: var(--amber-mark); }
+.summary[data-level="weak"] { --verdict: var(--red-mark); }
+#verdict { font-size: 1.625rem; font-weight: 560; letter-spacing: -.035em; line-height: 1.15; text-wrap: balance; }
+#verdict::before { content: ""; display: inline-block; inline-size: .5rem; aspect-ratio: 1; margin-inline-end: .6rem; border-radius: 50%; background: var(--verdict); vertical-align: .22em; }
+#verdict-reason { margin-block-start: .45rem; max-inline-size: 44ch; color: var(--muted); font-size: .9375rem; line-height: 1.5; text-wrap: pretty; }
+
+/* Points: earned points in the verdict's colour up to the score, then what each requirement lost, with the strong-match tick across */
+.points { margin-block-start: 2rem; }
+.points-bar { position: relative; padding-block: 5px; }
+.points-track { position: relative; block-size: 8px; border-radius: 4px; overflow: clip; }
+.piece { position: absolute; inset-block: 0; border-radius: 2px; background: var(--ghost); cursor: pointer; transition: opacity .2s; }
+.piece[data-kind="earned"] { background: var(--verdict); }
+.points-track[data-hovering] .piece:not([data-active]) { opacity: .35; }
+.points-threshold { position: absolute; inset-block: 0; inline-size: 2px; margin-inline-start: -1px; border-radius: 1px; background: var(--ink); box-shadow: 0 0 0 2px var(--bg); }
+.points-scale { position: relative; display: flex; min-block-size: 1.1rem; margin-block-start: .4rem; color: var(--muted); font-size: .75rem; }
+#points-line { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.threshold-label { position: absolute; padding-inline-end: .5rem; white-space: nowrap; }
+
+/* Copy guard: a quiet note with what was found and what to change, the amber icon its only colour */
+.notices { display: grid; gap: .5rem; margin-block-start: 1.75rem; }
+.notices:empty { display: none; }
+.notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem; padding: .85rem 1rem .9rem; border-radius: .75rem; background: var(--sunk); box-shadow: inset 0 0 0 1px var(--hair); color: var(--muted); font-size: .8125rem; line-height: 1.55; animation: rise .3s var(--ease); }
+.notice .icon { margin-block-start: .2rem; color: var(--amber-mark); font-size: .9375rem; }
+.notice-title { margin-block-end: .1rem; color: var(--ink); font-weight: 560; letter-spacing: -.01em; }
+.notice p:last-child { max-inline-size: 60ch; text-wrap: pretty; }
+.score-help { margin-block-start: 2.5rem; padding-block-start: .75rem; border-block-start: 1px solid var(--hair); color: var(--muted); font-size: .8125rem; }
+.score-help summary { display: inline-flex; align-items: center; gap: .35rem; min-block-size: 2rem; color: var(--muted); font-weight: 500; transition: color .15s; }
+.score-help summary:hover { color: var(--ink); }
+.score-help .chevron { font-size: .8rem; transition: transform .2s var(--ease); }
+.score-help[open] .chevron { transform: rotate(180deg); }
+.score-help > div { display: grid; gap: .55rem; max-inline-size: 60ch; padding-block: .25rem .5rem; line-height: 1.6; }
+
+/* Requirements */
+.requirements-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-block-start: 2.75rem; }
+.nav-hint { display: flex; align-items: center; gap: .25rem; color: var(--faint); font-size: .75rem; }
+.nav-hint kbd { min-inline-size: 1.25rem; justify-content: center; padding: .15rem .3rem; font-size: .625rem; }
+.nav-hint span { margin-inline-start: .3rem; }
+.requirements-head h2 { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.025em; }
+#findings { overflow-wrap: anywhere; }
+#findings > p { padding-block: 1.25rem; color: var(--muted); font-size: .875rem; }
+/* Two lists: what to strengthen, each with the score it would add, then what the résumé already supports */
+.group { margin-block-start: 1.1rem; }
+.group + .group { margin-block-start: 2.25rem; }
+.group-head { display: flex; align-items: baseline; gap: .5rem; padding-block-end: .6rem; border-block-end: 1px solid var(--hair); }
+.group-head h3 { color: var(--ink); font-size: .8125rem; font-weight: 580; letter-spacing: -.005em; }
+.group-head small { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.group-aside { margin-inline: auto 1.45rem; color: var(--muted); font-size: .75rem; }
+.finding { border-block-end: 1px solid var(--hair); border-radius: 0; animation: rise .4s var(--ease) both; animation-delay: calc(var(--i, 0) * 35ms); transition: background-color .2s, border-radius .2s; }
+/* The open requirement becomes a soft card, tinted like its highlights in the résumé, instead of wearing
+   a focus ring. In the dark the card stays grey, so the highlights inside it are the only colour. */
+.finding[open] {
+  margin-inline: -.6rem;
+  padding-inline: .6rem;
+  border-block-end-color: transparent;
+  border-radius: .75rem;
+  background: light-dark(color-mix(in oklab, var(--tone-wash) 55%, var(--sunk)), var(--sunk));
+}
+.finding:has(+ .finding[open]) { border-block-end-color: transparent; }
+.finding summary {
+  display: grid;
+  grid-template-columns: .625rem minmax(0, 1fr) auto .55rem;
+  align-items: center;
+  gap: .2rem .9rem;
+  margin-inline: -.6rem;
+  padding: .85rem .6rem;
+  border-radius: .45rem;
+  transition: background-color .15s;
+}
+.finding summary:hover { background: var(--hover); }
+.finding summary:focus-visible { outline: none; background: var(--hover); box-shadow: inset 0 0 0 1.5px var(--hair-2); }
+.finding[open] > summary:is(:hover, :focus-visible) { background: none; box-shadow: none; }
+.finding summary::after {
+  content: "";
+  grid-area: 1 / 4 / 3;
+  inline-size: .4rem;
+  aspect-ratio: 1;
+  border-block-end: 1.25px solid var(--faint);
+  border-inline-end: 1.25px solid var(--faint);
+  transform: translateY(-.1rem) rotate(45deg);
+  transition: transform .2s var(--ease);
+}
+.finding[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.finding summary .glyph { grid-area: 1 / 1; align-self: start; margin-block-start: .34rem; }
+.req { grid-area: 1 / 2; color: var(--ink); font-size: .9375rem; font-weight: 470; letter-spacing: -.014em; line-height: 1.4; }
+.finding-meta { grid-area: 2 / 2; color: var(--muted); font-size: .8125rem; }
+[data-label="contradicted"] .finding-state { color: var(--red); }
+.finding-gain { grid-area: 1 / 3 / 3; color: var(--ink-2); font-size: .8125rem; font-weight: 520; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.finding-body { display: grid; gap: 1rem; padding: .15rem 0 1.4rem 1.525rem; animation: rise .3s var(--ease); }
+.finding-body .caption { color: var(--muted); font-size: .8125rem; line-height: 1.55; }
+.evidence { display: grid; gap: .35rem; }
+.evidence blockquote { color: var(--ink); font-size: .9375rem; line-height: 1.7; letter-spacing: -.012em; }
+.evidence mark { padding: .08em .2em; margin-inline: -.2em; animation-delay: .12s; }
+.evidence figcaption { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.finding-body .note { display: flex; gap: .5rem; color: var(--amber); font-size: .8125rem; }
+.finding-body .note .icon { flex: none; margin-block-start: .2rem; }
+.finding-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.finding-foot .link-button { color: var(--ink); text-decoration-color: var(--hair-2); }
+.finding-foot .link-button .icon { color: inherit; }
+.duration { display: grid; gap: .6rem; }
+.duration-labels { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .8125rem; }
+.duration-labels b { margin-inline-end: .35rem; color: var(--ink); font-size: 1.625rem; font-weight: 250; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.duration-track { position: relative; block-size: 3px; border-radius: 3px; background: var(--tone-track); }
+.duration-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: inherit; background: var(--tone-mark); }
+.duration-mark { position: absolute; inset-block: -5px 0; inline-size: 1px; background: var(--ink); }
+
+@container pane (min-width: 64rem) {
+  .empty, .results { padding-inline: max(var(--report-pad), (100% - 46rem) / 2); }
+}
+@container pane (max-width: 30rem) {
+  .empty, .results { --report-pad: 1.1rem; }
+  .results .headline { flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .results .verdict-copy { flex: none; }
+  .finding-body { padding-inline-start: 0; }
+}
+
+/* Audit mode: warn clearly when falling back to the rule-based preview */
+.audit-mode { display: grid; gap: .18rem; margin-block-end: 1.25rem; padding: .78rem 1rem .82rem; border: 1px solid var(--hair-2); border-radius: .75rem; background: var(--sunk); color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+.audit-mode strong { color: var(--ink); font-size: .78rem; font-weight: 650; letter-spacing: .035em; text-transform: uppercase; }
+.audit-mode[data-engine="preview"] { background: color-mix(in oklab, var(--amber-mark) 12%, var(--bg)); border-color: color-mix(in oklab, var(--amber-mark) 55%, var(--hair)); }
+.audit-mode[data-engine="preview"] strong { color: var(--amber-mark); }
+.feedback { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .65rem; margin-block-start: 1.25rem; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.feedback .text-link { font-weight: 560; }

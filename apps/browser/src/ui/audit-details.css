@@ -1,0 +1,20 @@
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: .35rem;
+  margin: .5rem 0;
+  padding: 0;
+}
+
+.skill-pills li {
+  border: 1px solid light-dark(currentColor, var(--hair-2));
+  border-radius: 1rem;
+  font-size: .8rem;
+  padding: .2rem .55rem;
+}
+
+.finding-trace, .timeline-summary {
+  font-size: .85rem;
+  margin: .5rem 0;
+}
