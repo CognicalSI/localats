@@ -32,10 +32,14 @@ await cp(join(dirname(fflate), "..", "LICENSE"), join(licenses, "fflate.txt"));
 // are scoped to upstream notices, feature tests, and runtime diagnostics.
 const origins = new Set(["https://models.localats.com", "https://localats.com"]);
 const allowedUrls = new Set(["https://github.com/cognical-si/localats"]);
-const landingPageUrls = new Set([
-  "https://app.localats.com/",
-  `https://app.localats.com/${shareImage}`,
-  "https://cognical.si/",
+const documentUrls = new Map([
+  ["index.html", new Set([
+    "https://app.localats.com/",
+    `https://app.localats.com/${shareImage}`,
+    "https://cognical.si/",
+  ])],
+  [".well-known/security.txt", new Set(["https://app.localats.com/.well-known/security.txt"])],
+  ["humans.txt", new Set(["https://app.localats.com/", "https://cognical.si/"])],
 ]);
 const pdfCoreJs = new Set([
   "https://a",
@@ -100,7 +104,7 @@ function checkUrls(path, buffer) {
     const url = URL.canParse(value) ? new URL(value) : undefined;
     if (url && !url.username && !url.password && origins.has(url.origin)) continue;
     if (allowedUrls.has(value)) continue;
-    if (path === "index.html" && landingPageUrls.has(value)) continue;
+    if (documentUrls.get(path)?.has(value)) continue;
     if (/^assets\/pdf(?:\.worker\.min)?-[\w-]+\.js$/.test(path) && pdfCoreJs.has(value)) continue;
     if (/^assets\/ort\.(?:webgpu|wasm)\.min-[\w-]+\.js$/.test(path) &&
         value === "https://web.dev/cross-origin-isolation-guide/") continue;
@@ -115,7 +119,7 @@ await mkdir(join(dist, "play"), { recursive: true });
 await cp(join(dist, "404.html"), join(dist, "play", "index.html"));
 
 const paths = (await readdir(dist, { recursive: true, withFileTypes: true }))
-  .filter((item) => item.isFile() && !["_headers", "sw.js", "404.html", shareImage].includes(item.name))
+  .filter((item) => item.isFile() && !["_headers", "sw.js", "404.html", shareImage, "security.txt", "humans.txt"].includes(item.name))
   .map((item) => join(item.parentPath, item.name).slice(dist.length))
   .sort();
 const template = await readFile(new URL("./sw.js", import.meta.url), "utf8");

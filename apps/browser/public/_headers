@@ -15,3 +15,9 @@
 
 /sw.js
   Cache-Control: public, max-age=120
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
+
+/humans.txt
+  Content-Type: text/plain; charset=utf-8

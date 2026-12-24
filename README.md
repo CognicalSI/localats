@@ -245,6 +245,8 @@ npm run dev:browser
 
 Found a bug or have an idea? [Open an issue](https://github.com/cognical-si/localats/issues). Please leave real résumés out of it.
 
+For questions or private feedback, email [hello@localats.com](mailto:hello@localats.com).
+
 ## License
 
 The code is open source under [Apache 2.0](LICENSE). The LocalATS name and logo are covered by the [trademark policy](TRADEMARK.md).

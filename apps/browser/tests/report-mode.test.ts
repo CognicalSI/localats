@@ -22,11 +22,13 @@ describe("audit-mode banner and feedback link", () => {
     expect(runtimeLabel("webgpu")).toBe("ONNX WebGPU");
     for (const engine of ["preview", "wasm", "webgpu"] as const) {
       const href = feedbackHref(engine);
-      expect(href).toMatch(/^mailto:hello@cognically\.com\?subject=LocalATS%20feedback&body=/);
+      expect(href).toMatch(/^mailto:hello@localats\.com\?subject=LocalATS%20feedback&body=/);
       expect(decodeURIComponent(href)).toContain(`Runtime: ${runtimeLabel(engine)}`);
       expect(decodeURIComponent(href)).toContain("Please do not include résumé or job description text.");
     }
     expect(messages.feedbackLink).toBe("Share feedback");
     expect(messages.feedbackNote).toContain("No résumé or job text is attached or sent.");
+    const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+    expect(html).toMatch(/<a id="feedback-link"[^>]*href="mailto:hello@localats\.com"/);
   });
 });

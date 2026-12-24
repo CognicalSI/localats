@@ -1,0 +1,11 @@
+/* TEAM */
+Developer: Cognical Labs
+Website: https://cognical.si/
+Contact: hello@cognical.si
+
+/* SITE */
+Project: LocalATS browser checker
+URL: https://app.localats.com/
+Language: English
+Build: TypeScript, Vite, WebAssembly
+Hosting: Cloudflare Pages
