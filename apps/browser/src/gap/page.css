@@ -1,0 +1,62 @@
+@import "../ui/fonts.css";
+@import "./gap.css";
+
+/* The app's page-not-found screen, also served at /play/: the game and a way back to the checker. */
+:root {
+  color-scheme: light dark;
+  --gap-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --gap-ground: light-dark(#fff, oklch(.212 .004 60));
+  --gap-raised: light-dark(oklch(.955 0 0), oklch(.255 .004 60));
+  --gap-sheet: light-dark(#fff, oklch(.252 .004 60));
+  --gap-rule: light-dark(oklch(.895 0 0), oklch(.36 .007 75));
+  --gap-ink: light-dark(oklch(.18 0 0), oklch(.905 .006 85));
+  --gap-body: light-dark(oklch(.4 0 0), oklch(.8 .007 85));
+  --gap-muted: light-dark(oklch(.53 0 0), oklch(.71 .007 80));
+  --gap-brand: light-dark(oklch(.49 .2 268), oklch(.74 .12 272));
+  --gap-green: light-dark(oklch(.6 .12 162), oklch(.73 .1 162));
+  --gap-green-text: light-dark(oklch(.47 .1 162), oklch(.76 .11 162));
+  --gap-green-wash: light-dark(oklch(.955 .035 162), oklch(.312 .032 162));
+  --gap-red: light-dark(oklch(.53 .19 29), oklch(.75 .12 22));
+  --gap-amber: light-dark(oklch(.52 .115 68), oklch(.81 .1 78));
+  --gap-font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gap-height: 100dvh;
+  --gap-top: 4.5rem;
+}
+/* The checker is plain, with one indigo accent and green for a match, so its horizon is too. */
+.gap-room {
+  --gap-dawn: light-dark(oklch(.925 .014 268), oklch(.31 .035 270));
+  --gap-noon: light-dark(oklch(.935 .02 162), oklch(.31 .028 162));
+  --gap-dusk: light-dark(oklch(.94 .02 80), oklch(.31 .024 75));
+  --gap-early-sun: light-dark(oklch(.56 .2 268), oklch(.68 .15 272));
+  --gap-late-sun: light-dark(oklch(.66 .13 162), oklch(.73 .1 162));
+}
+/* The checker lets a visitor choose a theme; this page follows it. */
+:root:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--gap-ground);
+  color: var(--gap-ink);
+  font-family: var(--gap-font);
+  -webkit-font-smoothing: antialiased;
+}
+.page-header { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; block-size: 4.5rem; padding-inline: clamp(1.25rem, 3vw, 2rem); pointer-events: none; }
+.page-header > * { pointer-events: auto; }
+.page-brand { display: inline-flex; align-items: center; gap: .5rem; color: inherit; font-size: 1.0625rem; font-weight: 650; letter-spacing: -.03em; text-decoration: none; }
+.page-brand svg { inline-size: 1.5rem; block-size: 1.5rem; color: var(--gap-brand); }
+.page-theme { inline-size: 2.75rem; block-size: 2.75rem; margin-inline-end: -.75rem; padding: 0; border: 0; border-radius: .5rem; background: none; color: var(--gap-muted); cursor: pointer; visibility: hidden; }
+.page-theme[data-ready] { visibility: visible; }
+.page-theme:hover { background: var(--gap-raised); color: var(--gap-ink); }
+.page-theme:focus-visible { outline: 2px solid var(--gap-ink); outline-offset: 2px; }
+.page-theme > span { block-size: 100%; align-items: center; justify-content: center; }
+.page-theme svg { inline-size: 1.2rem; block-size: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme-dark { display: flex; }
+.theme-light { display: none; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-light { display: flex; }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-light { display: flex; }
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-dark { display: none; }
+}
+.sr-only { position: absolute; inline-size: 1px; block-size: 1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; }

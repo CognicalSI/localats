@@ -110,6 +110,10 @@ function checkUrls(path, buffer) {
   }
 }
 
+// Serve the same game as a shareable page and cache that successful response for offline play.
+await mkdir(join(dist, "play"), { recursive: true });
+await cp(join(dist, "404.html"), join(dist, "play", "index.html"));
+
 const paths = (await readdir(dist, { recursive: true, withFileTypes: true }))
   .filter((item) => item.isFile() && !["_headers", "sw.js", "404.html", shareImage].includes(item.name))
   .map((item) => join(item.parentPath, item.name).slice(dist.length))
@@ -118,7 +122,7 @@ const template = await readFile(new URL("./sw.js", import.meta.url), "utf8");
 const hash = createHash("sha256").update(template);
 for (const path of paths) hash.update(path).update(await readFile(join(dist, path)));
 const build = hash.digest("hex").slice(0, 16);
-const urls = paths.map((path) => path === "index.html" ? "/" : `/${path}`);
+const urls = paths.map((path) => `/${path.replace(/(^|\/)index\.html$/, "$1")}`);
 const source = template.replace("__SHELL_VERSION__", `localats-shell-${build}`)
   .replace("__ASSET_LIST__", JSON.stringify(urls));
 await writeFile(join(dist, "sw.js"), source);

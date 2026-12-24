@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1816" media="(prefers-color-scheme: dark)">
+  <script src="/theme-init.js"></script>
+  <title>Mind the Gap | LocalATS</title>
+  <meta name="description" content="Run a whole career, one résumé line at a time. Strong lines hold. Buzzwords don’t.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/gap/page.css">
+</head>
+<body>
+  <header class="page-header">
+    <a class="page-brand" href="/"><svg aria-hidden="true"><use href="/icons.svg#brand"></use></svg>LocalATS</a>
+    <button class="page-theme" type="button" data-theme-toggle>
+      <span class="theme-dark"><svg aria-hidden="true"><use href="/icons.svg#moon"></use></svg><span class="sr-only">Switch to dark theme</span></span>
+      <span class="theme-light"><svg aria-hidden="true"><use href="/icons.svg#sun"></use></svg><span class="sr-only">Switch to light theme</span></span>
+    </button>
+  </header>
+  <main>
+    <section class="gap-room" data-gap data-state="ready" aria-labelledby="gap-title">
+      <canvas data-gap-sky aria-hidden="true"></canvas>
+      <canvas class="gap-canvas" data-gap-canvas aria-hidden="true"></canvas>
+      <div class="gap-intro" data-gap-intro>
+        <h1 class="gap-heading" id="gap-title"><span class="sr-only">404: </span>This page left a gap. <span>Jump it.</span></h1>
+        <p class="gap-lead">Run a whole career, one résumé line at a time. Strong lines hold. Buzzwords don’t.</p>
+        <div class="gap-actions">
+          <button class="gap-button primary" type="button" data-gap-play hidden>Play <kbd>Space</kbd></button>
+          <a class="gap-button" href="/">Open the résumé checker</a>
+        </div>
+      </div>
+      <div class="gap-hud" aria-hidden="true">
+        <p data-gap-title>Intern</p>
+        <p class="gap-paused">Paused. Jump to carry on</p>
+      </div>
+      <div class="gap-result" data-gap-result inert>
+        <div class="gap-stand">
+          <div class="gap-rise">
+            <div class="gap-paper" data-gap-paper>
+              <div><p class="gap-role" data-gap-role></p><p class="gap-dates" data-gap-dates></p></div>
+              <div><p class="gap-label" data-gap-role-label>Experience</p><ul class="gap-lines" data-gap-lines></ul></div>
+              <div><p class="gap-label">Skills picked up</p><ul class="gap-skills" data-gap-skills></ul></div>
+              <div class="gap-foot">
+                <div><p class="gap-label">Gaps cleared</p><b data-gap-gaps></b></div>
+                <div><p class="gap-label">Reason for leaving</p><b data-gap-leaving></b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="gap-verdict">
+          <h2 class="gap-heading"><b data-gap-heading></b> <span data-gap-soft></span></h2>
+          <p class="gap-lead" data-gap-advice></p>
+          <div class="gap-actions">
+            <button class="gap-button primary" type="button" data-gap-again>Play again <kbd>Space</kbd></button>
+            <button class="gap-button" type="button" data-gap-save>Save résumé</button>
+            <a class="gap-button" href="/">Open the résumé checker</a>
+          </div>
+          <p class="gap-lead" role="status" data-gap-export-status hidden></p>
+          <p class="gap-best" data-gap-best hidden></p>
+        </div>
+      </div>
+      <p class="sr-only" role="status" data-gap-status></p>
+    </section>
+  </main>
+  <script type="module" src="/src/ui/theme-toggle.ts"></script>
+  <script type="module" src="/src/gap/game.ts"></script>
+</body>
+</html>

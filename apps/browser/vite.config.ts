@@ -22,6 +22,13 @@ const headers = Object.fromEntries(
 const serveLocalAssets: Plugin = {
   name: "localats-local-assets",
   configureServer(server) {
+    // Preview the page-not-found game for app routes during development.
+    server.middlewares.use((req, _res, next) => {
+      const path = req.url?.split("?")[0] ?? "/";
+      const page = req.headers.accept?.includes("text/html");
+      if (page && path !== "/" && !path.startsWith("/@") && !path.includes(".")) req.url = "/404.html";
+      next();
+    });
     server.middlewares.use("/runtime/1.22.0", (req, res, next) => {
       const name = req.url?.split("?")[0].slice(1);
       if (!name || !/^ort-wasm-simd-threaded(?:\.jsep)?\.(?:mjs|wasm)$/.test(name)) return next();
@@ -94,6 +101,7 @@ export default defineConfig(({ command, isPreview }) => {
     build: {
       target: "es2023",
       rollupOptions: {
+        input: ["index.html", "404.html"].map((page) => fileURLToPath(new URL(page, import.meta.url))),
         output: {
           onlyExplicitManualChunks: true,
           manualChunks(id) {
