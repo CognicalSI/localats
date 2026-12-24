@@ -32,7 +32,11 @@ await cp(join(dirname(fflate), "..", "LICENSE"), join(licenses, "fflate.txt"));
 // are scoped to upstream notices, feature tests, and runtime diagnostics.
 const origins = new Set(["https://models.localats.com", "https://localats.com"]);
 const allowedUrls = new Set(["https://github.com/cognical-si/localats"]);
-const landingPageUrls = new Set(["https://app.localats.com/", `https://app.localats.com/${shareImage}`]);
+const landingPageUrls = new Set([
+  "https://app.localats.com/",
+  `https://app.localats.com/${shareImage}`,
+  "https://cognical.si/",
+]);
 const pdfCoreJs = new Set([
   "https://a",
   "https://a#б",
